@@ -1,0 +1,292 @@
+---
+layout: default
+title: Analyse - Première introduction aux fonctions
+category: 515-analyse
+header_title: Premières notions sur les fonctions
+header_subtitle: Principes et définitions
+niveau: Lycée
+render_with_liquid: false
+---
+
+<h1>Les fonctions numériques</h1>
+<p class="note">Cette page reprend les notes du cours sur les fonctions numériques. </p>
+
+
+<p>Les pages traitant des fonctions numériques réelles sur ce site:</p>
+<ul>
+  <li>Celle-ci en guise d'introduction aux fonctions numériques</li>
+  <li><a href="analyse-fonctions-introduction-fonctions-numeriques-00.html">Suite de l'introduction, plus de détails;</a></li>
+  <li><a href="analyse-fonctions-usuelles-vocabulaire-0.html">Etude des fonctions, principes et généralités; </a></li>
+  <li><a href="analyse-fonctions-usuelles-1.html">Cours complet sur l'étude des fonctions. </a></li>
+</ul>
+<!-- ===================== 
+ 
+
+===================== -->
+ 
+<h2>Les fonctions à une variable réelle</h2>
+<p>Une fonction est une « formule » qui prend en entrée une valeur, pour en retourner une autre, calculée à l'aide de la « formule » donnée explicitement par cette fonction.</p>
+<p><strong>Exemple :</strong> j'ai un ensemble de prix que je veux augmenter de $20%$. Pour ce faire, on multiplie le prix âr $1.2$. Revoir les pourcentages si ceci n'est pas clair. Donc si \(x\) est le prix initial, \(1.2 x\) sera le résultat attendu.</p>
+<p> </p>
+
+<p><strong>On vient de créer une fonction linéaire.</strong></p>
+<p>Les fonctions linéaires sont de la forme: \(f(x) = ax\), avec \(a \in \mathbb{R}\), ici $a=1.2$.</p>
+
+<p>Maintenant, pour rentrer sur un marché où l'on vend des potions : le prix pour rentrer sur le marché est de 2 sequins. Une potion de vie coûte 5 sequins. Trouvons une formule pour trouver le prix de \(x\) potions.</p>
+<ul>
+  <li>Si j'achète \(x\) potions, le prix est de \(5 \times x\) sequins.</li>
+  <li>Il faut aussi ajouter le prix d'entrée : 2 sequins.</li>
+</ul>
+<p>Donc le prix total à payer sera \(5 \times x + 2\).</p>
+<p>Nous avons ici construit la fonction prix à l'aide des informations disponibles :  \(f(x) = 5 \times x + 2\).</p>
+
+<!-- ===================== PAGE 2 ===================== -->
+<p>On a donc notre fonction : \(f(x) = 5x + 2\).</p>
+<p><strong>On vient de créer les fonctions affines.</strong></p>
+<p>Elles sont de la forme : \(\forall x \in \mathbb{R},\ \exists a, b \in \mathbb{R} : f(x) = ax + b\)</p>
+<ul>
+  <li>\(\mathbb{R}^*\) : ensemble des réels privé de 0 : \(\mathbb{R}^* = \mathbb{R} \setminus \{0\}\)</li>
+  <li>\(\mathbb{R}\) : les réels</li>
+  <li>\(\setminus\) : privé de</li>
+  <li>\(\{\cdot\}\) : singleton = ensemble d'éléments</li>
+</ul>
+<p>Plus généralement, une fonction est une formule qui dépend d'au moins une variable, à laquelle sont appliquées toutes les opérations mathématiques possibles (ajouter un nombre, multiplier par un autre, inverser, mettre à une puissance, …).</p>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="page"><span class="page-marker">Page 3</span></div>
+<h2>Description de \(f(x) = ax + b\)</h2>
+<ul>
+  <li>\(a\) : appelé le coefficient directeur<br>
+  → un pas de +1 en abscisse ⇒ un pas de \(a\) vers le haut si \(a &gt; 0\), vers le bas si \(a &lt; 0\).</li>
+  <li>\(b\) : ordonnée à l'origine</li>
+</ul>
+<ul>
+  <li>Cas \(a = 0,\ b \neq 0\) : \(f(x) = b\) → droite constante en \(y = b\).</li>
+  <li>Cas \(a \neq 0,\ b = 0\) : fonction linéaire.</li>
+</ul>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="page"><span class="page-marker">Page 4</span></div>
+<h2>La continuité</h2>
+<p>On dit qu'une fonction est continue si on peut tracer son graphique sans lever le crayon.</p>
+<p>Soit \(f\) une fonction définie sur \(I \subseteq \mathbb{R}\).</p>
+<p>\(f\) est continue en \(x_0\) si :</p>
+\[\lim_{h \to 0} \big( f(x_0 + h) - f(x_0) \big) = 0\]
+<p>\(f\) est continue sur \(I\) si :</p>
+\[\forall x \in I,\ \lim_{h \to 0} \big( f(x + h) - f(x) \big) = 0\]
+<p>Pour la culture générale, la définition « epsilon-delta » de la continuité d'une fonction \(f\) en \(x_0 \in I\) est :</p>
+\[\forall \varepsilon &gt; 0,\ \exists \delta &gt; 0 : |x - x_0| &lt; \delta \Rightarrow |f(x) - f(x_0)| &lt; \varepsilon\]
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="page"><span class="page-marker">Page 5</span></div>
+<h2>Dérivabilité</h2>
+<p>Soit \(f\) une fonction continue sur \(I \subseteq \mathbb{R}\), soit \(x_0 \in I\). On dit que \(f\) est dérivable en \(x_0\) si :</p>
+\[\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} &lt; \infty\]
+<p>On dit alors que :</p>
+\[\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0)\]
+<p>\(f'(x_0)\) est appelé le <strong>nombre dérivé</strong> de \(f\) en \(x_0\).</p>
+<p>La valeur \(f'(x_0)\) est la pente de la tangente à la courbe en \(x_0\).</p>
+<figure class="img-placeholder">
+  <img src="images/tangente-nombre-derive.png" alt="Courbe avec tangente en un point, illustrant la pente f'(x0)">
+  <figcaption>Image page 5 — Courbe avec sa tangente en \(x_0\) : la pente de la tangente vaut le nombre dérivé \(f'(x_0)\). Fichier : <code>tangente-nombre-derive.png</code></figcaption>
+</figure>
+
+<!-- ===================== PAGE 6 ===================== -->
+<div class="page"><span class="page-marker">Page 6</span></div>
+<h2>Taux d'accroissement d'une fonction sur un intervalle</h2>
+<p>Soit \(f\) continue sur \(\mathbb{R}\), soit \([a\,;\,b] \subset \mathbb{R}\).</p>
+<p>Alors :</p>
+\[T = \frac{f(b) - f(a)}{b - a}\]
+<p>= taux d'accroissement de \(f\) sur \([a\,;\,b]\).</p>
+<figure class="img-placeholder">
+  <img src="images/taux-accroissement-droite-AB.png" alt="Courbe avec droite (AB) joignant deux points A et B">
+  <figcaption>Image page 6 — La droite (AB) joignant les points de la courbe : sa pente est le taux d'accroissement. Fichier : <code>taux-accroissement-droite-AB.png</code></figcaption>
+</figure>
+<p>\(\dfrac{f(b) - f(a)}{b - a}\) est la pente de la droite \((AB)\).</p>
+
+<!-- ===================== PAGE 7 ===================== -->
+<div class="page"><span class="page-marker">Page 7</span></div>
+<h2>Taux d'accroissement et nombre dérivé</h2>
+<figure class="img-placeholder">
+  <img src="images/limite-taux-accroissement-tangente.png" alt="Courbe avec points A et B, B se rapprochant de A pour former la tangente">
+  <figcaption>Image page 7 — Le point B se rapproche de A quand h tend vers 0, jusqu'à donner la tangente en A. Fichier : <code>limite-taux-accroissement-tangente.png</code></figcaption>
+</figure>
+<p>\(A\,(x_0\,;\, f(x_0))\) ; \(B\,(x_0 + h\,;\, f(x_0 + h))\)</p>
+<ul>
+  <li>En faisant tendre \(h\) vers 0, on rapproche \(B\) de \(A\).</li>
+  <li>À la limite, \(B\) se superpose à \(A\) ⇒ on a la <strong>tangente</strong>.</li>
+  <li>Et le nombre dérivé de \(f\) en \(x_0\) = la valeur de sa pente.</li>
+</ul>
+
+<!-- ===================== PAGE 8 ===================== -->
+<div class="page"><span class="page-marker">Page 8</span></div>
+<h2>Exemple : nombre dérivé de \(f(x) = x^2\) en \(x = 1\)</h2>
+<p><strong>Exemple :</strong> soit \(f(x) = x^2\). On veut trouver le nombre dérivé en \(x = 1\) (la pente de la tangente à la courbe de \(f\) en \(x = 1\)).</p>
+<p>Cherchons à trouver :</p>
+\[\lim_{h \to 0} \frac{f(1+h) - f(1)}{h}\]
+<p>(on regarde la limite du taux d'accroissement de \(f\) entre \(x\) et \(x+h\) quand \(h\) tend vers 0.)</p>
+\[f(1+h) = (1+h)^2 = 1 + 2h + h^2\]
+\[f(1+h) - f(1) = 1 + 2h + h^2 - 1 = 2h + h^2\]
+\[\frac{f(1+h) - f(1)}{h} = \frac{2h + h^2}{h} = 2 + h\]
+<p>donc :</p>
+\[\lim_{h \to 0} \frac{f(1+h) - f(1)}{h} = 2\]
+<p>On remarque que si \(f(x) = x^2\), alors \(f'(x) = 2x\), donc \(f'(1) = 2\) : ce que nous avons bien trouvé.</p>
+
+<!-- ===================== PAGE 9 ===================== -->
+<div class="page"><span class="page-marker">Page 9</span></div>
+<h2>Généralisation à tout \(x\)</h2>
+<p>On généralise à tout \(x\). On calcule \(\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}\) en un \(x\) quelconque :</p>
+\[f(x+h) = (x+h)^2 = x^2 + 2xh + h^2\]
+\[f(x+h) - f(x) = x^2 + 2xh + h^2 - x^2 = 2xh + h^2\]
+\[\frac{f(x+h) - f(x)}{h} = \frac{2xh + h^2}{h} = 2x + h\]
+\[\lim_{h \to 0} (2x + h) = 2x \quad \text{donc} \quad f'(x) = 2x\]
+
+<!-- ===================== PAGE 10 ===================== -->
+<div class="page"><span class="page-marker">Page 10</span></div>
+<h2>Dérivées et variations</h2>
+<p>→ La dérivée donne une information sur la pente de la tangente à une courbe : sa valeur.</p>
+<p>Cette dernière, quand la fonction est dérivable, est une valeur réelle finie : \(f'(x_0)\), dérivée en \(x_0\).</p>
+<p>Pour déterminer les variations des fonctions dérivables, on regarde le signe de la dérivée.</p>
+<p><strong>Exemple :</strong> \(f(x) = x^2\). On a \(f'(x) = 2x\).<br>
+\(2x &gt; 0\) si \(x &gt; 0\), et \(2x \le 0\) si \(x \le 0\).</p>
+<p>On peut résumer ceci dans un tableau, appelé <strong>tableau de variations</strong> :</p>
+<figure class="img-placeholder">
+  <img src="images/tableau-variations-x2.png" alt="Tableau de variations de f(x) = x² : décroissante puis croissante, minimum en 0">
+  <figcaption>Image page 10 — Tableau de variations de \(f(x) = x^2\). Fichier : <code>tableau-variations-x2.png</code></figcaption>
+</figure>
+
+<!-- ===================== PAGE 11 ===================== -->
+<div class="page"><span class="page-marker">Page 11</span></div>
+<p>On rappelle la règle :</p>
+<p>Soit \(f\) une fonction dérivable.</p>
+<ul>
+  <li>\(x \in I \subset \mathbb{R}\) ; si \(f'(x) &lt; 0\) ⇒ \(f\) décroissante</li>
+  <li>\(x \in J \subset \mathbb{R}\) ; si \(f'(x) &gt; 0\) ⇒ \(f\) croissante</li>
+  <li>Si pour \(x \in \mathbb{R}\), \(f'(x) = 0\) ⇒ (extrémum)</li>
+</ul>
+<p>Étudier le signe de la dérivée = déterminer les intervalles sur lesquels la dérivée a un signe constant.</p>
+<p><strong>Exemple :</strong> \(f(x) = x^3 - 2x + 5\).<br>
+Admettons que \(f'(x) = 2x - 2\). Alors :</p>
+<p>Résolvons \(2x - 2 = 0 \Rightarrow x = 1\). Donc on se place autour de 1 :</p>
+<ul>
+  <li>si \(x &gt; 1 \Rightarrow 2x - 2 &gt; 0 \Rightarrow f'(x) &gt; 0 \Rightarrow f\) croissante</li>
+  <li>si \(x &lt; 1 \Rightarrow 2x - 2 &lt; 0 \Rightarrow f'(x) &lt; 0 \Rightarrow f\) décroissante</li>
+</ul>
+
+<!-- ===================== PAGE 12 ===================== -->
+<div class="page"><span class="page-marker">Page 12</span></div>
+<h2>Variation des fonctions</h2>
+<p>→ L'étude du signe permet de déterminer les domaines où la fonction croît de ceux où elle décroît.</p>
+<p><strong>Exemple 1 :</strong> \(f(x) = -2x^2 + 4x + 1\)</p>
+<p>\(f\) est définie et dérivable sur \(\mathbb{R}\). \(f'(x) = -4x + 4\).</p>
+<p>Étudions le signe de \(-4x + 4\). Résolvons : \(-4x + 4 = 0 \Rightarrow x = 1\).</p>
+<ul>
+  <li>si \(x &gt; 1 \Rightarrow -4x + 4 &lt; 0 \Rightarrow f'(x) &lt; 0\)</li>
+  <li>et si \(x &lt; 1 \Rightarrow -4x + 4 &gt; 0 \Rightarrow f'(x) &gt; 0\)</li>
+</ul>
+<p>On résume ces éléments dans un tableau :</p>
+<figure class="img-placeholder">
+  <img src="images/tableau-variations-moins-2x2-4x-1.png" alt="Tableau de variations de f(x) = -2x² + 4x + 1 : croissante jusqu'à 1 puis décroissante">
+  <figcaption>Image page 12 — Tableau de variations de \(f(x) = -2x^2 + 4x + 1\). Fichier : <code>tableau-variations-moins-2x2-4x-1.png</code></figcaption>
+</figure>
+
+<!-- ===================== PAGE 13 ===================== -->
+<div class="page"><span class="page-marker">Page 13</span></div>
+<p>Représentation de \(f(x) = -2x^2 + 4x + 1\) :</p>
+<figure class="img-placeholder">
+  <img src="images/representation-parabole-moins-2x2-4x-1.png" alt="Représentation graphique de la parabole f(x) = -2x² + 4x + 1">
+  <figcaption>Image page 13 — Représentation graphique de \(f(x) = -2x^2 + 4x + 1\). Fichier : <code>representation-parabole-moins-2x2-4x-1.png</code></figcaption>
+</figure>
+
+<h2>Formules de dérivées</h2>
+<table>
+  <tr><th>\(f\)</th><th>\(f'\)</th><th>Exemple</th></tr>
+  <tr><td>\(c\), constante</td><td>\(0\)</td><td>\(f(x) = 3 \Rightarrow f'(x) = 0\)</td></tr>
+  <tr><td>\(x\)</td><td>\(1\)</td><td>\(f(x) = x + 5 \Rightarrow f'(x) = 1\)</td></tr>
+  <tr><td>\(c \cdot x\)</td><td>\(c\)</td><td>\(f(x) = 3x + 1 \Rightarrow f'(x) = 3\)</td></tr>
+  <tr><td>\(x^2\)</td><td>\(2x\)</td><td>\(f(x) = x^2 + 5x + 4 \Rightarrow f'(x) = 2x + 5\)</td></tr>
+  <tr><td>\(x^3\)</td><td>\(3x^2\)</td><td>\(f(x) = x^3 + 2x - 1 \Rightarrow f'(x) = 3x^2 + 2\)</td></tr>
+  <tr><td>\(x^n\)</td><td>\(n \cdot x^{n-1}\)</td><td>…</td></tr>
+  <tr><td>\(\dfrac{1}{x}\)</td><td>\(-\dfrac{1}{x^2}\)</td><td>\(f(x) = x^2 + \dfrac{1}{x} \Rightarrow f'(x) = 2x - \dfrac{1}{x^2}\)</td></tr>
+</table>
+
+<!-- ===================== PAGE 14 ===================== -->
+<div class="page"><span class="page-marker">Page 14</span></div>
+<h2>Exemple d'étude de fonction</h2>
+<p>Soit \(f(x) = x^3 - 3x - 1\). Étudier la fonction de manière à pouvoir la tracer à la main.</p>
+<ul>
+  <li>\(f(x)\) est définie et dérivable sur \(\mathbb{R}\).</li>
+  <li>\(f'(x) = 3x^2 - 3\) ⇒ on étudie le signe de \(3x^2 - 3\).</li>
+</ul>
+<p>\(3x^2 - 3 = 0 \Leftrightarrow x^2 - 1 = 0\) (étudier \(3x^2 - 3\) revient à étudier \(x^2 - 1\)).</p>
+\[x^2 - 1 = 0 \Leftrightarrow (x+1)(x-1) = 0\]
+<p>Tableau de signes :</p>
+<table>
+  <tr><th></th><th>\(-\infty\)</th><th></th><th>\(-1\)</th><th></th><th>\(1\)</th><th></th><th>\(+\infty\)</th></tr>
+  <tr><td>\(x-1\)</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td><td>+</td><td>+</td></tr>
+  <tr><td>\(x+1\)</td><td>—</td><td>—</td><td>0</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+  <tr><td>\((x-1)(x+1)\)</td><td>+</td><td>+</td><td>0</td><td>—</td><td>0</td><td>+</td><td>+</td></tr>
+</table>
+<p>Tableau de variations :</p>
+<table>
+  <tr><th>\(x\)</th><th>\(-\infty\)</th><th></th><th>\(-1\)</th><th></th><th>\(1\)</th><th></th><th>\(+\infty\)</th></tr>
+  <tr><td>\(f'(x)\)</td><td>+</td><td>+</td><td>0</td><td>—</td><td>0</td><td>+</td><td>+</td></tr>
+  <tr><td>\(f(x)\)</td><td>↗</td><td>↗</td><td></td><td>↘</td><td></td><td>↗</td><td>↗</td></tr>
+</table>
+<p>Points remarquables : \(A\,(-1\,;\, f(-1))\) et \(B\,(1\,;\, f(1))\)</p>
+
+<!-- ===================== PAGE 15 ===================== -->
+<div class="page"><span class="page-marker">Page 15</span></div>
+<p>Calcul des valeurs :</p>
+\[f(-1) = (-1)^3 - 3(-1) - 1 = -1 + 3 - 1 = 1\]
+\[f(1) = (1)^3 - 3(1) - 1 = 1 - 3 - 1 = -3\]
+
+<!-- ===================== PAGE 16 ===================== -->
+<div class="page"><span class="page-marker">Page 16</span></div>
+<h2>Exercices : étudier les fonctions suivantes</h2>
+\[a(x) = 5x^2 + 10x - 3 \quad ; \quad b(x) = -x^2 + x - 2\]
+\[c(x) = x + \frac{1}{x},\ x &gt; 0 \quad ; \quad d(x) = -2x + 3\]
+
+<!-- ===================== PAGE 17 ===================== -->
+<div class="page"><span class="page-marker">Page 17</span></div>
+<h2>Corrections des exercices</h2>
+<p><strong>a)</strong> \(a(x) = 5x^2 + 10x - 3\) ; \(a'(x) = 10x + 10\)</p>
+\[a'(x) = 0 \Rightarrow x = -1 \quad ; \quad x &gt; -1 \Rightarrow a'(x) &gt; 0 \quad ; \quad x &lt; -1 \Rightarrow a'(x) &lt; 0\]
+<figure class="img-placeholder">
+  <img src="images/correction-a-tableau-variations.png" alt="Tableau de variations de a(x) : décroissante jusqu'à -1 puis croissante, minimum en -1">
+  <figcaption>Image page 17 — Tableau de variations de \(a(x) = 5x^2 + 10x - 3\) (minimum en \(x = -1\)). Fichier : <code>correction-a-tableau-variations.png</code></figcaption>
+</figure>
+
+<p><strong>b)</strong> \(b(x) = -x^2 + x - 2\) ; \(b'(x) = -2x + 1\)</p>
+\[b'(x) = 0 \Rightarrow x = \frac{1}{2}\]
+<figure class="img-placeholder">
+  <img src="images/correction-b-tableau-variations.png" alt="Tableau de variations de b(x) : croissante jusqu'à 1/2 puis décroissante, maximum en 1/2">
+  <figcaption>Image page 17 — Tableau de variations de \(b(x) = -x^2 + x - 2\) (maximum en \(x = 1/2\)). Fichier : <code>correction-b-tableau-variations.png</code></figcaption>
+</figure>
+
+<p><strong>c)</strong> \(c(x) = x + \dfrac{1}{x}\), \(x &gt; 0\) :</p>
+\[c'(x) = 1 - \frac{1}{x^2} = \frac{x^2 - 1}{x^2} = \frac{(x+1)(x-1)}{x^2}\]
+<p>\(x^2 &gt; 0\), \(x + 1 &gt; 0\) (car \(x &gt; 0\)), or \(x - 1 &gt; 0\) si \(x &gt; 1\).</p>
+<figure class="img-placeholder">
+  <img src="images/correction-c-tableau-variations.png" alt="Tableau de variations de c(x) = x + 1/x sur x > 0 : décroissante jusqu'à 1 puis croissante">
+  <figcaption>Image page 17 — Tableau de variations de \(c(x) = x + 1/x\) sur \(x &gt; 0\) (minimum en \(x = 1\)). Fichier : <code>correction-c-tableau-variations.png</code></figcaption>
+</figure>
+<figure class="img-placeholder">
+  <img src="images/correction-c-graphique.png" alt="Représentation graphique de c(x) = x + 1/x pour x > 0">
+  <figcaption>Image page 17 — Représentation graphique de \(c(x) = x + 1/x\) (branche pour \(x &gt; 0\)). Fichier : <code>correction-c-graphique.png</code></figcaption>
+</figure>
+
+<p><strong>d)</strong> \(d(x) = -2x + 3\) ; \(d'(x) = -2 &lt; 0 \Rightarrow d(x)\) décroissante.</p>
+<figure class="img-placeholder">
+  <img src="images/correction-d-tableau-variations.png" alt="Tableau de variations de d(x) = -2x + 3 : décroissante sur R">
+  <figcaption>Image page 17 — Tableau de variations de \(d(x) = -2x + 3\) (décroissante sur \(\mathbb{R}\)). Fichier : <code>correction-d-tableau-variations.png</code></figcaption>
+</figure>
+<figure class="img-placeholder">
+  <img src="images/correction-d-graphique.png" alt="Représentation graphique de la droite d(x) = -2x + 3">
+  <figcaption>Image page 17 — Représentation graphique de la droite \(d(x) = -2x + 3\). Fichier : <code>correction-d-graphique.png</code></figcaption>
+</figure>
+
+   <br>
+   <hr>
+   <a href="">Page suivante &rarr;</a><br>
+   <a href="index.html">Index &uarr;</a><br>
