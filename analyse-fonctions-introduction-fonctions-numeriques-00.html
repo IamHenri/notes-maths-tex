@@ -83,7 +83,25 @@ Caractérisons \(f(x) = ax + b\) pour des valeurs spécifiques de $a$ et $b$.
 <h2>Dérivabilité</h2>
 
 <p>
-  Pour une approche intuitive de la dérivabilité,  
+  Pour une approche intuitive de la dérivabilité, ce terme étant semble-t-il plus ambigü que la continuité, reste simple à comprendre.
+</p>
+<p>
+Littéralement, on dit qu'une fonction est dérivable si elle admet une dérivée. Ce qui ne vous avance pas beaucoup pour l'instant.
+</p>
+<p>Pour expliquer intuitivement les choses, on diit d'une fonction dérivable qu'elle est lisse. Ce qui signifie littéralement, qu'en imaginant que l'on puisse passer le bout de son doigt le logn de la courbe sans se piquer.  
+
+</p>
+<p>En image : une courbe lisse / En chaque point on peut trouver une tangente unique : 
+<figure class="img-placeholder">
+  <img src="images/courbe-derivable-lisse-exemple1.png" alt="Exemple de courbe lisse">
+  <figcaption>Une courbe dérivable ou lisse Fichier : <code>courbe-derivable-lisse-exemple1.png</code></figcaption>
+</figure>
+</p>
+<p>En image : une courbe non dérivable. On voit qu'on se pique en quatre points : 
+<figure class="img-placeholder">
+  <img src="images/courbe-non-derivable.png" alt="une courbe non dérivable">
+  <figcaption>Une courbe non dérivable ou non lisse en quatre points  Fichier : <code>tangente-nombre-derive.png</code></figcaption>
+</figure>
 </p>
 <p>Soit \(f\) une fonction continue sur \(I \subseteq \mathbb{R}\), soit \(x_0 \in I\). On dit que \(f\) est dérivable en \(x_0\) si :</p>
 \[\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} &lt; \infty\]
