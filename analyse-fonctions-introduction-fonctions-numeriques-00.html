@@ -53,22 +53,24 @@ render_with_liquid: false
 <p>Plus généralement, une fonction est une formule qui dépend d'au moins une variable, à laquelle sont appliquées toutes les opérations mathématiques possibles (ajouter un nombre, multiplier par un autre, inverser, mettre à une puissance, …).</p>
 
 <!-- ===================== PAGE 3 ===================== -->
-<div class="page"><span class="page-marker">Page 3</span></div>
 <h2>Description de \(f(x) = ax + b\)</h2>
 <ul>
-  <li>\(a\) : appelé le coefficient directeur<br>
-  → un pas de +1 en abscisse ⇒ un pas de \(a\) vers le haut si \(a &gt; 0\), vers le bas si \(a &lt; 0\).</li>
+  <li>\(a\) : appelé le coefficient directeur ou la pente de la droite;<br>
+  → un pas de +1 en abscisse ⇒ un pas de \(a\) vers le haut si \(a &gt; 0\), vers le bas si \(a &lt; 0\);</li>
   <li>\(b\) : ordonnée à l'origine, c'est le point où croise la droite sur l'axe des ordonnées.</li>
 </ul>
+Caractérisons \(f(x) = ax + b\) pour des valeurs spécifiques de $a$ et $b$. 
 <ul>
   <li>Cas \(a = 0,\ b \neq 0\) : \(f(x) = b\) → droite constante en \(y = b\).</li>
   <li>Cas \(a \neq 0,\ b = 0\) : fonction linéaire.</li>
 </ul>
 
 <!-- ===================== PAGE 4 ===================== -->
-<div class="page"><span class="page-marker">Page 4</span></div>
 <h2>La continuité</h2>
-<p>On dit qu'une fonction est continue si on peut tracer son graphique sans lever le crayon.</p>
+<p>
+  La continuité est un concept assez évident et intuitif. Une courbe est continue si on peut la tracer sans soulever son stylo. Voici pour l'approche intuitive. 
+</p>
+<p>Cette notion de continuité, dit que si on peut tracer le graphique d'une fonction sans lever le crayon, alors la fonction est continue. Ce qui est mathématiquement décrit sous plusieurs formes. Rappelez vous de la première. La deuxième manière de l'écrire est présentée ici pour la culture.</p>
 <p>Soit \(f\) une fonction définie sur \(I \subseteq \mathbb{R}\).</p>
 <p>\(f\) est continue en \(x_0\) si :</p>
 \[\lim_{h \to 0} \big( f(x_0 + h) - f(x_0) \big) = 0\]
@@ -78,8 +80,11 @@ render_with_liquid: false
 \[\forall \varepsilon &gt; 0,\ \exists \delta &gt; 0 : |x - x_0| &lt; \delta \Rightarrow |f(x) - f(x_0)| &lt; \varepsilon\]
 
 <!-- ===================== PAGE 5 ===================== -->
-<div class="page"><span class="page-marker">Page 5</span></div>
 <h2>Dérivabilité</h2>
+
+<p>
+  Pour une approche intuitive de la dérivabilté,  
+</p>
 <p>Soit \(f\) une fonction continue sur \(I \subseteq \mathbb{R}\), soit \(x_0 \in I\). On dit que \(f\) est dérivable en \(x_0\) si :</p>
 \[\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} &lt; \infty\]
 <p>On dit alors que :</p>
