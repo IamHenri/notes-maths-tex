@@ -1,0 +1,281 @@
+<!-- Exercices canoniques corrigés — Fonctions de deux variables (chapitres 1 à 6) -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="exercices-canoniques">
+
+<h2>Exercices canoniques corrigés</h2>
+
+<p class="intro">
+Cette série regroupe les exercices « classiques » sur les fonctions de deux variables, rangés par thème dans l'ordre du cours (topologie, domaines et lignes de niveau, limites et continuité,
+dérivées partielles et différentiabilité, extrema). Chaque solution est repliée : cherchez d'abord, puis dépliez. Les exercices sur les intégrales doubles accompagneront le chapitre correspondant.
+</p>
+
+<!-- ===================== A. TOPOLOGIE ===================== -->
+<h3>A. Topologie du plan</h3>
+
+<div class="exercice">
+<p><strong>Exercice A1 — Nature d'ensembles.</strong> Pour chaque partie, dire si elle est ouverte, fermée, bornée, compacte, connexe par arcs.</p>
+<ol type="a">
+<li>\(A=\{(x,y)\ :\ x^2+y^2\le1,\ y>0\}\)</li>
+<li>\(P=\{(x,y)\ :\ y=x^2\}\)</li>
+<li>\(C=\{(\tfrac1n,\tfrac1m)\ :\ n,m\ge1\}\)</li>
+<li>\(D=\mathbb{R}^2\setminus\{(0,0)\}\)</li>
+<li>\(T=\{x\ge0,\ y\ge0,\ x+y\le1\}\)</li>
+</ol>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(A\) est un demi-disque : borné, connexe par arcs (convexe). <em>Pas ouvert</em> : le point \((0,1)\in A\) est sur le cercle, toute boule centrée en \((0,1)\) contient des points hors du disque.
+<em>Pas fermé</em> : \((\cos\tfrac1n,\sin\tfrac1n)\in A\) converge vers \((1,0)\notin A\) (car \(y>0\) est exigé). Donc pas compact.</li>
+<li>\(P\) est fermé : si \((x_n,x_n^2)\to(a,b)\), alors \(x_n\to a\) et \(x_n^2\to a^2\), donc \(b=a^2\) et \((a,b)\in P\). Pas ouvert (aucune boule n'est contenue dans une courbe). Non borné (\((n,n^2)\in P\)), donc pas compact. Connexe par arcs (le graphe d'une fonction continue).</li>
+<li>\(C\) est borné. Pas fermé : \((\tfrac1k,\tfrac1m)\to(0,\tfrac1m)\notin C\) quand \(k\to\infty\). Pas ouvert : aucune boule n'est incluse dans \(C\) (une boule contient des points à coordonnées irrationnelles). Pas connexe par arcs (ensemble de points isolés).</li>
+<li>\(D\) est ouvert (le complémentaire \(\{(0,0)\}\) est fermé), non fermé (\((\tfrac1n,0)\to(0,0)\notin D\)), non borné, connexe par arcs (on contourne l'origine).</li>
+<li>\(T\) est un triangle plein : fermé (les inégalités larges passent à la limite), borné, donc compact ; convexe donc connexe par arcs.</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice A2 — Intérieur, adhérence, frontière.</strong> Déterminer l'intérieur, l'adhérence et la frontière de \(A=\big(]0,1[\times\{0\}\big)\cup\{(2,2)\}\).</p>
+<details>
+<summary>Solution</summary>
+<p>Aucune boule n'est incluse dans \(A\) (les points du segment ont tous leurs voisins d'ordonnée non nulle hors de \(A\), et \((2,2)\) est isolé) : \(\mathring A=\varnothing\).
+L'adhérence est l'ensemble des limites de suites de \(A\) : \(\overline A=[0,1]\times\{0\}\cup\{(2,2)\}\) (on ajoute les extrémités \((0,0)\) et \((1,0)\)).
+Donc \(\partial A=\overline A\setminus\mathring A=\overline A\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice A3 — Adhérence d'une boule.</strong> Montrer que l'adhérence de la boule ouverte \(B(0,1)\) est la boule fermée \(\overline B(0,1)\), et que sa frontière est le cercle unité.</p>
+<details>
+<summary>Solution</summary>
+<p>\((\subset)\) La boule fermée est fermée (son complémentaire \(\{\|u\|>1\}\) est ouvert : si \(\|a\|>1\), la boule \(B(a,\|a\|-1)\) est dans le complémentaire par l'inégalité triangulaire) et contient \(B(0,1)\) ; l'adhérence est incluse dans tout fermé contenant \(B(0,1)\).</p>
+<p>\((\supset)\) Si \(\|u\|\le1\), la suite \(u_n=\big(1-\tfrac1n\big)u\) est dans \(B(0,1)\) (norme \(\lt1\)) et converge vers \(u\) : \(u\in\overline{B(0,1)}\).</p>
+<p>Comme \(B(0,1)\) est ouverte, son intérieur est elle-même ; donc \(\partial B=\overline B(0,1)\setminus B(0,1)=\{\|u\|=1\}\).</p>
+</details>
+</div>
+
+<!-- ===================== B. DOMAINES ===================== -->
+<h3>B. Domaines et lignes de niveau</h3>
+
+<div class="exercice">
+<p><strong>Exercice B1 — Domaines.</strong> Déterminer et décrire le domaine de : (a) \(f=\ln(xy-1)\) ; (b) \(f=\arcsin(x^2+y^2-1)\) ; (c) \(f=\dfrac{\sqrt{y-x^2}}{x-1}\).</p>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(xy\gt1\) : la région au-dessus de la branche \(y=1/x\) (\(x\gt0\)) et la région « symétrique » dans le troisième quadrant. Ouvert, non borné, <strong>non connexe</strong> (deux morceaux).</li>
+<li>\(-1\le x^2+y^2-1\le1\iff0\le x^2+y^2\le2\) : le disque fermé de rayon \(\sqrt2\). Compact, convexe.</li>
+<li>\(y\ge x^2\) et \(x\ne1\) : l'intérieur de la parabole, bord compris, privé de la droite \(x=1\). Non borné, ni ouvert (les points de la parabole sont dans le domaine mais pas intérieurs), ni fermé (\((1,y)\), \(y\gt1\), est limite de points du domaine), et non connexe (deux morceaux, \(x\lt1\) et \(x\gt1\)).</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice B2 — Lignes de niveau.</strong> Décrire les lignes de niveau de : (a) \(f=\dfrac{y}{x^2}\) ; (b) \(f=x^2-2x+y^2\) ; (c) \(f=(x-y)^2\).</p>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(f=c\iff y=cx^2\) avec \(x\ne0\) : la parabole \(y=cx^2\) <em>privée de son sommet</em> \((0,0)\), pour tout \(c\) (pour \(c=0\) : l'axe des abscisses privé de l'origine).</li>
+<li>\(f=(x-1)^2+y^2-1\) : \(f=c\iff(x-1)^2+y^2=c+1\) : cercle de centre \((1,0)\) et de rayon \(\sqrt{c+1}\) si \(c\gt-1\) ; le point \((1,0)\) si \(c=-1\) ; vide si \(c\lt-1\).</li>
+<li>\(c\gt0\) : deux droites parallèles \(y=x\pm\sqrt c\) ; \(c=0\) : la droite \(y=x\) ; \(c\lt0\) : vide.</li>
+</ol>
+</details>
+</div>
+
+<!-- ===================== C. LIMITES ET CONTINUITÉ ===================== -->
+<h3>C. Limites et continuité</h3>
+
+<div class="exercice">
+<p><strong>Exercice C1 — Limites en \((0,0)\).</strong> Étudier l'existence de la limite en \((0,0)\) de :</p>
+<ol type="a">
+<li>\(\dfrac{x^4}{x^2+y^2}\)</li>
+<li>\(\dfrac{x^2+y^2}{|x|+|y|}\)</li>
+<li>\(\dfrac{xy}{|x|+|y|}\)</li>
+<li>\(\dfrac{x-y}{x+y}\) (\(x+y\ne0\))</li>
+<li>\(\dfrac{x^2y^2}{x^4+y^4}\)</li>
+<li>\(\dfrac{1-\cos\sqrt{x^2+y^2}}{x^2+y^2}\)</li>
+</ol>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(\dfrac{x^2}{x^2+y^2}\le1\) donc \(0\le f\le x^2\to0\). Limite \(0\).</li>
+<li>\(x^2+y^2\le(|x|+|y|)^2\), donc \(0\le f\le|x|+|y|\to0\). Limite \(0\).</li>
+<li>\(\dfrac{|x|}{|x|+|y|}\le1\) donc \(|f|\le|y|\to0\). Limite \(0\).</li>
+<li>Le long de \(y=0\) : \(f=1\) ; le long de \(x=0\) : \(f=-1\). <strong>Pas de limite.</strong></li>
+<li>Le long de \(y=0\) : \(f=0\) ; le long de \(y=x\) : \(f=\dfrac{x^4}{2x^4}=\dfrac12\). <strong>Pas de limite.</strong></li>
+<li>Avec \(u=\sqrt{x^2+y^2}\to0^+\) : \(\dfrac{1-\cos u}{u^2}\to\dfrac12\). Limite \(\tfrac12\).</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice C2 — Un problème à paramètres.</strong> Pour \(p,q\gt0\), on pose \(f(x,y)=\dfrac{|x|^p\,|y|^q}{x^2+y^2}\) si \((x,y)\ne(0,0)\) et \(f(0,0)=0\). Pour quels \((p,q)\) la fonction \(f\) est-elle continue en \((0,0)\) ?</p>
+<details>
+<summary>Solution</summary>
+<p>En polaires, \(f(r\cos\theta,r\sin\theta)=r^{p+q-2}\,|\cos\theta|^p|\sin\theta|^q\).</p>
+<ul>
+<li>Si \(p+q\gt2\) : \(|f|\le r^{p+q-2}\to0\) (majoration uniforme en \(\theta\)). \(f\) est continue en \((0,0)\).</li>
+<li>Si \(p+q=2\) : \(f(t,t)=\dfrac{t^{p+q}}{2t^2}=\dfrac12\), alors que \(f(t,0)=0\) : pas de limite, \(f\) n'est pas continue.</li>
+<li>Si \(p+q\lt2\) : \(f(t,t)=\tfrac12t^{p+q-2}\to+\infty\) : pas de limite.</li>
+</ul>
+<p><strong>Conclusion.</strong> \(f\) est continue en \((0,0)\) si et seulement si \(p+q\gt2\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice C3 — Ouverts et fermés définis par une fonction continue.</strong> Soit \(f:\mathbb{R}^2\to\mathbb{R}\) continue. (a) Montrer que \(U=\{f\gt0\}\) est ouvert. (b) En déduire que \(\{xy\gt1\}\) est ouvert et que \(\{x^2+y^2\le1\}\) est fermé.</p>
+<details>
+<summary>Solution</summary>
+<p>(a) Soit \(a\in U\) et \(\varepsilon=f(a)\gt0\). Par continuité en \(a\), il existe \(\delta\gt0\) tel que \(\|u-a\|\lt\delta\Rightarrow|f(u)-f(a)|\lt f(a)\), donc \(f(u)\gt0\). Ainsi \(B(a,\delta)\subset U\) : \(U\) est ouvert.</p>
+<p>(b) \(\{xy\gt1\}=\{f\gt0\}\) pour \(f(x,y)=xy-1\), continue : ouvert. Et \(\{x^2+y^2\le1\}\) est le complémentaire de \(\{g\gt0\}\) avec \(g=x^2+y^2-1\), donc fermé.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice C4 — Points antipodaux (valeurs intermédiaires).</strong> Soit \(f\) une fonction continue sur le cercle unité \(\mathcal{C}\). Montrer qu'il existe deux points <em>diamétralement opposés</em> \(u,-u\) de \(\mathcal{C}\) tels que \(f(u)=f(-u)\).</p>
+<details>
+<summary>Solution</summary>
+<p>Posons \(g(\theta)=f(\cos\theta,\sin\theta)-f(-\cos\theta,-\sin\theta)\), continue sur \([0,\pi]\) (composée de fonctions continues).
+On a \(g(0)=f(1,0)-f(-1,0)\) et \(g(\pi)=f(-1,0)-f(1,0)=-g(0)\). Donc \(g(0)\) et \(g(\pi)\) sont de signes opposés (ou nuls), et le théorème des valeurs intermédiaires donne un \(\theta_0\in[0,\pi]\) avec \(g(\theta_0)=0\).
+Le point \(u=(\cos\theta_0,\sin\theta_0)\) convient.</p>
+</details>
+</div>
+
+<!-- ===================== D. DERIVEES ===================== -->
+<h3>D. Dérivées partielles et différentiabilité</h3>
+
+<div class="exercice">
+<p><strong>Exercice D1 — Calculs.</strong> Calculer les dérivées partielles de : (a) \(f=x\,e^{xy}\) ; (b) \(f=\sqrt{1+x^2y^2}\) ; (c) \(f=\dfrac{x-y}{x+y}\) ; (d) \(f=\arctan\dfrac xy\) (\(y\ne0\)).</p>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(f_x=(1+xy)e^{xy}\) ; \(f_y=x^2e^{xy}\).</li>
+<li>\(f_x=\dfrac{xy^2}{\sqrt{1+x^2y^2}}\) ; \(f_y=\dfrac{x^2y}{\sqrt{1+x^2y^2}}\).</li>
+<li>\(f_x=\dfrac{(x+y)-(x-y)}{(x+y)^2}=\dfrac{2y}{(x+y)^2}\) ; \(f_y=\dfrac{-(x+y)-(x-y)}{(x+y)^2}=\dfrac{-2x}{(x+y)^2}\).</li>
+<li>\(f_x=\dfrac{1/y}{1+x^2/y^2}=\dfrac{y}{x^2+y^2}\) ; \(f_y=\dfrac{-x/y^2}{1+x^2/y^2}=\dfrac{-x}{x^2+y^2}\).</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice D2 — Une fonction de classe \(C^1\) à recollement.</strong> Soit \(f(x,y)=\dfrac{x^2y^2}{x^2+y^2}\) si \((x,y)\ne(0,0)\), \(f(0,0)=0\). Montrer que \(f\) est différentiable en \((0,0)\), puis de classe \(C^1\) sur \(\mathbb{R}^2\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(f(h,0)=f(0,k)=0\) donc \(\partial_xf(0,0)=\partial_yf(0,0)=0\). Comme \(x^2y^2\le\frac{\rho^4}{4}\), on a \(\dfrac{|f(h,k)|}{\rho}\le\dfrac\rho4\to0\) : \(f\) est différentiable en \((0,0)\), de différentielle nulle.</p>
+<p>Hors de l'origine, \(f_x=\dfrac{2xy^4}{(x^2+y^2)^2}\) et \(f_y=\dfrac{2x^4y}{(x^2+y^2)^2}\). Comme \(\dfrac{y^4}{(x^2+y^2)^2}\le1\), \(|f_x|\le2|x|\to0\) ; de même \(|f_y|\le2|y|\to0\).
+Les dérivées partielles tendent vers \(0=f_x(0,0)=f_y(0,0)\) : elles sont continues en \((0,0)\), donc \(f\) est de classe \(C^1\) sur \(\mathbb{R}^2\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice D3 — Non différentiable.</strong> Soit \(f(x,y)=\dfrac{xy}{\sqrt{x^2+y^2}}\), \(f(0,0)=0\). Étudier la continuité, les dérivées partielles et la différentiabilité en \((0,0)\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(|f|\le\frac12\sqrt{x^2+y^2}\to0\) : continue. \(f(h,0)=f(0,k)=0\) donc \(\partial_xf(0,0)=\partial_yf(0,0)=0\).</p>
+<p>Différentiabilité : \(\dfrac{f(h,k)}{\rho}=\dfrac{hk}{h^2+k^2}=\tfrac12\sin2\theta\), qui n'a pas de limite en \((0,0)\) (elle vaut \(\tfrac12\) sur \(k=h\), \(0\) sur \(k=0\)). Donc \(f\) n'est <strong>pas différentiable</strong> en \((0,0)\), bien que continue et à dérivées partielles.
+(Autre argument : \(D_vf(0)=\lim\frac{f(tv)}{t}=v_1v_2\ne0=\nabla f(0)\cdot v\) pour \(v=\tfrac1{\sqrt2}(1,1)\).)</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice D4 — Plan tangent et approximation.</strong> Donner l'équation du plan tangent à \(z=x\,e^y\) au point d'abscisse \(1\) et d'ordonnée \(0\), puis estimer \(1{,}02\,e^{-0{,}03}\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(f(1,0)=1\), \(f_x=e^y=1\), \(f_y=xe^y=1\) en \((1,0)\). Plan : \(z=1+(x-1)+y=x+y\).
+Estimation : \(x=1{,}02\), \(y=-0{,}03\) donne \(z\approx0{,}99\). (Valeur exacte : \(0{,}98985\dots\))</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice D5 — Règle de la chaîne.</strong> Soit \(f=f(s,t)\) de classe \(C^1\) et \(u(x,y)=f(x^2-y^2,\ 2xy)\). Calculer \(u_x\) et \(u_y\), puis montrer que \(u_x^2+u_y^2=4(x^2+y^2)\big(f_s^2+f_t^2\big)\).</p>
+<details>
+<summary>Solution</summary>
+<p>Avec \(s=x^2-y^2\), \(t=2xy\) : \(u_x=2x\,f_s+2y\,f_t\) et \(u_y=-2y\,f_s+2x\,f_t\) (les \(f_s,f_t\) sont évaluées en \((s,t)\)).</p>
+<p>\(u_x^2+u_y^2=(4x^2f_s^2+8xy\,f_sf_t+4y^2f_t^2)+(4y^2f_s^2-8xy\,f_sf_t+4x^2f_t^2)=4(x^2+y^2)(f_s^2+f_t^2)\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice D6 — Laplacien d'une fonction radiale.</strong> Soit \(f(x,y)=g(r)\) avec \(r=\sqrt{x^2+y^2}\) et \(g\) de classe \(C^2\) sur \(]0,+\infty[\). Montrer que \(\Delta f=g''(r)+\dfrac{g'(r)}{r}\). En déduire les fonctions radiales harmoniques.</p>
+<details>
+<summary>Solution</summary>
+<p>\(\partial_xr=\frac xr\), donc \(f_x=g'(r)\frac xr\) et
+\[
+f_{xx}=g''(r)\frac{x^2}{r^2}+g'(r)\Big(\frac1r-\frac{x^2}{r^3}\Big).
+\]
+De même \(f_{yy}=g''\frac{y^2}{r^2}+g'\big(\frac1r-\frac{y^2}{r^3}\big)\). En additionnant (avec \(x^2+y^2=r^2\)) : \(\Delta f=g''+g'\big(\frac2r-\frac1r\big)=g''+\frac{g'}{r}\).</p>
+<p>\(\Delta f=0\iff g''+\frac{g'}r=0\iff(rg')'=0\iff rg'=A\iff g(r)=A\ln r+B\).
+Les fonctions radiales harmoniques sur \(\mathbb{R}^2\setminus\{0\}\) sont les \(A\ln\sqrt{x^2+y^2}+B\).</p>
+</details>
+</div>
+
+<!-- ===================== E. EXTREMA ===================== -->
+<h3>E. Extrema</h3>
+
+<div class="exercice">
+<p><strong>Exercice E1 — Étude complète.</strong> Étudier les extrema locaux et globaux de \(f(x,y)=x^4+y^4-4xy\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(\nabla f=(4x^3-4y,\ 4y^3-4x)=0\iff y=x^3,\ x=y^3\), d'où \(x=x^9\), \(x\in\{0,1,-1\}\) : points critiques \((0,0)\), \((1,1)\), \((-1,-1)\).
+\(r=12x^2\), \(s=-4\), \(t=12y^2\).</p>
+<ul>
+<li>\((0,0)\) : \(r=t=0\), \(\Delta=-16\lt0\) : <strong>col</strong>.</li>
+<li>\((\pm1,\pm1)\) (même signe) : \(r=t=12\), \(\Delta=144-16=128\gt0\), \(r\gt0\) : <strong>minima locaux stricts</strong>, de valeur \(f=1+1-4=-2\).</li>
+</ul>
+<p>Minimum global : \(f\ge x^4+y^4-2x^2-2y^2\to+\infty\) à l'infini (on utilise \(4|xy|\le2x^2+2y^2\)), donc un minimum global existe ; c'est un minimum local, donc il vaut \(-2\), atteint en \((1,1)\) et \((-1,-1)\). Pas de maximum (\(f\to+\infty\)).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice E2 — Quand \(\Delta=0\).</strong> Étudier l'extremum éventuel en \((0,0)\) de : (a) \(f=x^2+y^4\) ; (b) \(f=x^2-y^4\) ; (c) \(f=x^2+y^3\).</p>
+<details>
+<summary>Solution</summary>
+<p>Dans les trois cas, \((0,0)\) est point critique avec \(r=2,\ s=0,\ t=0\), donc \(\Delta=0\) : le critère ne conclut pas. On étudie directement.</p>
+<ol type="a">
+<li>\(f\ge0=f(0,0)\), avec égalité seulement en \((0,0)\) : minimum global strict.</li>
+<li>\(f(x,0)=x^2\gt0\) et \(f(0,y)=-y^4\lt0\) : \(f\) prend des valeurs des deux signes près de \((0,0)\), où elle vaut \(0\) : <strong>col</strong> (pas d'extremum).</li>
+<li>\(f(0,y)=y^3\) change de signe : pas d'extremum.</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice E3 — Extrema sur un compact.</strong> Déterminer le minimum et le maximum de \(f(x,y)=x^2-xy+y^2\) sur le disque fermé \(D=\{x^2+y^2\le1\}\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(D\) est compact et \(f\) continue : les extrema existent.</p>
+<p><em>Intérieur.</em> \(\nabla f=(2x-y,\ 2y-x)=0\) donne \((0,0)\), où \(f=0\) (et \(\Delta=3\gt0\), \(r=2\gt0\) : minimum local).</p>
+<p><em>Frontière.</em> Avec \(x=\cos\theta,\ y=\sin\theta\) : \(f=1-\cos\theta\sin\theta=1-\tfrac12\sin2\theta\in\big[\tfrac12,\tfrac32\big]\), le maximum \(\tfrac32\) étant atteint pour \(\sin2\theta=-1\), soit \(\theta=-\frac\pi4\) ou \(\frac{3\pi}{4}\).</p>
+<p><strong>Conclusion.</strong> Minimum \(0\) en \((0,0)\) ; maximum \(\tfrac32\) en \(\pm\big(\tfrac1{\sqrt2},-\tfrac1{\sqrt2}\big)\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice E4 — Problème d'optimisation.</strong> Parmi les pavés droits de volume \(1\), lequel a la plus petite surface ?</p>
+<details>
+<summary>Solution</summary>
+<p>Soient \(x,y\gt0\) les côtés de la base ; la hauteur est \(\dfrac1{xy}\). La surface vaut
+\[
+S(x,y)=2\Big(xy+\frac1x+\frac1y\Big),\qquad x,y\gt0.
+\]
+<em>Par les points critiques.</em> \(S_x=2\big(y-\tfrac1{x^2}\big)=0\) et \(S_y=2\big(x-\tfrac1{y^2}\big)=0\) donnent \(x=y=1\). Au point \((1,1)\) : \(r=\frac4{x^3}=4\), \(s=2\), \(t=4\), \(\Delta=12\gt0\), \(r\gt0\) : minimum local.</p>
+<p><em>Globalement, par l'inégalité arithmético-géométrique.</em> Pour trois réels positifs, \(xy+\frac1x+\frac1y\ge3\sqrt[3]{xy\cdot\frac1x\cdot\frac1y}=3\), avec égalité si et seulement si \(xy=\frac1x=\frac1y\), c'est-à-dire \(x=y=1\).
+Donc \(S\ge6\), minimum atteint pour le <strong>cube</strong> de côté \(1\), de surface \(6\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice E5 — Droite des moindres carrés.</strong> On dispose des trois points \((0,1)\), \((1,3)\), \((2,4)\). Déterminer \(a,b\) minimisant \(E(a,b)=\sum_{i}(y_i-ax_i-b)^2\), c'est-à-dire la droite de régression \(y=ax+b\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(E(a,b)=(1-b)^2+(3-a-b)^2+(4-2a-b)^2\). Point critique : \(\partial_aE=0\) et \(\partial_bE=0\), qui s'écrivent
+\[
+\Big(\sum x_i^2\Big)a+\Big(\sum x_i\Big)b=\sum x_iy_i,\qquad\Big(\sum x_i\Big)a+nb=\sum y_i .
+\]
+Ici \(\sum x_i=3\), \(\sum x_i^2=5\), \(\sum y_i=8\), \(\sum x_iy_i=0+3+8=11\), \(n=3\), d'où
+\(5a+3b=11\) et \(3a+3b=8\). En soustrayant : \(2a=3\), \(a=\frac32\), puis \(b=\frac83-\frac32=\frac76\).</p>
+<p>Nature : \(E_{aa}=2\sum x_i^2=10\), \(E_{ab}=2\sum x_i=6\), \(E_{bb}=2n=6\), \(\Delta=60-36=24\gt0\), \(E_{aa}\gt0\) : minimum local. Comme \(E\) est une fonction quadratique à Hessienne définie positive, c'est un minimum global.</p>
+<p><strong>Droite de régression</strong> : \(y=\dfrac32x+\dfrac76\).</p>
+</details>
+</div>
+
+</section>

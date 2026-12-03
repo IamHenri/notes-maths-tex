@@ -93,16 +93,18 @@ Littéralement, on dit qu'une fonction est dérivable si elle admet une dérivé
 </p>
 <p>En image : une courbe lisse / En chaque point on peut trouver une tangente unique : 
 <figure class="img-placeholder">
-  <img src="images/courbe-derivable-lisse-exemple1.png" alt="Exemple de courbe lisse">
-  <figcaption>Une courbe dérivable ou lisse Fichier : <code>courbe-derivable-lisse-exemple1.png</code></figcaption>
+  <img src="images/courbe-derivable-lisse-exemple1.png" alt="Exemple de courbe lisse" width="50%">
+  <figcaption>Une courbe dérivable ou lisse </figcaption>
 </figure>
 </p>
 <p>En image : une courbe non dérivable. On voit qu'on se pique en quatre points : 
 <figure class="img-placeholder">
-  <img src="images/courbe-non-derivable.png" alt="une courbe non dérivable">
-  <figcaption>Une courbe non dérivable ou non lisse en quatre points  Fichier : <code>tangente-nombre-derive.png</code></figcaption>
+  <img src="images/courbe-non-derivable-exemple2.png" alt="une courbe non dérivable" width="50%">
+  <figcaption>Une courbe non dérivable ou non lisse en quatre points </figcaption>
 </figure>
 </p>
+
+<h3>Définition mathématiques de la dérivée</h3>
 <p>Soit \(f\) une fonction continue sur \(I \subseteq \mathbb{R}\), soit \(x_0 \in I\). On dit que \(f\) est dérivable en \(x_0\) si :</p>
 \[\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} &lt; \infty\]
 <p>On dit alors que :</p>
@@ -111,12 +113,34 @@ Littéralement, on dit qu'une fonction est dérivable si elle admet une dérivé
 <p>La valeur \(f'(x_0)\) est la pente de la tangente à la courbe en \(x_0\).</p>
 <figure class="img-placeholder">
   <img src="images/tangente-nombre-derive.png" alt="Courbe avec tangente en un point, illustrant la pente f'(x0)">
-  <figcaption>Image page 5 — Courbe avec sa tangente en \(x_0\) : la pente de la tangente vaut le nombre dérivé \(f'(x_0)\). Fichier : <code>tangente-nombre-derive.png</code></figcaption>
+  <figcaption>Courbe avec sa tangente en \(x_0\) </figcaption>
+  La pente de la tangente vaut le nombre dérivé \(f'(x_0)\).
 </figure>
 
 <!-- ===================== PAGE 6 ===================== -->
-<div class="page"><span class="page-marker">Page 6</span></div>
+ <p>
+On vient de voir cette limite :  
+\[\lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0)\]
+Quand la limite existe, on l'appelle nombre dérivé. Ce nombre dérivé, est une valeur en chaque point de l'axe des abscisses où la fonction est dérivable, donne la pente de la tangente à la courbe en chaque point où elle peut être calculée.  
+</p>
+<p>Avant de travailler sur cette limite on va tout d'abord introduire un outil assez puissant, qui permet de donner une inclinaison, ou pente, entre deux points du plan. </p>
 <h2>Taux d'accroissement d'une fonction sur un intervalle</h2>
+<p>Avant de parler de taux d'accroissement sur des points d'une courbe, on regarde ceci dans le plan pour deux points quelconque. </p>
+<p>Soient $A=(x_A ; y_A)$ et $B = (x_b ; y_B)$ deux points distincts du plan. Alors, on peut construire ce rapport, dans la mesure où $A$ et $B$ n'ont pas même ordonnée:
+  $$
+a = \dfrac{y_B - y_A}{x_B-x_A}
+  $$
+  Alors, $a$ est la pente de la droite passant par $A$ et $B$. 
+</p>
+<p>Ce rapport permet d'obtenir la pente d'une droite définie à l'aide deux points dont on a les coordonnées. </p>
+<p>On va maintenant prendre deux points sur une courbe. Autrement dit, pour une fonction $f$ définie et continue sur un intervalle non vide, on prend deux points de cet intervalle : $a$ et $b$.  </p>
+<p>On calcul par la fonction $f$ la valeur de $f(a)$: on obtient le point de coordonnées $A = (a ; f(a))$. Et de même pour une abscisse $b$, on construit le point $B=(b ; f(b))$. Ces deux points sont sur la courbe de $f$. </p>
+<p></p>
+<p></p>
+
+
+
+
 <p>Soit \(f\) continue sur \(\mathbb{R}\), soit \([a\,;\,b] \subset \mathbb{R}\).</p>
 <p>Alors :</p>
 \[T = \frac{f(b) - f(a)}{b - a}\]

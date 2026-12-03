@@ -1,0 +1,319 @@
+<!-- Chapitre 1 — Topologie du plan -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="ch1-topologie-plan">
+
+<h2>Chapitre 1 — Topologie du plan \(\mathbb{R}^2\)</h2>
+
+<p class="intro">
+Avant d'étudier des fonctions de deux variables, il faut savoir parler de <em>proximité</em> dans le plan :
+que veut dire « \((x,y)\) est proche de \((a,b)\) » ? Qu'est-ce qu'un domaine « sans bord », un domaine « avec bord » ?
+Ce chapitre fournit le vocabulaire (boules, ouverts, fermés, bornés, compacts, connexes) dont tous les chapitres suivants
+(limites, continuité, dérivées, intégrales) ont besoin.
+</p>
+
+<h3>1. Le plan, sa norme, sa distance</h3>
+
+<p>
+On identifie le plan à \(\mathbb{R}^2=\{(x,y)\ :\ x,y\in\mathbb{R}\}\). Un point est noté \(u=(x,y)\).
+Pour mesurer la « taille » d'un point (sa distance à l'origine), on utilise la <strong>norme euclidienne</strong> :
+</p>
+\[
+\|u\| = \|(x,y)\|_2=\sqrt{x^2+y^2}.
+\]
+<p>La <strong>distance</strong> entre \(u=(x,y)\) et \(a=(a_1,a_2)\) est \(\|u-a\|=\sqrt{(x-a_1)^2+(y-a_2)^2}\) : c'est la longueur usuelle du segment \([a,u]\).</p>
+
+<div class="propriete">
+<p><strong>Propriétés.</strong> Pour tous \(u,v\in\mathbb{R}^2\) et \(\lambda\in\mathbb{R}\) :</p>
+<ul>
+<li>\(\|u\|\ge 0\), et \(\|u\|=0 \iff u=(0,0)\) ;</li>
+<li>\(\|\lambda u\|=|\lambda|\,\|u\|\) ;</li>
+<li><strong>inégalité triangulaire</strong> : \(\|u+v\|\le \|u\|+\|v\|\).</li>
+</ul>
+</div>
+
+<p>
+<strong>Deux autres normes pratiques.</strong> On utilise aussi
+\(\|u\|_1=|x|+|y|\) et \(\|u\|_\infty=\max(|x|,|y|)\). Elles sont plus simples à manipuler dans les calculs,
+et on a l'encadrement
+</p>
+\[
+\|u\|_\infty\ \le\ \|u\|_2\ \le\ \|u\|_1\ \le\ 2\,\|u\|_\infty .
+\]
+
+<div class="preuve">
+<p><em>Preuve.</em> D'une part \(\max(x^2,y^2)\le x^2+y^2\), donc \(\|u\|_\infty\le\|u\|_2\).
+D'autre part \((|x|+|y|)^2=x^2+y^2+2|xy|\ge x^2+y^2\), donc \(\|u\|_2\le\|u\|_1\).
+Enfin \(|x|+|y|\le 2\max(|x|,|y|)\). \(\square\)</p>
+</div>
+
+<p>
+<strong>Conséquence importante.</strong> Si une quantité est petite pour l'une de ces normes, elle l'est pour les deux autres
+(au facteur 2 près). Pour parler de « proximité », le choix de la norme n'a donc pas d'importance :
+on prendra celle qui simplifie les calculs.
+</p>
+
+<h3>2. Boules (disques) ouvertes et fermées</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soient \(a\in\mathbb{R}^2\) et \(r>0\).</p>
+<ul>
+<li>La <strong>boule ouverte</strong> de centre \(a\) et de rayon \(r\) est \(B(a,r)=\{u\in\mathbb{R}^2\ :\ \|u-a\|<r\}\).</li>
+<li>La <strong>boule fermée</strong> est \(\overline{B}(a,r)=\{u\in\mathbb{R}^2\ :\ \|u-a\|\le r\}\).</li>
+</ul>
+</div>
+
+<p>
+Dans \(\mathbb{R}^2\), pour la norme euclidienne, une boule est un <strong>disque</strong> (ouvert : sans le cercle bord ;
+fermé : avec le cercle). Pour \(\|\cdot\|_\infty\), c'est un <strong>carré</strong> \(]a_1-r,a_1+r[\,\times\,]a_2-r,a_2+r[\) ;
+pour \(\|\cdot\|_1\), c'est un <strong>losange</strong>.
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 1.</strong> \(B((0,0),1)\) est le disque ouvert \(\{x^2+y^2<1\}\) ; \(B((0,0),1)\) pour \(\|\cdot\|_\infty\) est le carré ouvert \(]-1,1[^2\).
+Le point \((0{,}9;\,0{,}9)\) est dans le carré mais pas dans le disque (\(0{,}81+0{,}81=1{,}62>1\)).</p>
+</div>
+
+<h3>3. Ouverts et fermés</h3>
+
+<div class="definition">
+<p><strong>Définition (ouvert).</strong> Une partie \(U\subset\mathbb{R}^2\) est <strong>ouverte</strong> si
+pour tout point \(a\in U\), il existe \(r>0\) tel que \(B(a,r)\subset U\).</p>
+<p>Autrement dit : <em>depuis chaque point de \(U\), on peut bouger un tout petit peu dans toutes les directions sans sortir de \(U\)</em>.
+Un ouvert ne contient donc aucun point de son bord.</p>
+</div>
+
+<div class="definition">
+<p><strong>Définition (fermé).</strong> Une partie \(F\subset\mathbb{R}^2\) est <strong>fermée</strong> si son complémentaire
+\(\mathbb{R}^2\setminus F\) est ouvert.</p>
+</div>
+
+<p><strong>Attention :</strong> « fermé » n'est pas le contraire d'« ouvert » ! Une partie peut être ouverte et fermée, ou ni l'une ni l'autre.</p>
+
+<div class="exemple">
+<p><strong>Exemple 2 (le disque ouvert est ouvert).</strong> Soit \(D=B((0,0),1)\) et \(a\in D\), donc \(\|a\|<1\).
+Posons \(r=1-\|a\|>0\). Si \(u\in B(a,r)\), alors
+\[
+\|u\|\le\|u-a\|+\|a\|<r+\|a\|=1,
+\]
+donc \(u\in D\). Ainsi \(B(a,r)\subset D\) : \(D\) est ouvert.
+(Le même argument montre que <em>toute boule ouverte est un ouvert</em>.)</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 3 (un demi-plan ouvert).</strong> \(H=\{(x,y)\ :\ x+y>0\}\) est ouvert.
+Soit \(a=(a_1,a_2)\in H\) et \(r=\dfrac{a_1+a_2}{\sqrt2}>0\). Si \(\|u-a\|<r\), alors, par Cauchy–Schwarz,
+\(|(x+y)-(a_1+a_2)|\le \sqrt2\,\|u-a\|<\sqrt2\, r=a_1+a_2\), d'où \(x+y>0\). Donc \(B(a,r)\subset H\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Catalogue d'exemples.</strong></p>
+<table class="tableau">
+<thead><tr><th>Partie</th><th>Ouverte ?</th><th>Fermée ?</th></tr></thead>
+<tbody>
+<tr><td>\(\{x^2+y^2<1\}\) (disque ouvert)</td><td>oui</td><td>non</td></tr>
+<tr><td>\(\{x^2+y^2\le1\}\) (disque fermé)</td><td>non</td><td>oui</td></tr>
+<tr><td>\(\{x^2+y^2=1\}\) (cercle)</td><td>non</td><td>oui</td></tr>
+<tr><td>\(\{y>0\}\) (demi-plan ouvert)</td><td>oui</td><td>non</td></tr>
+<tr><td>\(\{y\ge0\}\) (demi-plan fermé)</td><td>non</td><td>oui</td></tr>
+<tr><td>\([0,1[\,\times\,[0,1]\)</td><td>non</td><td>non</td></tr>
+<tr><td>\(\mathbb{R}^2\) et \(\varnothing\)</td><td>oui</td><td>oui</td></tr>
+<tr><td>\(\{(a,b)\}\) (un point)</td><td>non</td><td>oui</td></tr>
+<tr><td>\(\{xy=1\}\) (hyperbole)</td><td>non</td><td>oui</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="propriete">
+<p><strong>Propriétés.</strong></p>
+<ul>
+<li>Une réunion <em>quelconque</em> d'ouverts est un ouvert ; une intersection <em>finie</em> d'ouverts est un ouvert.</li>
+<li>Une intersection <em>quelconque</em> de fermés est un fermé ; une réunion <em>finie</em> de fermés est un fermé.</li>
+</ul>
+</div>
+
+<p class="attention">
+<strong>Piège.</strong> « Finie » est indispensable : \(\bigcap_{n\ge1}B\big((0,0),\tfrac1n\big)=\{(0,0)\}\) est une intersection
+(infinie) d'ouverts qui n'est pas ouverte.
+</p>
+
+<h3>4. Intérieur, adhérence, frontière</h3>
+
+<div class="definition">
+<p><strong>Définitions.</strong> Soit \(A\subset\mathbb{R}^2\) et \(a\in\mathbb{R}^2\).</p>
+<ul>
+<li>\(a\) est un point <strong>intérieur</strong> à \(A\) s'il existe \(r>0\) tel que \(B(a,r)\subset A\). L'ensemble de ces points est l'<strong>intérieur</strong> \(\mathring{A}\).</li>
+<li>\(a\) est un point <strong>adhérent</strong> à \(A\) si toute boule \(B(a,r)\), \(r>0\), rencontre \(A\). L'ensemble de ces points est l'<strong>adhérence</strong> \(\overline{A}\).</li>
+<li>La <strong>frontière</strong> de \(A\) est \(\partial A=\overline{A}\setminus\mathring{A}\).</li>
+</ul>
+</div>
+
+<p>
+Idée : \(\mathring A\) est « \(A\) privé de son bord », \(\overline A\) est « \(A\) avec son bord », et \(\partial A\) est le bord.
+On a toujours \(\mathring A\subset A\subset\overline A\). De plus : \(A\) est ouvert \(\iff A=\mathring A\), et \(A\) est fermé \(\iff A=\overline A\).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 4.</strong> Pour \(A=[0,1[\,\times\,]0,1]\) :
+\(\mathring A=\,]0,1[\,\times\,]0,1[\), \(\overline A=[0,1]^2\), et \(\partial A\) est le bord du carré unité (les quatre côtés).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 5 (un cas surprenant).</strong> Soit \(A=\mathbb{Q}^2\) (points à coordonnées rationnelles).
+Toute boule contient des points à coordonnées rationnelles, donc \(\overline A=\mathbb{R}^2\) ; mais aucune boule n'est contenue dans \(A\),
+donc \(\mathring A=\varnothing\) et \(\partial A=\mathbb{R}^2\).</p>
+</div>
+
+<h3>5. Suites dans le plan</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Une suite \(u_n=(x_n,y_n)\) <strong>converge</strong> vers \(\ell=(a,b)\) si \(\|u_n-\ell\|\to0\).</p>
+</div>
+
+<div class="propriete">
+<p><strong>Proposition.</strong> \(u_n\to(a,b)\) si et seulement si \(x_n\to a\) <em>et</em> \(y_n\to b\).</p>
+</div>
+
+<div class="preuve">
+<p><em>Preuve.</em> On a \(\max(|x_n-a|,|y_n-b|)\le\|u_n-\ell\|_2\le|x_n-a|+|y_n-b|\), et l'on conclut par encadrement. \(\square\)</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 6.</strong> \(u_n=\Big(\dfrac{1}{n},\ \dfrac{n+1}{n}\Big)\to(0,1)\).
+Et \(u_n=\big((-1)^n,\ \tfrac1n\big)\) ne converge pas, car sa première coordonnée diverge.</p>
+</div>
+
+<div class="propriete">
+<p><strong>Caractérisation séquentielle.</strong></p>
+<ul>
+<li>\(a\in\overline A\iff\) il existe une suite d'éléments de \(A\) qui converge vers \(a\).</li>
+<li>\(F\) est fermé \(\iff\) la limite de toute suite convergente d'éléments de \(F\) appartient à \(F\).</li>
+</ul>
+</div>
+
+<p>
+Exemple d'usage : \(F=\{(x,y)\ :\ y\ge x^2\}\) est fermé. En effet, si \((x_n,y_n)\in F\) converge vers \((a,b)\),
+on passe à la limite dans \(y_n\ge x_n^2\) et l'on obtient \(b\ge a^2\), donc \((a,b)\in F\).
+</p>
+
+<h3>6. Parties bornées et compactes</h3>
+
+<div class="definition">
+<p><strong>Définitions.</strong> Une partie \(A\) est <strong>bornée</strong> s'il existe \(M\ge0\) tel que \(\|u\|\le M\) pour tout \(u\in A\)
+(elle est contenue dans un disque). Une partie de \(\mathbb{R}^2\) est <strong>compacte</strong> si elle est <strong>fermée et bornée</strong>.</p>
+</div>
+
+<p>
+<em>(Dans un cadre plus général, « compact » a une définition différente, mais en dimension finie elle équivaut à « fermé borné ».)</em>
+</p>
+
+<div class="propriete">
+<p><strong>Théorème de Bolzano–Weierstrass (admis).</strong> Toute suite d'éléments d'un compact \(K\subset\mathbb{R}^2\)
+possède une sous-suite qui converge vers un point de \(K\).</p>
+</div>
+
+<p>
+Ce théorème est la raison d'être des compacts : au chapitre 2 on verra qu'une fonction continue sur un compact est bornée
+et atteint ses bornes (existence de maximum et minimum).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 7.</strong></p>
+<ul>
+<li>Disque fermé \(\{x^2+y^2\le1\}\), cercle \(\{x^2+y^2=1\}\), carré \([0,1]^2\), triangle plein \(\{x\ge0,\ y\ge0,\ x+y\le1\}\) : compacts.</li>
+<li>Disque ouvert : borné mais pas fermé, donc pas compact.</li>
+<li>Demi-plan fermé \(\{y\ge0\}\) : fermé mais non borné, donc pas compact.</li>
+<li>Hyperbole \(\{xy=1\}\) : fermée, non bornée (le point \((n,1/n)\) a une norme \(\ge n\)), donc pas compacte.</li>
+</ul>
+</div>
+
+<h3>7. Convexité et connexité par arcs</h3>
+
+<div class="definition">
+<p><strong>Définitions.</strong></p>
+<ul>
+<li>\(A\) est <strong>convexe</strong> si pour tous \(a,b\in A\), le segment \([a,b]=\{(1-t)a+tb,\ t\in[0,1]\}\) est contenu dans \(A\).</li>
+<li>\(A\) est <strong>connexe par arcs</strong> si pour tous \(a,b\in A\) il existe un chemin continu \(\gamma:[0,1]\to A\) avec \(\gamma(0)=a\) et \(\gamma(1)=b\)
+(« on peut aller de \(a\) à \(b\) sans quitter \(A\) »).</li>
+</ul>
+</div>
+
+<p>Tout convexe est connexe par arcs (on prend le segment pour chemin).</p>
+
+<div class="exemple">
+<p><strong>Exemple 8.</strong></p>
+<ul>
+<li>Un disque, un demi-plan, \(\mathbb{R}^2\), un carré sont convexes.</li>
+<li>Une couronne \(\{1<\|u\|<2\}\) n'est pas convexe, mais est connexe par arcs (on suit un arc de cercle).</li>
+<li>\(\mathbb{R}^2\setminus\{(0,0)\}\) est connexe par arcs, mais pas convexe.</li>
+<li>\(\{(x,y)\ :\ xy\ne0\}\) (plan privé des deux axes) a quatre « morceaux » (les quatre quadrants ouverts) : il n'est pas connexe par arcs.</li>
+</ul>
+</div>
+
+<div class="definition">
+<p><strong>Vocabulaire.</strong> Un <strong>domaine</strong> de \(\mathbb{R}^2\) est un ouvert connexe par arcs.
+C'est le type d'ensemble sur lequel on étudiera le plus souvent les fonctions de deux variables.</p>
+</div>
+
+<h3>8. Exercices</h3>
+
+<div class="exercice">
+<p><strong>Exercice 1.</strong> Pour chacune des parties suivantes, dire si elle est ouverte, fermée, bornée, compacte.</p>
+<ol type="a">
+<li>\(A=\{(x,y)\ :\ 1\le x^2+y^2\le4\}\)</li>
+<li>\(B=\{(x,y)\ :\ x>0,\ y>0\}\)</li>
+<li>\(C=\{(x,y)\ :\ |x|+|y|<1\}\)</li>
+<li>\(D=\{(x,y)\ :\ x^2+y^2<1\}\cup\{(1,0)\}\)</li>
+<li>\(E=\{(1/n,\ 0)\ :\ n\ge1\}\)</li>
+</ol>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>Couronne fermée : fermée, bornée, donc compacte ; non ouverte.</li>
+<li>Quadrant ouvert : ouvert, non borné, non fermé.</li>
+<li>Losange ouvert (boule ouverte pour \(\|\cdot\|_1\)) : ouvert, borné, non fermé.</li>
+<li>Ni ouverte (en \((1,0)\), toute boule contient des points hors de \(D\)), ni fermée (\((0,1)\) est limite de points de \(D\), par exemple \((0,1-\tfrac1n)\), sans appartenir à \(D\)). Bornée, non compacte.</li>
+<li>Bornée, non fermée (la suite \((1/n,0)\) converge vers \((0,0)\notin E\)), non ouverte. Son adhérence \(E\cup\{(0,0)\}\) est compacte.</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 2.</strong> Déterminer intérieur, adhérence et frontière de \(A=\{(x,y)\ :\ 0<x\le1,\ y=0\}\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(A\) est un segment horizontal privé de l'origine. Aucune boule centrée sur \(A\) n'est incluse dans \(A\) (elle contient des points d'ordonnée non nulle) :
+\(\mathring A=\varnothing\). L'adhérence ajoute l'origine : \(\overline A=[0,1]\times\{0\}\). Donc \(\partial A=\overline A\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 3.</strong> Soit \(F=\{(x,y)\ :\ x>0,\ y>0,\ xy\ge1\}\). Montrer que \(F\) est fermé et non borné, puis étudier sa convexité.</p>
+<details>
+<summary>Solution</summary>
+<p><em>Fermé :</em> si \((x_n,y_n)\in F\) converge vers \((a,b)\), on passe à la limite dans \(x_n\ge0\), \(y_n\ge0\), \(x_ny_n\ge1\) : on obtient \(a\ge0\), \(b\ge0\), \(ab\ge1\). Comme \(ab\ge1\), ni \(a\) ni \(b\) n'est nul, donc \(a>0\), \(b>0\) et \((a,b)\in F\).</p>
+<p><em>Non borné :</em> \((n,1)\in F\) pour \(n\ge1\), de norme \(\ge n\).</p>
+<p><em>Convexe :</em> \(F=\{(x,y)\ :\ x>0,\ y\ge 1/x\}\) est la région située au-dessus du graphe de \(x\mapsto 1/x\), qui est une fonction convexe sur \(]0,+\infty[\) ; l'épigraphe d'une fonction convexe est convexe. Exemple : le milieu de \((1,1)\) et \((4,\tfrac14)\) est \((2{,}5;\ 0{,}625)\), et \(2{,}5\times0{,}625=1{,}5625\ge1\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 4.</strong> Les parties suivantes sont-elles connexes par arcs ? (a) \(\{x^2+y^2>0\}\) ; (b) \(\{(x,y)\ :\ x\neq y\}\) ; (c) \(\{y\ne x^2\}\).</p>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>Oui : c'est \(\mathbb{R}^2\setminus\{0\}\). Pour relier deux points, on contourne l'origine si besoin.</li>
+<li>Non : c'est le plan privé d'une droite ; il a deux morceaux, \(\{y>x\}\) et \(\{y<x\}\).</li>
+<li>Non : le plan privé d'une parabole a deux morceaux, « au-dessus » \(\{y>x^2\}\) et « en dessous » \(\{y<x^2\}\).</li>
+</ol>
+</details>
+</div>
+
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>La proximité se mesure avec une norme ; \(\|\cdot\|_1,\|\cdot\|_2,\|\cdot\|_\infty\) sont interchangeables pour parler de convergence.</li>
+<li>Ouvert = « pas de bord » ; fermé = « contient son bord » ; compact = fermé + borné.</li>
+<li>Une suite converge dans \(\mathbb{R}^2\) quand ses deux coordonnées convergent.</li>
+<li>Un <em>domaine</em> est un ouvert connexe par arcs.</li>
+</ul>
+
+</section>

@@ -1,0 +1,166 @@
+<!-- Trois exercices « jeu vidéo » — Fonctions de deux variables -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="exercices-jeu-video">
+
+<h2>Trois exercices : les fonctions de deux variables dans un jeu vidéo</h2>
+
+<p class="intro">
+Dans un jeu vidéo, les fonctions de deux variables sont partout : la <strong>carte de hauteur</strong> d'un terrain (altitude \(h(x,y)\)), les <strong>zones de dégâts ou de soin</strong>,
+les <strong>fonctions de coût</strong> des IA, ou encore la <strong>physique des tirs</strong> (portée en fonction de la vitesse et de l'angle).
+Voici trois exercices corrigés qui reprennent les notions du cours : gradient et lignes de niveau, extrema, dérivées partielles et approximation affine.
+</p>
+
+<!-- ============ EXERCICE 1 ============ -->
+<h3>Exercice 1 — Le terrain : pente, isohypses et zones infranchissables</h3>
+
+<div class="exercice">
+<p>
+Dans un jeu en monde ouvert, l'altitude (en mètres) du terrain autour d'une colline est modélisée par
+\[
+h(x,y)=50-0{,}02\,x^2-0{,}05\,y^2 ,
+\]
+où \((x,y)\) sont les coordonnées (en mètres) sur la carte. Un joueur se trouve au point \(P=(10,10)\).
+</p>
+<ol type="a">
+<li>Calculer l'altitude en \(P\) et le gradient \(\nabla h(P)\).</li>
+<li>Quelle est la pente maximale en \(P\) (en pourcentage et en degrés) ? Dans quelle direction un rocher lâché en \(P\) roulera-t-il ?</li>
+<li>Dans quelle direction le joueur doit-il marcher pour rester <em>à altitude constante</em> ?</li>
+<li>Le joueur court à la vitesse \(\vec v=(3,-1)\) m/s. À quelle vitesse monte-t-il ou descend-il à l'instant considéré ?</li>
+<li>Le jeu interdit de grimper une pente de plus de \(100\,\%\) (\(45^\circ\)). Décrire la zone infranchissable. Le point \(P\) est-il dans cette zone ?</li>
+<li>Décrire la ligne de niveau (isohypse) d'altitude \(30\) m.</li>
+</ol>
+
+<figure style="margin:1rem 0;text-align:center;">
+<svg viewBox="0 0 360 240" width="400" style="max-width:100%;" role="img" aria-label="Carte topographique : isohypses elliptiques, zone abrupte en pointillés, gradient et direction à altitude constante en P">
+<g stroke="currentColor" fill="none">
+<line x1="0" y1="120" x2="360" y2="120" stroke-opacity="0.3"/>
+<line x1="180" y1="0" x2="180" y2="240" stroke-opacity="0.3"/>
+<ellipse cx="180" cy="120" rx="94.9" ry="60" stroke-opacity="0.8"/>
+<ellipse cx="180" cy="120" rx="134.2" ry="84.9" stroke-opacity="0.8"/>
+<ellipse cx="180" cy="120" rx="164.3" ry="103.9" stroke-opacity="0.8"/>
+<ellipse cx="180" cy="120" rx="150" ry="60" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="212.2" y1="48.9" x2="267.8" y2="71.1" stroke-width="1.5"/>
+<line x1="240" y1="60" x2="225.2" y2="97.1" stroke-width="2"/>
+</g>
+<polygon points="225.2,97.1 231.9,91.2 224.5,88.2" fill="currentColor"/>
+<circle cx="240" cy="60" r="3" fill="currentColor"/>
+<g font-size="10" fill="currentColor">
+<text x="246" y="56">P</text>
+<text x="190" y="110">∇h</text>
+<text x="262" y="86">altitude constante</text>
+<text x="188" y="133">h=45</text>
+<text x="230" y="150">h=40</text>
+<text x="268" y="170">h=35</text>
+<text x="238" y="232">pointillés : pente = 100 %</text>
+</g>
+</svg>
+</figure>
+
+<details>
+<summary>Solution</summary>
+<p><strong>(a)</strong> \(h(10,10)=50-0{,}02\times100-0{,}05\times100=50-2-5=43\) m. Les dérivées partielles sont \(h_x=-0{,}04x\) et \(h_y=-0{,}1y\), donc
+\[
+\nabla h(x,y)=(-0{,}04x,\ -0{,}1y),\qquad\nabla h(P)=(-0{,}4,\ -1).
+\]</p>
+<p><strong>(b)</strong> La pente maximale en \(P\) est \(\|\nabla h(P)\|=\sqrt{0{,}16+1}=\sqrt{1{,}16}\approx1{,}077\), soit environ \(108\,\%\), ce qui correspond à un angle \(\arctan(1{,}077)\approx47{,}1^\circ\).
+La direction de plus forte montée est celle de \(\nabla h(P)\), de vecteur unitaire \((-0{,}371,\ -0{,}928)\) (vers le sommet). Un rocher roule dans la direction opposée, celle de plus forte descente :
+\(-\nabla h(P)/\|\nabla h(P)\|\approx(0{,}371,\ 0{,}928)\).</p>
+<p><strong>(c)</strong> Il faut marcher dans une direction \(v\) telle que \(D_vh(P)=\nabla h(P)\cdot v=0\), c'est-à-dire orthogonale au gradient (tangente à l'isohypse) :
+\(v=\dfrac{(1,\,-0{,}4)}{\sqrt{1{,}16}}\approx(0{,}928,\,-0{,}371)\), ou son opposé. Vérification : \((-0{,}4)(1)+(-1)(-0{,}4)=0\).</p>
+<p><strong>(d)</strong> Par la règle de la chaîne, avec \(\gamma'(t)=(3,-1)\) :
+\[
+\frac{d}{dt}h(\gamma(t))=\nabla h(P)\cdot\gamma'=(-0{,}4)(3)+(-1)(-1)=-1{,}2+1=-0{,}2\ \text{m/s}.
+\]
+Le joueur <strong>descend</strong> de \(0{,}2\) m par seconde.</p>
+<p><strong>(e)</strong> La pente dépasse \(100\,\%\) lorsque \(\|\nabla h\|\gt1\), soit
+\[
+0{,}0016\,x^2+0{,}01\,y^2\gt1\iff\frac{x^2}{625}+\frac{y^2}{100}\gt1 .
+\]
+La zone infranchissable est donc l'<strong>extérieur de l'ellipse</strong> de demi-axes \(25\) m (selon \(x\)) et \(10\) m (selon \(y\)) ; la zone praticable est l'intérieur (pointillés sur la figure).
+En \(P\) : \(\frac{100}{625}+\frac{100}{100}=1{,}16\gt1\) : \(P\) est <strong>dans la zone infranchissable</strong>, ce qui est cohérent avec la pente de \(47{,}1^\circ\) trouvée en (b).</p>
+<p><strong>(f)</strong> \(h=30\iff0{,}02x^2+0{,}05y^2=20\iff\dfrac{x^2}{1000}+\dfrac{y^2}{400}=1\) : une ellipse centrée à l'origine, de demi-axes \(\sqrt{1000}\approx31{,}6\) m et \(20\) m.
+Plus généralement, les isohypses sont des ellipses homothétiques, resserrées vers le sommet \((0,0)\) d'altitude \(50\) m.</p>
+</details>
+</div>
+
+<!-- ============ EXERCICE 2 ============ -->
+<h3>Exercice 2 — Où placer le point de réapparition ?</h3>
+
+<div class="exercice">
+<p>
+Dans un jeu d'équipe, trois bases sont situées en \(A=(0,0)\), \(B=(10,0)\) et \(C=(4,6)\). Le level designer veut placer un point de ravitaillement \(P=(x,y)\) qui minimise le coût
+\[
+f(x,y)=PA^2+PB^2+PC^2 .
+\]
+</p>
+<ol type="a">
+<li>Écrire \(f(x,y)\) et déterminer ses points critiques. Quelle est leur nature ?</li>
+<li>Montrer que \(f(x,y)=3\,\|P-G\|^2+\tfrac{224}{3}\), où \(G\) est le point trouvé en (a). En déduire que \(G\) est un minimum global.</li>
+<li>Pour des raisons de level design, le point doit se trouver dans la salle rectangulaire \(R=[0,4]\times[0,6]\). Où le placer et quel est alors le coût minimal ?</li>
+<li>Les joueurs de la base \(A\) sont deux fois plus nombreux : on prend \(f_w=2\,PA^2+PB^2+PC^2\). Où est maintenant le minimum ?</li>
+</ol>
+
+<details>
+<summary>Solution</summary>
+<p><strong>(a)</strong> En développant,
+\[
+f(x,y)=(x^2+y^2)+\big((x-10)^2+y^2\big)+\big((x-4)^2+(y-6)^2\big)=3x^2-28x+3y^2-12y+152 .
+\]
+\(\nabla f=(6x-28,\ 6y-12)=0\iff x=\dfrac{14}{3},\ y=2\). Unique point critique : \(G=\big(\tfrac{14}3,\,2\big)\) (c'est le <strong>centre de gravité</strong> du triangle \(ABC\) : \(\frac{0+10+4}{3}=\frac{14}3\), \(\frac{0+0+6}{3}=2\)).
+Dérivées secondes : \(r=6\), \(s=0\), \(t=6\), \(\Delta=36\gt0\), \(r\gt0\) : minimum local strict, de valeur \(f(G)=\tfrac{224}{3}\approx74{,}7\).</p>
+<p><strong>(b)</strong> On complète les carrés :
+\(3x^2-28x=3\big(x-\tfrac{14}3\big)^2-\tfrac{196}3\) et \(3y^2-12y=3(y-2)^2-12\), donc
+\[
+f(x,y)=3\Big(x-\frac{14}3\Big)^2+3(y-2)^2+152-\frac{196}{3}-12=3\|P-G\|^2+\frac{224}{3}.
+\]
+Comme \(3\|P-G\|^2\ge0\), on a \(f\ge\frac{224}3=f(G)\), avec égalité seulement en \(P=G\) : minimum <strong>global strict</strong>.</p>
+<p><strong>(c)</strong> Le point \(G=(4{,}67;\,2)\) n'est pas dans \(R\) (car \(\frac{14}{3}\gt4\)). D'après (b), minimiser \(f\) sur \(R\) revient à minimiser la distance \(\|P-G\|\) pour \(P\in R\) : le meilleur point est le <strong>point de \(R\) le plus proche de \(G\)</strong>, soit \(P^*=(4,2)\) (projection sur le côté \(x=4\)).
+Coût : \(f(4,2)=3\big(\tfrac23\big)^2+\tfrac{224}3=\tfrac43+\tfrac{224}3=76\).
+(Sur un compact, un minimum existe d'après Weierstrass, et il est sur la frontière puisque \(f\) n'a pas de point critique dans l'intérieur de \(R\).)</p>
+<p><strong>(d)</strong> Pour \(f_w=\sum w_i\,PP_i^2\), le gradient est \(2\sum w_i(P-P_i)\), donc le point critique vérifie \(\sum w_i(P-P_i)=0\), soit
+\(P=\dfrac{2A+B+C}{4}=\Big(\dfrac{0+10+4}{4},\ \dfrac{0+0+6}{4}\Big)=\Big(\dfrac72,\ \dfrac32\Big)\).
+Comme \(f_w=4\|P-G_w\|^2+\text{const}\) (même calcul qu'en (b)), c'est un minimum global. Il est cette fois <strong>dans</strong> \(R=[0,4]\times[0,6]\) : la contrainte n'est plus active.
+(Le point se rapproche de la base \(A\), qui pèse plus lourd : c'est le <em>barycentre pondéré</em>.)</p>
+</details>
+</div>
+
+<!-- ============ EXERCICE 3 ============ -->
+<h3>Exercice 3 — Un tir de catapulte : portée, sensibilité et vitesse minimale</h3>
+
+<div class="exercice">
+<p>
+Dans un jeu de siège, une catapulte lance un projectile avec une vitesse initiale \(v\) (en m/s) et un angle \(\theta\) par rapport à l'horizontale. Sur sol plat et sans frottement, la portée est
+\[
+R(v,\theta)=\frac{v^2\sin(2\theta)}{g},\qquad g=9{,}8\ \text{m/s}^2 .
+\]
+</p>
+<ol type="a">
+<li>Pour \(v\) fixé, quel angle maximise la portée ? Quelle est alors la portée ?</li>
+<li>Calculer \(\dfrac{\partial R}{\partial v}\) et \(\dfrac{\partial R}{\partial\theta}\). Au point \((v,\theta)=(20\text{ m/s},\,30^\circ)\), calculer la portée et les deux dérivées partielles.</li>
+<li>À l'aide de l'approximation affine, estimer la variation de portée si \(v\) augmente de \(0{,}5\) m/s et si \(\theta\) augmente de \(1^\circ\). Comparer avec la valeur exacte.</li>
+<li>Pour atteindre une cible à \(D=40\) m, parmi tous les couples \((v,\theta)\) possibles, lequel demande la vitesse minimale ?</li>
+</ol>
+
+<details>
+<summary>Solution</summary>
+<p><strong>(a)</strong> À \(v\) fixé, \(\theta\mapsto\sin2\theta\) est maximal (valeur \(1\)) pour \(2\theta=90^\circ\), soit \(\theta=45^\circ\). La portée maximale est alors \(\dfrac{v^2}{g}\).</p>
+<p><strong>(b)</strong>
+\[
+\frac{\partial R}{\partial v}=\frac{2v\sin2\theta}{g},\qquad\frac{\partial R}{\partial\theta}=\frac{2v^2\cos2\theta}{g}\quad(\theta\ \text{en radians}).
+\]
+En \((20,\,30^\circ)\) : \(R=\dfrac{400\times\frac{\sqrt3}{2}}{9{,}8}\approx35{,}35\) m ;
+\(\dfrac{\partial R}{\partial v}=\dfrac{2\times20\times0{,}866}{9{,}8}\approx3{,}535\) m par m/s ;
+\(\dfrac{\partial R}{\partial\theta}=\dfrac{2\times400\times0{,}5}{9{,}8}\approx40{,}8\) m par radian, soit \(\approx0{,}712\) m par degré.</p>
+<p><strong>(c)</strong> \(\Delta v=0{,}5\) m/s et \(\Delta\theta=1^\circ=0{,}01745\) rad :
+\[
+\Delta R\approx\frac{\partial R}{\partial v}\Delta v+\frac{\partial R}{\partial\theta}\Delta\theta\approx3{,}535\times0{,}5+40{,}8\times0{,}01745\approx1{,}768+0{,}712=2{,}48\ \text{m}.
+\]
+Valeur exacte : \(R(20{,}5;\,31^\circ)=\dfrac{420{,}25\times\sin62^\circ}{9{,}8}\approx37{,}86\) m, d'où \(\Delta R\approx2{,}51\) m. L'approximation affine donne bien \(2{,}48\) m.
+<br>On remarque qu'un petit écart de vitesse (\(0{,}5\) m/s) a plus d'effet que \(1^\circ\) d'écart d'angle, et que la sensibilité à l'angle s'annule en \(\theta=45^\circ\) (\(\cos2\theta=0\)) : c'est l'angle le plus « tolérant » aux erreurs de visée.</p>
+<p><strong>(d)</strong> Les couples qui atteignent \(D\) forment la ligne de niveau \(R(v,\theta)=D\), soit \(v^2=\dfrac{gD}{\sin2\theta}\), et la vitesse \(v=\sqrt{\dfrac{gD}{\sin2\theta}}\) est minimale quand \(\sin2\theta\) est maximal, c'est-à-dire pour \(\theta=45^\circ\).
+Avec \(D=40\) m : \(v_{\min}=\sqrt{9{,}8\times40}=\sqrt{392}\approx19{,}8\) m/s.
+Par exemple, avec \(\theta=30^\circ\) il faudrait \(v=\sqrt{\frac{392}{\sin60^\circ}}\approx21{,}3\) m/s : plus de vitesse pour la même cible.</p>
+</details>
+</div>
+
+</section>

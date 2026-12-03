@@ -1,0 +1,306 @@
+<!-- Chapitre 4 — Dérivées partielles et gradient -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="ch4-derivees-partielles">
+
+<h2>Chapitre 4 — Dérivées partielles et gradient</h2>
+
+<p class="intro">
+Pour une fonction d'une variable, la dérivée mesure la pente de la courbe. Pour une fonction de deux variables, le graphe est une surface : en un point, la « pente » dépend de la direction dans laquelle on se déplace.
+Le plus simple est de commencer par les deux directions des axes : on fait varier une variable en gardant l'autre fixée. On obtient les <strong>dérivées partielles</strong>,
+qu'on rassemble ensuite dans le <strong>gradient</strong>. Dans tout le chapitre, \(f\) est définie sur un <em>ouvert</em> \(U\subset\mathbb{R}^2\) (pour pouvoir bouger un peu dans toutes les directions).
+</p>
+
+<h3>1. Dérivées partielles</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soit \((a,b)\in U\). Les <strong>dérivées partielles</strong> de \(f\) en \((a,b)\) sont, lorsque les limites existent,
+\[
+\frac{\partial f}{\partial x}(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h},\qquad
+\frac{\partial f}{\partial y}(a,b)=\lim_{k\to0}\frac{f(a,b+k)-f(a,b)}{k}.
+\]</p>
+</div>
+
+<p>
+Autrement dit, \(\frac{\partial f}{\partial x}(a,b)\) est la <strong>dérivée en \(a\) de la fonction d'une variable \(x\mapsto f(x,b)\)</strong> (chapitre 2 : fonction partielle), et
+\(\frac{\partial f}{\partial y}(a,b)\) est la dérivée en \(b\) de \(y\mapsto f(a,y)\).
+Notations équivalentes : \(\partial_xf\), \(f_x\), \(f'_x\), \(\partial_1f\) (et de même pour \(y\)).
+</p>
+
+<p>
+<strong>Interprétation géométrique.</strong> Coupons la surface \(z=f(x,y)\) par le plan vertical \(y=b\) : on obtient une courbe dans ce plan. \(\frac{\partial f}{\partial x}(a,b)\) est la <strong>pente de la tangente</strong> à cette courbe au point d'abscisse \(a\).
+De même, \(\frac{\partial f}{\partial y}(a,b)\) est la pente de la tangente à la section par le plan \(x=a\).
+</p>
+
+<div class="propriete">
+<p><strong>Règle de calcul.</strong> Pour calculer \(\dfrac{\partial f}{\partial x}\), on dérive par rapport à \(x\) en considérant \(y\) comme une <em>constante</em> ; pour \(\dfrac{\partial f}{\partial y}\), on dérive par rapport à \(y\) en considérant \(x\) comme une constante.
+On utilise toutes les règles usuelles : somme, produit, quotient, composée.</p>
+</div>
+
+<h3>2. Exemples de calculs</h3>
+
+<div class="exemple">
+<p><strong>Exemple 1 (polynôme).</strong> \(f(x,y)=x^3-3xy^2+y^4\).
+\(\ \dfrac{\partial f}{\partial x}=3x^2-3y^2,\qquad\dfrac{\partial f}{\partial y}=-6xy+4y^3.\)</p>
+<p><strong>Exemple 2 (produit et composée).</strong> \(f(x,y)=x^2y+\sin(xy)\).
+\(\ \dfrac{\partial f}{\partial x}=2xy+y\cos(xy),\qquad\dfrac{\partial f}{\partial y}=x^2+x\cos(xy).\)</p>
+<p><strong>Exemple 3 (exponentielle).</strong> \(f(x,y)=e^{x^2+y^2}\).
+\(\ \dfrac{\partial f}{\partial x}=2x\,e^{x^2+y^2},\qquad\dfrac{\partial f}{\partial y}=2y\,e^{x^2+y^2}.\)</p>
+<p><strong>Exemple 4 (logarithme, sur \(\mathbb{R}^2\setminus\{0\}\)).</strong> \(f(x,y)=\ln(x^2+y^2)\).
+\(\ \dfrac{\partial f}{\partial x}=\dfrac{2x}{x^2+y^2},\qquad\dfrac{\partial f}{\partial y}=\dfrac{2y}{x^2+y^2}.\)</p>
+<p><strong>Exemple 5 (racine, sur \(\mathbb{R}^2\setminus\{0\}\)).</strong> \(f(x,y)=\sqrt{x^2+y^2}\).
+\(\ \dfrac{\partial f}{\partial x}=\dfrac{x}{\sqrt{x^2+y^2}},\qquad\dfrac{\partial f}{\partial y}=\dfrac{y}{\sqrt{x^2+y^2}}.\)</p>
+<p><strong>Exemple 6 (puissance variable, \(x>0\)).</strong> \(f(x,y)=x^y=e^{y\ln x}\).
+\(\ \dfrac{\partial f}{\partial x}=y\,x^{y-1},\qquad\dfrac{\partial f}{\partial y}=x^y\ln x.\)</p>
+<p><strong>Exemple 7 (arc tangente, \(x\ne0\)).</strong> \(f(x,y)=\arctan\dfrac yx\). Avec \(\arctan'(t)=\frac1{1+t^2}\) :
+\[
+\frac{\partial f}{\partial x}=\frac{1}{1+y^2/x^2}\cdot\Big(-\frac{y}{x^2}\Big)=\frac{-y}{x^2+y^2},\qquad
+\frac{\partial f}{\partial y}=\frac{1}{1+y^2/x^2}\cdot\frac1x=\frac{x}{x^2+y^2}.
+\]</p>
+<p><strong>Exemple 8 (quotient).</strong> \(f(x,y)=\dfrac{xy}{x^2+y^2}\) sur \(\mathbb{R}^2\setminus\{0\}\).
+\[
+\frac{\partial f}{\partial x}=\frac{y(x^2+y^2)-xy\cdot2x}{(x^2+y^2)^2}=\frac{y(y^2-x^2)}{(x^2+y^2)^2},\qquad
+\frac{\partial f}{\partial y}=\frac{x(x^2-y^2)}{(x^2+y^2)^2}.
+\]</p>
+</div>
+
+<p>
+<strong>Évaluation en un point.</strong> Pour \(f(x,y)=x^2y+\sin(xy)\) au point \((1,0)\) : \(\partial_xf(1,0)=0+0\cdot\cos0=0\) et \(\partial_yf(1,0)=1+1\cdot\cos0=2\).
+La section \(y=0\) est la fonction \(x\mapsto f(x,0)=0\) (pente nulle), la section \(x=1\) est \(y\mapsto y+\sin y\), de dérivée \(1+\cos y=2\) en \(y=0\).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 9 (en physique).</strong> Pour un cylindre de rayon \(r\) et de hauteur \(h\), \(V(r,h)=\pi r^2h\).
+\(\frac{\partial V}{\partial r}=2\pi rh\) : variation du volume quand on augmente le rayon à hauteur fixée ;
+\(\frac{\partial V}{\partial h}=\pi r^2\) : variation quand on augmente la hauteur à rayon fixé. Pour un gaz parfait, \(P(V,T)=\frac{nRT}{V}\) :
+\(\frac{\partial P}{\partial T}=\frac{nR}{V}\) (à volume constant) et \(\frac{\partial P}{\partial V}=-\frac{nRT}{V^2}\) (à température constante).</p>
+</div>
+
+<h3>3. Quand la règle ne s'applique pas : retour à la définition</h3>
+
+<p>
+Les formules de dérivation valent là où \(f\) est donnée par une expression dérivable. Aux points « de recollement » (par exemple \((0,0)\) pour une fonction définie par morceaux)
+ou aux points où l'expression n'est pas dérivable, on revient à la <strong>définition par la limite</strong>.
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 10 (dérivées partielles sans continuité !).</strong> \(f(x,y)=\dfrac{xy}{x^2+y^2}\) pour \((x,y)\ne(0,0)\), \(f(0,0)=0\).
+On a \(f(h,0)=0\) et \(f(0,k)=0\), donc
+\[
+\frac{\partial f}{\partial x}(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=0,\qquad\frac{\partial f}{\partial y}(0,0)=0.
+\]
+Les deux dérivées partielles existent en \((0,0)\), et pourtant <strong>\(f\) n'est pas continue en \((0,0)\)</strong> (chapitre 3) : l'existence des dérivées partielles n'implique pas la continuité !</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 11 (cône).</strong> \(f(x,y)=\sqrt{x^2+y^2}\) en \((0,0)\) : \(\dfrac{f(h,0)-f(0,0)}{h}=\dfrac{|h|}{h}=\pm1\), qui n'a pas de limite quand \(h\to0\).
+\(\partial_xf(0,0)\) n'existe pas : la pointe du cône n'a pas de plan tangent. De même, \(g(x,y)=|x|+|y|\) n'a pas de dérivée partielle en \((0,0)\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 12 (un cas où tout va presque bien).</strong> \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\) pour \((x,y)\ne(0,0)\), \(f(0,0)=0\). Cette fonction est continue en \((0,0)\) (chapitre 3).</p>
+<ul>
+<li>En \((0,0)\) : \(f(h,0)=0\), \(f(0,k)=0\), donc \(\partial_xf(0,0)=\partial_yf(0,0)=0\).</li>
+<li>Ailleurs : \(\partial_xf=\dfrac{2xy^3}{(x^2+y^2)^2}\) et \(\partial_yf=\dfrac{x^2(x^2-y^2)}{(x^2+y^2)^2}\).</li>
+<li>Mais ces dérivées partielles ne sont <em>pas continues</em> en \((0,0)\) : le long de \(y=x\), \(\partial_xf(x,x)=\dfrac{2x^4}{4x^4}=\dfrac12\not\to0\).</li>
+</ul>
+</div>
+
+<h3>4. Composée avec une fonction d'une variable</h3>
+
+<div class="propriete">
+<p><strong>Règle.</strong> Si \(g\) est dérivable (en les points considérés) et \(\varphi\) est une fonction d'une variable dérivable, alors \(f=\varphi\circ g\) vérifie
+\[
+\frac{\partial f}{\partial x}=\varphi'\big(g(x,y)\big)\,\frac{\partial g}{\partial x},\qquad\frac{\partial f}{\partial y}=\varphi'\big(g(x,y)\big)\,\frac{\partial g}{\partial y}.
+\]</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 13.</strong> \(f(x,y)=\ln\big(1+x^2y^2\big)\) : \(g=x^2y^2\), \(\varphi=\ln(1+\cdot)\).
+\(\ \dfrac{\partial f}{\partial x}=\dfrac{2xy^2}{1+x^2y^2},\qquad\dfrac{\partial f}{\partial y}=\dfrac{2x^2y}{1+x^2y^2}.\)</p>
+<p><strong>Exemple 14.</strong> \(f(x,y)=e^{x/y}\) (\(y\ne0\)) : \(\dfrac{\partial f}{\partial x}=\dfrac1ye^{x/y}\), \(\ \dfrac{\partial f}{\partial y}=-\dfrac{x}{y^2}e^{x/y}\).</p>
+</div>
+
+<p>
+(Pour des fonctions composées plus générales, par exemple \(f(u(t),v(t))\) ou \(f(u(x,y),v(x,y))\), la « règle de la chaîne » sera établie au chapitre suivant, sous l'hypothèse que \(f\) est de classe \(C^1\).)
+</p>
+
+<h3>5. Le gradient</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Si les deux dérivées partielles existent en \((a,b)\), le <strong>gradient</strong> de \(f\) en \((a,b)\) est le vecteur
+\[
+\nabla f(a,b)=\Big(\frac{\partial f}{\partial x}(a,b),\ \frac{\partial f}{\partial y}(a,b)\Big).
+\]</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 15.</strong> \(f(x,y)=x^2+3xy\) : \(\nabla f(x,y)=(2x+3y,\ 3x)\), donc \(\nabla f(1,1)=(5,3)\). Pour \(f(x,y)=x^2+y^2\), \(\nabla f(x,y)=(2x,2y)=2\,(x,y)\) : le gradient pointe radialement vers l'extérieur.</p>
+</div>
+
+<h4>5.1. Dérivées directionnelles</h4>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soit \(v=(v_1,v_2)\) un vecteur de norme \(1\). La <strong>dérivée directionnelle</strong> de \(f\) en \(a\) dans la direction \(v\) est
+\[
+D_vf(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t},
+\]
+c'est-à-dire la dérivée en \(t=0\) de la fonction d'une variable \(t\mapsto f(a+tv)\) (restriction de \(f\) à la droite passant par \(a\) de direction \(v\)).
+Les dérivées partielles sont les cas \(v=(1,0)\) et \(v=(0,1)\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 16.</strong> \(f(x,y)=x^2+3xy\), \(a=(1,1)\), \(v=\big(\tfrac35,\tfrac45\big)\). Avec \(s=t/5\) :
+\(f(1+3s,\ 1+4s)=(1+3s)^2+3(1+3s)(1+4s)=4+27s+45s^2\), donc \(\dfrac{d}{dt}\big|_{t=0}=\dfrac{27}{5}\).
+Or \(\nabla f(1,1)\cdot v=(5,3)\cdot(\tfrac35,\tfrac45)=\tfrac{15+12}{5}=\tfrac{27}{5}\) : on retrouve la même valeur.</p>
+</div>
+
+<p>
+Pour les fonctions de classe \(C^1\) (paragraphe suivant), cette coïncidence n'est pas un hasard : on a, <strong>pour tout vecteur unitaire \(v\)</strong>,
+\[
+D_vf(a)=\nabla f(a)\cdot v=v_1\frac{\partial f}{\partial x}(a)+v_2\frac{\partial f}{\partial y}(a)
+\]
+(formule démontrée au chapitre 5). On en déduit deux faits importants, valables pour \(f\) de classe \(C^1\) avec \(\nabla f(a)\ne0\) :
+</p>
+<ul>
+<li>le gradient indique la direction de <strong>plus forte croissance</strong> de \(f\), et \(\|\nabla f(a)\|\) est le taux maximal de croissance (par Cauchy–Schwarz, \(\nabla f\cdot v\le\|\nabla f\|\), avec égalité pour \(v=\frac{\nabla f}{\|\nabla f\|}\)) ;</li>
+<li>le gradient est <strong>orthogonal à la ligne de niveau</strong> de \(f\) passant par \(a\) (le long de la ligne de niveau, \(f\) est constante, donc la dérivée directionnelle y est nulle).</li>
+</ul>
+
+<figure style="margin:1rem 0;text-align:center;">
+<svg viewBox="0 0 240 220" width="280" style="max-width:100%;" role="img" aria-label="Le gradient de x²+y² est orthogonal aux lignes de niveau (cercles)">
+<g stroke="currentColor" fill="none">
+<line x1="10" y1="110" x2="230" y2="110" stroke-opacity="0.35"/>
+<line x1="110" y1="10" x2="110" y2="210" stroke-opacity="0.35"/>
+<circle cx="110" cy="110" r="30" stroke-opacity="0.6"/>
+<circle cx="110" cy="110" r="60" stroke-width="1.5"/>
+<circle cx="110" cy="110" r="90" stroke-opacity="0.6"/>
+<line x1="122.4" y1="37.6" x2="182.4" y2="97.6" stroke-dasharray="4 3"/>
+<line x1="152.4" y1="67.6" x2="177.4" y2="42.6" stroke-width="2"/>
+</g>
+<polygon points="177.4,42.6 174.5,51.1 168.9,45.5" fill="currentColor"/>
+<circle cx="152.4" cy="67.6" r="2.5" fill="currentColor"/>
+<text x="136" y="78" font-size="11" fill="currentColor">a</text>
+<text x="168" y="34" font-size="11" fill="currentColor">∇f(a)</text>
+<text x="178" y="116" font-size="10" fill="currentColor">tangente à la</text>
+<text x="178" y="128" font-size="10" fill="currentColor">ligne de niveau</text>
+<text x="8" y="214" font-size="10" fill="currentColor">f(x,y)=x²+y²</text>
+</svg>
+</figure>
+
+<div class="exemple">
+<p><strong>Exemple 17 (tangente à une ligne de niveau).</strong> Soit \(f(x,y)=x^2+xy+y^2\) et la ligne de niveau \(f=3\), qui passe par \(a=(1,1)\). On a \(\nabla f=(2x+y,\ x+2y)\), donc \(\nabla f(1,1)=(3,3)\).
+La tangente en \(a\) est la droite orthogonale à \((3,3)\) passant par \(a\) :
+\(3(x-1)+3(y-1)=0\), soit \(x+y=2\).</p>
+</div>
+
+<p class="attention">
+<strong>Attention.</strong> L'existence de la dérivée directionnelle dans <em>toutes</em> les directions n'entraîne pas la continuité, ni la formule \(D_vf=\nabla f\cdot v\).
+Exemple : \(f(x,y)=\dfrac{x^2y}{x^4+y^2}\), \(f(0,0)=0\). Pour \(v=(v_1,v_2)\) unitaire, \(\dfrac{f(tv)}{t}=\dfrac{v_1^2v_2}{t^2v_1^4+v_2^2}\to\dfrac{v_1^2}{v_2}\) si \(v_2\ne0\), et vaut \(0\) si \(v_2=0\).
+Les dérivées directionnelles existent donc en toutes directions, mais \(v\mapsto D_vf(0)\) n'est pas linéaire et \(f\) n'est même pas continue en \((0,0)\) (chapitre 3).
+</p>
+
+<h3>6. Fonctions de classe \(C^1\)</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Une fonction \(f:U\to\mathbb{R}\) (\(U\) ouvert) est de <strong>classe \(C^1\)</strong> sur \(U\) si ses deux dérivées partielles existent <strong>et sont continues</strong> sur \(U\).</p>
+</div>
+
+<p>
+C'est la bonne hypothèse de régularité : on démontrera au chapitre 5 qu'une fonction \(C^1\) est <em>différentiable</em> (donc continue), admet un plan tangent,
+et vérifie la formule \(D_vf=\nabla f\cdot v\) ainsi que la règle de la chaîne.
+</p>
+
+<div class="propriete">
+<p><strong>Pratique.</strong></p>
+<ul>
+<li>Les polynômes, fractions rationnelles, et toutes les fonctions construites par composition de fonctions usuelles dérivables sont de classe \(C^1\) sur leur domaine (ouvert) : les dérivées partielles sont, elles aussi, construites avec ces opérations, donc continues.</li>
+<li>Le seul vrai travail est aux <strong>points de recollement</strong> : on calcule les dérivées partielles par la définition au point, puis on vérifie si elles sont continues (limite des dérivées partielles \(=\) valeur en ce point).</li>
+</ul>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 18.</strong> \(f(x,y)=e^{xy}\sin(x+y)\) est de classe \(C^1\) sur \(\mathbb{R}^2\). \(f(x,y)=\ln(x^2+y^2)\) est \(C^1\) sur \(\mathbb{R}^2\setminus\{0\}\). \(f(x,y)=\sqrt{x^2+y^2}\) est \(C^1\) sur \(\mathbb{R}^2\setminus\{0\}\) mais pas en \((0,0)\) (exemple 11).</p>
+<p><strong>Exemple 19 (une fonction \(C^1\) avec recollement).</strong> \(f(x,y)=(x^2+y^2)^2\sin\dfrac{1}{x^2+y^2}\) pour \((x,y)\ne0\), \(f(0,0)=0\).
+En \((0,0)\) : \(|f(h,0)|\le h^4\), donc \(\partial_xf(0,0)=\lim\frac{f(h,0)}{h}=0\) ; de même \(\partial_yf(0,0)=0\).
+Ailleurs, avec \(\rho^2=x^2+y^2\) : \(\partial_xf=4x\rho^2\sin\frac1{\rho^2}-2x\cos\frac1{\rho^2}\), et \(|\partial_xf|\le4|x|\rho^2+2|x|\to0\). Les dérivées partielles tendent vers leur valeur en \((0,0)\) : \(f\) est de classe \(C^1\) sur \(\mathbb{R}^2\).</p>
+</div>
+
+<h3>7. Retrouver \(f\) à partir de ses dérivées partielles</h3>
+
+<p>
+Question inverse : étant donnés deux fonctions \(P(x,y)\) et \(Q(x,y)\), existe-t-il \(f\) avec \(\partial_xf=P\) et \(\partial_yf=Q\) ? On intègre par rapport à \(x\) (la « constante » d'intégration est une fonction de \(y\)),
+puis on identifie avec \(Q\).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 20.</strong> \(\partial_xf=2xy+1\), \(\partial_yf=x^2\). Alors \(f(x,y)=x^2y+x+g(y)\), donc \(\partial_yf=x^2+g'(y)\). On veut \(x^2\) : \(g'=0\), \(g\) constante.
+Solution : \(f(x,y)=x^2y+x+C\).</p>
+<p><strong>Exemple 21 (aucune solution).</strong> \(\partial_xf=y\), \(\partial_yf=-x\). Alors \(f=xy+g(y)\), donc \(\partial_yf=x+g'(y)\). On veut \(-x\) : \(g'(y)=-2x\), impossible puisque \(g'\) ne dépend que de \(y\).
+Il n'existe aucune fonction ayant ces dérivées partielles. (Au chapitre 5, le théorème de Schwarz donnera un test immédiat : \(\partial_yP\) doit être égal à \(\partial_xQ\).)</p>
+</div>
+
+<h3>8. Exercices</h3>
+
+<div class="exercice">
+<p><strong>Exercice 1.</strong> Calculer les dérivées partielles de :
+(a) \(f=x^2y^3-4xy+y\) ; (b) \(f=\dfrac{xy}{x+y}\) (\(x+y\ne0\)) ; (c) \(f=x\,e^{-xy}\) ; (d) \(f=\ln\big(x+\sqrt{x^2+y^2}\big)\) (\(x>0\)).</p>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(f_x=2xy^3-4y\) ; \(f_y=3x^2y^2-4x+1\).</li>
+<li>\(f_x=\dfrac{y(x+y)-xy}{(x+y)^2}=\dfrac{y^2}{(x+y)^2}\) ; \(f_y=\dfrac{x^2}{(x+y)^2}\).</li>
+<li>\(f_x=e^{-xy}-xy\,e^{-xy}=(1-xy)e^{-xy}\) ; \(f_y=-x^2e^{-xy}\).</li>
+<li>\(f_x=\dfrac{1+\frac{x}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=\dfrac{1}{\sqrt{x^2+y^2}}\) ; \(f_y=\dfrac{\frac{y}{\sqrt{x^2+y^2}}}{x+\sqrt{x^2+y^2}}=\dfrac{y}{\sqrt{x^2+y^2}\,\big(x+\sqrt{x^2+y^2}\big)}\).</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 2.</strong> Soit \(f(x,y)=\dfrac{x^3}{x^2+y^2}\) pour \((x,y)\ne(0,0)\), \(f(0,0)=0\).
+(a) \(f\) est-elle continue en \((0,0)\) ? (b) Calculer \(\partial_xf(0,0)\) et \(\partial_yf(0,0)\). (c) \(f\) est-elle de classe \(C^1\) ? (d) Calculer \(D_vf(0,0)\) pour \(v=(\cos\theta,\sin\theta)\) et comparer avec \(\nabla f(0,0)\cdot v\).</p>
+<details>
+<summary>Solution</summary>
+<p>(a) \(|f|\le|x|\to0\) : continue.</p>
+<p>(b) \(\dfrac{f(h,0)}{h}=\dfrac{h^3/h^2}{h}=1\), donc \(\partial_xf(0,0)=1\) ; \(f(0,k)=0\), donc \(\partial_yf(0,0)=0\).</p>
+<p>(c) Pour \((x,y)\ne0\) : \(\partial_xf=\dfrac{x^4+3x^2y^2}{(x^2+y^2)^2}\). Sur l'axe \(y=0\), cela vaut \(1\) ; sur l'axe \(x=0\), cela vaut \(0\). La limite en \((0,0)\) n'existe pas : \(\partial_xf\) n'est pas continue en \((0,0)\) ; \(f\) n'est pas \(C^1\).</p>
+<p>(d) \(f(tv)=\dfrac{t^3\cos^3\theta}{t^2}=t\cos^3\theta\), donc \(D_vf(0,0)=\cos^3\theta\), alors que \(\nabla f(0,0)\cdot v=\cos\theta\). Les deux sont différents dès que \(\cos\theta\notin\{0,\pm1\}\) :
+\(f\) n'est pas « différentiable » en \((0,0)\) (chapitre 5), malgré l'existence de toutes les dérivées directionnelles.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 3.</strong> Calculer, par la définition puis par le gradient, la dérivée directionnelle de \(f(x,y)=xy\) en \((1,2)\) dans la direction \(v=\tfrac1{\sqrt2}(1,1)\).</p>
+<details>
+<summary>Solution</summary>
+<p>Avec \(s=t/\sqrt2\) : \(f(1+s,2+s)=(1+s)(2+s)=2+3s+s^2\), de dérivée \(3/\sqrt2\) en \(t=0\).
+Par le gradient : \(\nabla f=(y,x)=(2,1)\) en \((1,2)\), et \((2,1)\cdot\tfrac1{\sqrt2}(1,1)=\tfrac{3}{\sqrt2}\). Même valeur.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 4.</strong> (a) Trouver \(f\) telle que \(\partial_xf=2xy+y^2\) et \(\partial_yf=x^2+2xy\). (b) Existe-t-il \(f\) telle que \(\partial_xf=y^2\) et \(\partial_yf=x^2\) ?</p>
+<details>
+<summary>Solution</summary>
+<p>(a) \(f=x^2y+xy^2+g(y)\), \(\partial_yf=x^2+2xy+g'(y)\) : \(g'=0\). \(f(x,y)=x^2y+xy^2+C\).</p>
+<p>(b) \(f=xy^2+g(y)\), \(\partial_yf=2xy+g'(y)\), qui doit valoir \(x^2\) : \(g'(y)=x^2-2xy\), impossible (dépend de \(x\)). Aucune solution.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 5.</strong> Une boîte cylindrique a un rayon \(r=2\) et une hauteur \(h=5\). On augmente \(r\) de \(0{,}1\) et on diminue \(h\) de \(0{,}2\). Estimer la variation du volume \(V=\pi r^2h\) avec les dérivées partielles, puis comparer avec la valeur exacte.</p>
+<details>
+<summary>Solution</summary>
+<p>\(\partial_rV=2\pi rh=20\pi\), \(\partial_hV=\pi r^2=4\pi\). Variation estimée : \(\Delta V\approx20\pi(0{,}1)+4\pi(-0{,}2)=2\pi-0{,}8\pi=1{,}2\pi\approx3{,}77\).
+Valeur exacte : \(\pi(2{,}1^2\times4{,}8-4\times5)=\pi(21{,}168-20)=1{,}168\pi\approx3{,}67\). L'estimation est bonne (formule d'approximation affine, chapitre 5 : \(\Delta f\approx f_x\Delta x+f_y\Delta y\)).</p>
+</details>
+</div>
+
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>\(\partial_xf(a,b)\) est la dérivée de \(x\mapsto f(x,b)\) : on dérive en considérant l'autre variable comme une constante. Aux points de recollement ou de non-dérivabilité, on utilise la définition par la limite.</li>
+<li>Le gradient \(\nabla f=(\partial_xf,\partial_yf)\) pointe vers la direction de plus forte croissance et est orthogonal aux lignes de niveau (pour \(f\) de classe \(C^1\)).</li>
+<li>L'existence des dérivées partielles (même de toutes les dérivées directionnelles) <strong>n'implique pas la continuité</strong> ; la bonne hypothèse est la classe \(C^1\) : dérivées partielles existantes <em>et continues</em>.</li>
+<li>Toute fonction construite avec les fonctions usuelles est \(C^1\) sur l'intérieur de son domaine ; seuls les points de recollement demandent une vérification.</li>
+</ul>
+
+</section>

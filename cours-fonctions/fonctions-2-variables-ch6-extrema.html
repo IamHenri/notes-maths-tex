@@ -1,0 +1,268 @@
+<!-- Chapitre 6 — Extrema des fonctions de deux variables -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="ch6-extrema">
+
+<h2>Chapitre 6 — Extrema des fonctions de deux variables</h2>
+
+<p class="intro">
+Pour une fonction d'une variable, on cherche les maxima et minima là où la dérivée s'annule, puis on regarde le signe de la dérivée seconde.
+En deux variables, la situation est plus riche : en un point critique, la fonction peut avoir un minimum, un maximum,
+ou bien monter dans une direction et descendre dans une autre : c'est un <strong>point col</strong> (ou <em>point selle</em>).
+Ce chapitre donne les outils pour trancher, avec de nombreux exemples.
+</p>
+
+<h3>1. Rappels des outils</h3>
+
+<p>Soit \(f\) une fonction définie sur un ouvert \(U\subset\mathbb{R}^2\), de classe \(C^2\) (dérivées partielles d'ordre 2 continues). On utilise :</p>
+<ul>
+<li>le <strong>gradient</strong> \(\nabla f(a,b)=\Big(\dfrac{\partial f}{\partial x}(a,b),\ \dfrac{\partial f}{\partial y}(a,b)\Big)\) ;</li>
+<li>les <strong>notations de Monge</strong> pour les dérivées secondes en un point \((a,b)\) :
+\[
+r=\frac{\partial^2 f}{\partial x^2}(a,b),\qquad s=\frac{\partial^2 f}{\partial x\,\partial y}(a,b),\qquad t=\frac{\partial^2 f}{\partial y^2}(a,b),
+\]
+où l'on a utilisé le théorème de Schwarz : \(\frac{\partial^2 f}{\partial x\partial y}=\frac{\partial^2 f}{\partial y\partial x}\) ;</li>
+<li>la <strong>formule de Taylor–Young à l'ordre 2</strong> : pour \((h,k)\to(0,0)\),
+\[
+f(a+h,b+k)=f(a,b)+h\,\frac{\partial f}{\partial x}(a,b)+k\,\frac{\partial f}{\partial y}(a,b)+\frac12\big(r h^2+2s\,hk+t k^2\big)+o\big(h^2+k^2\big).
+\]</li>
+</ul>
+
+<h3>2. Extrema locaux et globaux</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soit \(f:A\to\mathbb{R}\) et \(a\in A\).</p>
+<ul>
+<li>\(f\) admet un <strong>minimum local</strong> en \(a\) s'il existe \(r>0\) tel que \(f(u)\ge f(a)\) pour tout \(u\in A\cap B(a,r)\). Il est <strong>strict</strong> si \(f(u)>f(a)\) pour \(u\ne a\) dans cette boule.</li>
+<li>\(f\) admet un <strong>minimum global</strong> en \(a\) si \(f(u)\ge f(a)\) pour tout \(u\in A\).</li>
+<li>On définit de même maximum local, strict, global (inégalités inversées). Un <strong>extremum</strong> est un minimum ou un maximum.</li>
+</ul>
+</div>
+
+<h3>3. Condition nécessaire : les points critiques</h3>
+
+<div class="propriete">
+<p><strong>Théorème (Fermat).</strong> Soit \(f\) de classe \(C^1\) sur un ouvert \(U\). Si \(f\) admet un extremum local en \(a=(a_1,a_2)\in U\), alors
+\(\nabla f(a)=(0,0)\), c'est-à-dire \(\dfrac{\partial f}{\partial x}(a)=\dfrac{\partial f}{\partial y}(a)=0\).</p>
+</div>
+
+<div class="preuve">
+<p><em>Preuve.</em> La fonction d'une variable \(\varphi(x)=f(x,a_2)\) admet un extremum local en \(a_1\) (point intérieur) : \(\varphi'(a_1)=\frac{\partial f}{\partial x}(a)=0\).
+On raisonne de même avec \(y\mapsto f(a_1,y)\). \(\square\)</p>
+</div>
+
+<div class="definition">
+<p><strong>Définition.</strong> Un point où \(\nabla f=0\) s'appelle un <strong>point critique</strong> de \(f\).</p>
+</div>
+
+<p class="attention">
+<strong>Deux précautions.</strong> (1) La réciproque est fausse : un point critique n'est pas forcément un extremum (voir les cols plus bas).
+(2) Le théorème ne s'applique qu'aux points <em>intérieurs</em> du domaine ; sur le bord d'un domaine fermé, un extremum n'a aucune raison d'être critique (voir §7).
+</p>
+
+<h3>4. Condition d'ordre 2 : minimum, maximum ou col</h3>
+
+<p>En un point critique \(a\), le terme d'ordre 1 de Taylor–Young disparaît. Le comportement de \(f\) près de \(a\) est donc gouverné par la forme quadratique
+\(Q(h,k)=rh^2+2s\,hk+tk^2\). On calcule le <strong>discriminant</strong> (ou déterminant de la hessienne)
+\[
+\Delta = rt-s^2 .
+\]</p>
+
+<div class="propriete">
+<p><strong>Théorème.</strong> Soit \(f\) de classe \(C^2\) sur un ouvert, et \(a\) un point critique de \(f\). Avec \(r,s,t\) calculés en \(a\) :</p>
+<ul>
+<li>si \(\Delta>0\) et \(r>0\) : \(f\) a un <strong>minimum local strict</strong> en \(a\) ;</li>
+<li>si \(\Delta>0\) et \(r<0\) : \(f\) a un <strong>maximum local strict</strong> en \(a\) ;</li>
+<li>si \(\Delta<0\) : \(a\) est un <strong>point col</strong> : \(f\) n'a pas d'extremum local en \(a\) ;</li>
+<li>si \(\Delta=0\) : <strong>on ne peut pas conclure</strong> avec ce critère ; il faut étudier \(f\) directement.</li>
+</ul>
+</div>
+
+<div class="preuve">
+<p><em>Esquisse de preuve.</em> Si \(r\ne0\), on met \(Q\) sous forme canonique :
+\[
+Q(h,k)=r\Big[\Big(h+\frac{s}{r}k\Big)^2+\frac{\Delta}{r^2}\,k^2\Big].
+\]
+<strong>Cas \(\Delta>0,\ r>0\).</strong> Alors \(Q>0\) pour \((h,k)\ne0\). Sur le cercle unité (compact), \(Q\) est continue et strictement positive, donc minorée par un \(m>0\) ;
+par homogénéité \(Q(h,k)\ge m(h^2+k^2)\). Dans Taylor–Young, le reste \(o(h^2+k^2)\) est inférieur à \(\frac m4(h^2+k^2)\) près de \((0,0)\), d'où
+\(f(a+h,b+k)-f(a,b)\ge \frac m4(h^2+k^2)>0\) : minimum strict. Le cas \(r<0\) est symétrique (on change \(f\) en \(-f\)).</p>
+<p><strong>Cas \(\Delta<0\).</strong> Si \(r\ne0\), \(Q(1,0)=r\) et \(Q(-s/r,\,1)=\Delta/r\) sont de signes opposés ; si \(r=0\), alors \(s\ne0\) et \(Q=k(2sh+tk)\) change de signe.
+Il existe donc deux directions où \(Q>0\) et \(Q<0\) : \(f\) monte dans l'une et descend dans l'autre. \(\square\)</p>
+</div>
+
+<p>
+<strong>Image géométrique.</strong> Un minimum est un « fond de cuvette », un maximum un « sommet de colline », et un <strong>col</strong> ressemble à une selle de cheval
+(ou au col d'une montagne entre deux sommets) : on monte si l'on avance le long de la crête, on descend si on la traverse.
+</p>
+
+<h3>5. Méthode pratique</h3>
+<ol>
+<li>Déterminer le domaine (ouvert) et calculer \(\dfrac{\partial f}{\partial x}\) et \(\dfrac{\partial f}{\partial y}\).</li>
+<li>Résoudre \(\nabla f=0\) : liste des <strong>points critiques</strong>.</li>
+<li>En chaque point critique, calculer \(r,s,t\) puis \(\Delta=rt-s^2\).</li>
+<li>Conclure par le tableau du §4 ; si \(\Delta=0\), étudier le signe de \(f(a+h,b+k)-f(a,b)\) à la main (en testant des directions ou des courbes).</li>
+<li>Pour passer du local au global : voir les §6 et §7.</li>
+</ol>
+
+<h3>6. Exemples</h3>
+
+<div class="exemple">
+<p><strong>Exemple 1 (cuvette).</strong> \(f(x,y)=x^2+y^2\). On a \(\nabla f=(2x,2y)\), seul point critique \((0,0)\), \(r=2,\ s=0,\ t=2\), \(\Delta=4>0\), \(r>0\) :
+minimum local strict. C'est même un minimum global puisque \(f(x,y)\ge0=f(0,0)\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 2 (le col le plus simple).</strong> \(f(x,y)=x^2-y^2\). Seul point critique : \((0,0)\), avec \(r=2,\ s=0,\ t=-2\), donc \(\Delta=-4<0\) : col.
+On le voit directement : \(f(h,0)=h^2>0\) (on monte le long de l'axe \(Ox\)) et \(f(0,k)=-k^2<0\) (on descend le long de \(Oy\)).
+Même chose pour \(f(x,y)=xy\) : point critique \((0,0)\), \(r=t=0,\ s=1\), \(\Delta=-1<0\) : col.</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 3 (un minimum et un col).</strong> \(f(x,y)=x^3+y^3-3xy\).</p>
+<p><em>Points critiques.</em> \(\nabla f=(3x^2-3y,\ 3y^2-3x)\). Le système \(y=x^2,\ x=y^2\) donne \(x=x^4\), donc \(x=0\) ou \(x=1\) : points \((0,0)\) et \((1,1)\).</p>
+<p><em>Dérivées secondes.</em> \(r=6x,\ s=-3,\ t=6y\).</p>
+<ul>
+<li>En \((0,0)\) : \(r=t=0,\ s=-3\), \(\Delta=-9<0\) : <strong>col</strong>. Vérification : \(f(x,x)=2x^3-3x^2<0\) et \(f(x,-x)=3x^2>0\) pour \(x\) petit non nul.</li>
+<li>En \((1,1)\) : \(r=t=6,\ s=-3\), \(\Delta=27>0\), \(r>0\) : <strong>minimum local strict</strong>, de valeur \(f(1,1)=-1\).</li>
+</ul>
+<p>Ce minimum n'est pas global : \(f(-n,0)=-n^3\to-\infty\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 4 (un minimum global par complétion de carrés).</strong> \(f(x,y)=x^2+xy+y^2-3x-6y\).
+\(\nabla f=(2x+y-3,\ x+2y-6)\), d'où \(y=3-2x\) puis \(x+6-4x=6\), soit \(x=0,\ y=3\) : unique point critique \((0,3)\).
+Ici \(r=2,\ s=1,\ t=2\), \(\Delta=3>0\), \(r>0\) : minimum local strict, de valeur \(f(0,3)=-9\).</p>
+<p>Il est même global : en posant \(k=y-3\), un calcul donne
+\[
+f(x,y)+9=x^2+xk+k^2=\Big(x+\frac k2\Big)^2+\frac34k^2\ \ge 0 .
+\]</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 5 (quand \(\Delta=0\), tout peut arriver).</strong> Les trois fonctions suivantes ont \((0,0)\) pour point critique avec \(r=s=t=0\) (donc \(\Delta=0\)) :</p>
+<ul>
+<li>\(f(x,y)=x^4+y^4\) : minimum global strict en \((0,0)\) ;</li>
+<li>\(f(x,y)=-x^4-y^4\) : maximum global strict ;</li>
+<li>\(f(x,y)=x^3+y^3\) : ni l'un ni l'autre, car \(f(x,0)=x^3\) change de signe.</li>
+</ul>
+<p>De même, \(f(x,y)=x^2+y^3\) a \(r=2,\ s=t=0\), donc \(\Delta=0\), et \(f(0,y)=y^3\) change de signe mais \(f(x,0)=x^2\ge0\) : pas d'extremum.
+Le critère du §4 n'apporte donc aucune information quand \(\Delta=0\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 6 (un cas \(\Delta=0\) traité à la main, et un minimum global sans compact).</strong>
+Soit \(f(x,y)=x^4+y^4-2(x-y)^2\).</p>
+<p><em>Points critiques.</em> \(\nabla f=\big(4x^3-4(x-y),\ 4y^3+4(x-y)\big)\). En ajoutant les deux équations : \(x^3+y^3=0\), donc \(y=-x\). La première équation devient \(x^3=2x\) :
+\(x=0\) ou \(x=\pm\sqrt2\). Points critiques : \((0,0)\), \((\sqrt2,-\sqrt2)\), \((-\sqrt2,\sqrt2)\).</p>
+<p><em>Dérivées secondes.</em> \(r=12x^2-4,\ s=4,\ t=12y^2-4\).</p>
+<ul>
+<li>En \((\pm\sqrt2,\mp\sqrt2)\) : \(r=t=20\), \(s=4\), \(\Delta=384>0\), \(r>0\) : minima locaux stricts, de valeur \(f=4+4-2\,(2\sqrt2)^2=-8\).</li>
+<li>En \((0,0)\) : \(r=t=-4,\ s=4\), \(\Delta=0\) : <strong>critère muet</strong>. À la main : \(f(x,x)=2x^4>0\) pour \(x\ne0\), alors que \(f(x,0)=x^4-2x^2<0\) pour \(0<|x|<\sqrt2\).
+\(f\) prend donc des valeurs des deux signes près de \((0,0)\) où \(f(0,0)=0\) : c'est un <strong>col</strong>.</li>
+</ul>
+<p><em>Minimum global.</em> Comme \((x-y)^2\le2(x^2+y^2)\), on a \(f(x,y)\ge x^4+y^4-4(x^2+y^2)\to+\infty\) quand \(\|(x,y)\|\to\infty\).
+Il existe donc \(R\) tel que \(f>0\) hors du disque fermé de rayon \(R\), alors que \(f(0,0)=0\). Sur ce disque compact, \(f\) atteint un minimum (§7), et c'est un minimum global.
+Il est atteint en un point critique qui est un minimum local : le minimum global de \(f\) vaut \(-8\), atteint en \((\sqrt2,-\sqrt2)\) et \((-\sqrt2,\sqrt2)\).</p>
+</div>
+
+<h3>7. Extrema sur un compact</h3>
+
+<div class="propriete">
+<p><strong>Théorème (Weierstrass).</strong> Une fonction continue sur un compact \(K\subset\mathbb{R}^2\) (fermé borné) est bornée et atteint son minimum et son maximum.</p>
+</div>
+
+<p>
+Si le compact \(K\) est un domaine fermé (disque, carré, triangle plein…), un extremum est atteint soit en un <strong>point intérieur</strong>, et c'est alors un point critique (théorème de Fermat),
+soit sur la <strong>frontière</strong>, qu'on étudie en la paramétrant : on se ramène à une fonction d'une variable.
+</p>
+
+<div class="definition">
+<p><strong>Méthode.</strong></p>
+<ol>
+<li>Chercher les points critiques à l'<em>intérieur</em> de \(K\) et calculer \(f\) en ces points.</li>
+<li>Paramétrer la frontière et chercher les extrema de la fonction d'une variable obtenue.</li>
+<li>Comparer toutes les valeurs : la plus petite est le minimum, la plus grande est le maximum.</li>
+</ol>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 7.</strong> Extrema de \(f(x,y)=x^2+2y^2-x\) sur le disque fermé \(D=\{x^2+y^2\le1\}\) (compact).</p>
+<p><em>Intérieur.</em> \(\nabla f=(2x-1,\ 4y)=0\) donne \((\tfrac12,0)\in D\), avec \(f(\tfrac12,0)=-\tfrac14\).</p>
+<p><em>Frontière.</em> On pose \(x=\cos\theta,\ y=\sin\theta\) :
+\[
+g(\theta)=\cos^2\theta+2\sin^2\theta-\cos\theta=2-\cos^2\theta-\cos\theta=\varphi(c),\quad c=\cos\theta\in[-1,1],\ \ \varphi(c)=2-c^2-c .
+\]
+\(\varphi'(c)=-2c-1\) s'annule en \(c=-\tfrac12\) : \(\varphi(-\tfrac12)=\tfrac94\). Aux bornes : \(\varphi(1)=0\), \(\varphi(-1)=2\).</p>
+<p><em>Comparaison.</em> Valeurs candidates : \(-\tfrac14,\ \tfrac94,\ 0,\ 2\).
+<strong>Minimum :</strong> \(-\tfrac14\), atteint en \((\tfrac12,0)\) (intérieur du disque). <strong>Maximum :</strong> \(\tfrac94\), atteint en \((-\tfrac12,\pm\tfrac{\sqrt3}{2})\) (sur le cercle).</p>
+</div>
+
+<h3>8. Exercices</h3>
+
+<div class="exercice">
+<p><strong>Exercice 1.</strong> Étudier les extrema locaux de \(f(x,y)=x^3+y^3-3x-3y\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(\nabla f=(3x^2-3,\ 3y^2-3)=0\) donne \(x=\pm1,\ y=\pm1\) : quatre points critiques. Ici \(r=6x,\ s=0,\ t=6y\), donc \(\Delta=36xy\).</p>
+<ul>
+<li>\((1,1)\) : \(\Delta=36>0,\ r=6>0\) : minimum local strict, \(f=-4\).</li>
+<li>\((-1,-1)\) : \(\Delta=36>0,\ r=-6<0\) : maximum local strict, \(f=4\).</li>
+<li>\((1,-1)\) et \((-1,1)\) : \(\Delta=-36<0\) : cols.</li>
+</ul>
+<p>Aucun de ces extrema n'est global (\(f(x,0)=x^3-3x\) prend toutes les valeurs réelles).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 2.</strong> Étudier les points critiques de \(f(x,y)=xy(1-x-y)\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(f=xy-x^2y-xy^2\). \(\dfrac{\partial f}{\partial x}=y(1-2x-y)\), \(\dfrac{\partial f}{\partial y}=x(1-x-2y)\).
+Points critiques : \((0,0)\), \((1,0)\), \((0,1)\) et \((\tfrac13,\tfrac13)\) (le cas \(x,y\ne0\) donne \(2x+y=1\) et \(x+2y=1\)).</p>
+<p>\(r=-2y,\ s=1-2x-2y,\ t=-2x\).</p>
+<ul>
+<li>\((0,0)\) : \(r=t=0,\ s=1\), \(\Delta=-1<0\) : col.</li>
+<li>\((1,0)\) : \(r=0,\ s=-1,\ t=-2\), \(\Delta=-1<0\) : col. De même \((0,1)\) : col.</li>
+<li>\((\tfrac13,\tfrac13)\) : \(r=t=-\tfrac23\), \(s=-\tfrac13\), \(\Delta=\tfrac49-\tfrac19=\tfrac13>0\), \(r<0\) : <strong>maximum local strict</strong>, de valeur \(\tfrac1{27}\).</li>
+</ul>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 3.</strong> Déterminer le minimum et le maximum de \(f(x,y)=xy\) sur le disque fermé unité.</p>
+<details>
+<summary>Solution</summary>
+<p>Le disque est compact, \(f\) est continue : extrema atteints. Intérieur : \(\nabla f=(y,x)=0\) donne \((0,0)\), où \(f=0\) (c'est un col, \(\Delta=-1\)).
+Frontière : \(f(\cos\theta,\sin\theta)=\tfrac12\sin2\theta\in[-\tfrac12,\tfrac12]\).</p>
+<p>Maximum \(\tfrac12\) atteint en \(\pm(\tfrac{1}{\sqrt2},\tfrac1{\sqrt2})\) ; minimum \(-\tfrac12\) atteint en \(\pm(\tfrac1{\sqrt2},-\tfrac1{\sqrt2})\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 4.</strong> Soit \(f(x,y)=(x-y)^2\). Trouver les points critiques et conclure. Pourquoi le critère du §4 ne fonctionne-t-il pas ?</p>
+<details>
+<summary>Solution</summary>
+<p>\(\nabla f=\big(2(x-y),\,-2(x-y)\big)=0\iff y=x\) : <strong>tous les points de la droite \(y=x\)</strong> sont critiques. En chacun, \(r=2,\ s=-2,\ t=2\), \(\Delta=0\) : le critère est muet.
+Mais \(f\ge0=f(x,x)\) : chaque point de la droite est un minimum global, <strong>non strict</strong>. Le critère ne peut pas donner de minimum strict ici, puisque \(f\) est constante le long de la droite.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 5.</strong> Montrer que \(f(x,y)=x^2+y^2-2\ln(1+x^2+y^2)\ \) admet un minimum global et le déterminer.</p>
+<details>
+<summary>Solution</summary>
+<p>Posons \(\rho=x^2+y^2\ge0\) : \(f=g(\rho)\) avec \(g(\rho)=\rho-2\ln(1+\rho)\). On a \(g'(\rho)=1-\dfrac{2}{1+\rho}=\dfrac{\rho-1}{1+\rho}\) : \(g\) décroît sur \([0,1]\), croît sur \([1,+\infty[\).
+Le minimum global est donc \(g(1)=1-2\ln2\), atteint sur tout le cercle \(x^2+y^2=1\) (une infinité de minima non stricts, tous critiques).
+Remarque : ici le critère du §4 donne \(\Delta=0\) en tout point du cercle.</p>
+<p>(Au passage, \((0,0)\) est un maximum local, car \(g'(\rho)<0\) pour \(\rho\) petit.)</p>
+</details>
+</div>
+
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>Un extremum local en un point <em>intérieur</em> est un point critique : \(\nabla f=0\). La réciproque est fausse.</li>
+<li>En un point critique, avec \(\Delta=rt-s^2\) : \(\Delta>0\) et \(r>0\) \(\Rightarrow\) min ; \(\Delta>0\) et \(r<0\) \(\Rightarrow\) max ; \(\Delta<0\) \(\Rightarrow\) col ; \(\Delta=0\) \(\Rightarrow\) étude directe.</li>
+<li>Sur un compact, un min et un max existent : comparer les points critiques intérieurs et les extrema sur la frontière.</li>
+<li>Pour un minimum global sans compact : montrer que \(f\to+\infty\) à l'infini, puis se ramener à un disque compact.</li>
+</ul>
+
+</section>

@@ -1,0 +1,379 @@
+<!-- Chapitre 3 — Limites et continuité -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="ch3-limites-continuite">
+
+<h2>Chapitre 3 — Limites et continuité</h2>
+
+<p class="intro">
+En une variable, on s'approche d'un point \(a\) par la gauche ou par la droite : il n'y a que deux « chemins ». Dans le plan, on peut s'approcher d'un point
+par une infinité de directions, de courbes, de spirales… Pour qu'une fonction ait une limite, il faut que <em>tous</em> ces chemins donnent la même valeur.
+C'est ce qui rend les limites en deux variables plus délicates, et beaucoup plus riches en pièges. Ce chapitre donne des méthodes et de nombreux exemples.
+</p>
+
+<h3>1. Limite en un point</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soit \(f:A\to\mathbb{R}\) et \(a\in\mathbb{R}^2\) un point tel que toute boule \(B(a,\delta)\) contienne des points de \(A\) autres que \(a\)
+(\(a\) peut appartenir ou non à \(A\)). On dit que \(f\) a pour <strong>limite</strong> \(\ell\in\mathbb{R}\) en \(a\), et on note \(\displaystyle\lim_{(x,y)\to a}f(x,y)=\ell\), si
+\[
+\forall\varepsilon>0,\ \exists\delta>0,\ \forall u\in A,\qquad 0<\|u-a\|<\delta\ \Longrightarrow\ |f(u)-\ell|<\varepsilon .
+\]</p>
+</div>
+
+<p>
+En mots : on peut rendre \(f(u)\) aussi proche qu'on veut de \(\ell\) (à \(\varepsilon\) près) en prenant \(u\) assez proche de \(a\) (dans un disque de rayon \(\delta\)), <em>quelle que soit la direction d'approche</em>.
+La condition \(0<\|u-a\|\) exclut le point \(a\) lui-même : la limite ne dépend pas de la valeur éventuelle de \(f\) en \(a\).
+</p>
+
+<figure style="margin:1rem 0;text-align:center;">
+<svg viewBox="0 0 430 190" width="460" style="max-width:100%;" role="img" aria-label="Définition de la limite : un disque de rayon delta autour de a est envoyé dans un intervalle de rayon epsilon autour de l">
+<circle cx="90" cy="90" r="58" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="90" cy="90" r="2.5" fill="currentColor"/>
+<text x="95" y="86" font-size="12" fill="currentColor">a</text>
+<line x1="90" y1="90" x2="136" y2="56" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="118" y="82" font-size="11" fill="currentColor">δ</text>
+<text x="30" y="170" font-size="11" fill="currentColor">disque B(a, δ) dans le plan</text>
+<line x1="165" y1="90" x2="245" y2="90" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="245,90 236,85 236,95" fill="currentColor"/>
+<text x="196" y="82" font-size="12" fill="currentColor">f</text>
+<line x1="270" y1="90" x2="415" y2="90" stroke="currentColor" stroke-width="1.5"/>
+<line x1="305" y1="82" x2="305" y2="98" stroke="currentColor" stroke-width="1.5"/>
+<line x1="385" y1="82" x2="385" y2="98" stroke="currentColor" stroke-width="1.5"/>
+<line x1="345" y1="85" x2="345" y2="95" stroke="currentColor" stroke-width="1.5"/>
+<rect x="305" y="86" width="80" height="8" fill="currentColor" fill-opacity="0.2"/>
+<text x="340" y="75" font-size="12" fill="currentColor">ℓ</text>
+<text x="294" y="116" font-size="11" fill="currentColor">ℓ−ε</text>
+<text x="373" y="116" font-size="11" fill="currentColor">ℓ+ε</text>
+<text x="275" y="170" font-size="11" fill="currentColor">intervalle ]ℓ−ε, ℓ+ε[</text>
+</svg>
+</figure>
+
+<div class="propriete">
+<p><strong>Propriétés.</strong></p>
+<ul>
+<li><strong>Unicité.</strong> Si la limite existe, elle est unique.</li>
+<li><strong>Caractérisation séquentielle.</strong> \(f\) a pour limite \(\ell\) en \(a\) si et seulement si, pour <em>toute</em> suite \((u_n)\) d'éléments de \(A\setminus\{a\}\) qui tend vers \(a\), on a \(f(u_n)\to\ell\).</li>
+<li><strong>Opérations.</strong> Si \(f\to\ell\) et \(g\to\ell'\) en \(a\), alors \(f+g\to\ell+\ell'\), \(fg\to\ell\ell'\), \(\lambda f\to\lambda\ell\), et \(f/g\to\ell/\ell'\) si \(\ell'\ne0\).</li>
+<li><strong>Encadrement.</strong> Si \(|f(u)-\ell|\le h(u)\) près de \(a\) et \(h(u)\to0\) en \(a\), alors \(f\to\ell\) en \(a\).</li>
+<li><strong>Composition par une fonction d'une variable.</strong> Si \(f(u)\to\ell\) en \(a\) et si \(\varphi(t)\to L\) quand \(t\to\ell\) (avec \(f(u)\ne\ell\) près de \(a\), ou \(\varphi\) continue en \(\ell\)), alors \(\varphi\big(f(u)\big)\to L\).</li>
+</ul>
+</div>
+
+<h3>2. Comment calculer une limite</h3>
+
+<p>
+On suit en général l'ordre suivant : (i) essayer de substituer ; (ii) si c'est une forme indéterminée, <em>conjecturer</em> la limite en regardant quelques chemins ; (iii) la démontrer par majoration ou coordonnées polaires ;
+(iv) si deux chemins donnent des valeurs différentes, conclure à l'absence de limite.
+</p>
+
+<h4>2.1. Substitution (fonctions continues)</h4>
+<p>
+Si \(f\) est construite à partir des fonctions usuelles (sommes, produits, quotients, compositions) et que \(a\) est dans son domaine, la limite en \(a\) est \(f(a)\) (voir §6).
+</p>
+<div class="exemple">
+<p><strong>Exemple 1.</strong> \(\displaystyle\lim_{(x,y)\to(1,2)}\dfrac{x^2y+3}{x+y}=\dfrac{1\cdot2+3}{3}=\dfrac53\).</p>
+</div>
+
+<h4>2.2. Majoration (encadrement)</h4>
+<p>
+Pour une forme indéterminée en \((0,0)\), on cherche à majorer \(|f(x,y)-\ell|\) par une quantité qui tend vers \(0\) à l'aide des inégalités du chapitre 2 :
+\(|x|\le\sqrt{x^2+y^2}\), \(|y|\le\sqrt{x^2+y^2}\), \(|xy|\le\frac{x^2+y^2}{2}\), \(\frac{x^2}{x^2+y^2}\le1\).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 2.</strong> \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\) en \((0,0)\). Comme \(\dfrac{x^2}{x^2+y^2}\le1\), on a \(|f(x,y)|\le|y|\le\sqrt{x^2+y^2}\to0\). Donc \(\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)=0\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 3.</strong> \(f(x,y)=\dfrac{x^3-y^3}{x^2+y^2}\) en \((0,0)\). On a \(|x|^3=|x|\,x^2\le|x|(x^2+y^2)\) et de même pour \(y\), donc
+\[
+|f(x,y)|\le\frac{|x|(x^2+y^2)+|y|(x^2+y^2)}{x^2+y^2}=|x|+|y|\xrightarrow[(x,y)\to(0,0)]{}0 .
+\]
+La limite est \(0\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 4.</strong> \(f(x,y)=\dfrac{xy}{\sqrt{x^2+y^2}}\) en \((0,0)\). Avec \(|xy|\le\frac{x^2+y^2}{2}\) : \(|f|\le\frac12\sqrt{x^2+y^2}\to0\). La limite est \(0\).</p>
+</div>
+
+<h4>2.3. Coordonnées polaires</h4>
+
+<p>
+En \((0,0)\), on pose \(x=r\cos\theta,\ y=r\sin\theta\), et on étudie \(\tilde f(r,\theta)=f(r\cos\theta,r\sin\theta)\) quand \(r\to0^+\).
+Il faut que la convergence soit <strong>uniforme en \(\theta\)</strong> : c'est le point délicat.
+</p>
+
+<div class="propriete">
+<p><strong>Critère polaire.</strong> Soit \(f\) définie au voisinage de \((0,0)\) (sauf peut-être en \((0,0)\)).</p>
+<ul>
+<li>S'il existe une fonction \(\varphi\) avec \(\varphi(r)\to0\) quand \(r\to0^+\) telle que \(|\tilde f(r,\theta)-\ell|\le\varphi(r)\) pour tout \(\theta\), alors \(f\to\ell\) en \((0,0)\).</li>
+<li>Si, pour \(r\to0^+\), \(\tilde f(r,\theta)\) tend vers une valeur qui <em>dépend</em> de \(\theta\), alors \(f\) n'a pas de limite en \((0,0)\).</li>
+</ul>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 5.</strong> \(f(x,y)=\dfrac{x^2y^2}{x^2+y^2}\). En polaires, \(\tilde f(r,\theta)=r^2\cos^2\theta\sin^2\theta\), donc \(|\tilde f|\le r^2\) (indépendant de \(\theta\)) : limite \(0\).</p>
+<p><strong>Exemple 6.</strong> \(f(x,y)=\dfrac{x^2-y^2}{x^2+y^2}\). Ici \(\tilde f(r,\theta)=\cos2\theta\) ne dépend pas de \(r\) : selon la direction \(\theta\), on trouve des valeurs différentes (\(1\) pour \(\theta=0\), \(-1\) pour \(\theta=\frac\pi2\)). <strong>Pas de limite en \((0,0)\).</strong></p>
+</div>
+
+<p class="attention">
+<strong>Piège.</strong> Il ne suffit pas de vérifier que, pour chaque \(\theta\) fixé, \(\tilde f(r,\theta)\to\ell\) quand \(r\to0\) : il faut une majoration uniforme en \(\theta\). L'exemple 9 ci-dessous le montre.
+</p>
+
+<h4>2.4. Changement de variable</h4>
+<p>
+Si \(f(x,y)=\varphi\big(g(x,y)\big)\) avec \(g(x,y)\to0\), on se ramène à une limite d'une variable.
+</p>
+<div class="exemple">
+<p><strong>Exemple 7.</strong> En \((0,0)\), avec \(u=x^2+y^2\to0^+\) :</p>
+<ul>
+<li>\(\dfrac{\sin(x^2+y^2)}{x^2+y^2}=\dfrac{\sin u}{u}\to1\) ;</li>
+<li>\((x^2+y^2)\ln(x^2+y^2)=u\ln u\to0\) ;</li>
+<li>\(\dfrac{1-\cos(x^2+y^2)}{(x^2+y^2)^2}=\dfrac{1-\cos u}{u^2}\to\dfrac12\) ;</li>
+<li>\(\dfrac{e^{xy}-1}{y}=x\cdot\dfrac{e^{xy}-1}{xy}\to0\cdot1=0\) (en posant \(\varphi(v)=\frac{e^v-1}{v}\to1\) quand \(v=xy\to0\)).</li>
+</ul>
+</div>
+
+<h4>2.5. Limite en un point quelconque</h4>
+<p>
+Pour étudier la limite en \(a=(a_1,a_2)\ne(0,0)\), on se ramène à l'origine en posant \(X=x-a_1,\ Y=y-a_2\).
+</p>
+<div class="exemple">
+<p><strong>Exemple 7 bis.</strong> \(\displaystyle\lim_{(x,y)\to(1,0)}\dfrac{(x-1)\,y^2}{(x-1)^2+y^2}\). Avec \(X=x-1\), \(Y=y\) : \(\dfrac{XY^2}{X^2+Y^2}\), et \(\dfrac{Y^2}{X^2+Y^2}\le1\), donc la fraction est majorée en valeur absolue par \(|X|\to0\). La limite est \(0\).</p>
+</div>
+
+<h3>3. Montrer qu'une limite n'existe pas</h3>
+
+<p>
+Il suffit d'exhiber <strong>deux chemins</strong> (ou deux suites) menant à \(a\), le long desquels \(f\) tend vers des valeurs différentes, ou une suite le long de laquelle \(f(u_n)\) diverge.
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 8.</strong> \(f(x,y)=\dfrac{xy}{x^2+y^2}\) en \((0,0)\). Le long de \(y=mx\) : \(f(x,mx)=\dfrac{m x^2}{(1+m^2)x^2}=\dfrac{m}{1+m^2}\), qui dépend de \(m\)
+(\(0\) pour \(m=0\), \(\frac12\) pour \(m=1\), \(\frac25\) pour \(m=2\)). Pas de limite. (En polaires : \(\tilde f=\frac12\sin2\theta\).)</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 9 (le piège des droites).</strong> \(f(x,y)=\dfrac{x^2y}{x^4+y^2}\) en \((0,0)\).</p>
+<ul>
+<li>Le long de \(y=mx\) (\(m\ne0\)) : \(f(x,mx)=\dfrac{mx^3}{x^4+m^2x^2}=\dfrac{mx}{x^2+m^2}\to0\). Le long de \(y=0\) et de \(x=0\) : \(f=0\).</li>
+<li>Toutes les droites donnent la limite \(0\). Pourtant, le long de la <strong>parabole</strong> \(y=x^2\) : \(f(x,x^2)=\dfrac{x^4}{2x^4}=\dfrac12\).</li>
+</ul>
+<p>Donc <strong>\(f\) n'a pas de limite en \((0,0)\)</strong> : tester des droites ne suffit pas à prouver l'existence d'une limite.</p>
+</div>
+
+<figure style="margin:1rem 0;text-align:center;">
+<svg viewBox="0 0 440 225" width="480" style="max-width:100%;" role="img" aria-label="Chemins d'approche de l'origine : droites et parabole">
+<g stroke="currentColor" fill="none">
+<line x1="10" y1="110" x2="210" y2="110" stroke-opacity="0.35"/>
+<line x1="110" y1="10" x2="110" y2="210" stroke-opacity="0.35"/>
+<line x1="30" y1="190" x2="190" y2="30" stroke-width="1.5"/>
+<line x1="60" y1="210" x2="160" y2="10" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="10" y1="110" x2="210" y2="110" stroke-width="1.5" stroke-opacity="0.7"/>
+</g>
+<text x="165" y="47" font-size="10" fill="currentColor">y=x : ½</text>
+<text x="128" y="22" font-size="10" fill="currentColor">y=2x : ⅖</text>
+<text x="150" y="126" font-size="10" fill="currentColor">y=0 : 0</text>
+<text x="25" y="220" font-size="10" fill="currentColor">xy/(x²+y²) : valeur selon la droite</text>
+<g stroke="currentColor" fill="none">
+<line x1="230" y1="110" x2="430" y2="110" stroke-opacity="0.35"/>
+<line x1="330" y1="10" x2="330" y2="210" stroke-opacity="0.35"/>
+<line x1="250" y1="190" x2="410" y2="30" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="260,12 270,38 280,60 305,97.5 330,110 355,97.5 380,60 390,38 400,12" stroke-width="2"/>
+</g>
+<text x="372" y="154" font-size="10" fill="currentColor">droites : f→0</text>
+<text x="372" y="24" font-size="10" fill="currentColor">y=x² : f=½</text>
+<text x="240" y="220" font-size="10" fill="currentColor">x²y/(x⁴+y²) : la parabole « triche »</text>
+</svg>
+</figure>
+
+<div class="exemple">
+<p><strong>Exemple 10 (limites itérées).</strong> On appelle <strong>limites itérées</strong> les limites \(\lim_{x\to0}\big(\lim_{y\to0}f(x,y)\big)\) et \(\lim_{y\to0}\big(\lim_{x\to0}f(x,y)\big)\).
+Elles ne sont pas la limite « double » \(\lim_{(x,y)\to(0,0)}f\) :</p>
+<ul>
+<li>pour \(f(x,y)=\dfrac{xy}{x^2+y^2}\), les deux limites itérées valent \(0\), mais la limite double n'existe pas (exemple 8) ;</li>
+<li>pour \(f(x,y)=\dfrac{x-y}{x+y}\) (\(x+y\ne0\)), \(\lim_{x\to0}\lim_{y\to0}f=1\) alors que \(\lim_{y\to0}\lim_{x\to0}f=-1\) : donc pas de limite double ;</li>
+<li>pour \(f(x,y)=x\sin\frac1y\) (\(y\ne0\)), la limite double existe (\(|f|\le|x|\to0\)) mais \(\lim_{y\to0}f(x,y)\) n'existe pas si \(x\ne0\) : une limite itérée peut ne pas exister.</li>
+</ul>
+<p>Ce qu'on peut affirmer : si la limite double et une limite itérée existent, elles sont égales.</p>
+</div>
+
+<h3>4. Limite en l'infini</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> On écrit \(\displaystyle\lim_{\|u\|\to+\infty}f(u)=\ell\) si
+\(\forall\varepsilon>0,\ \exists R>0,\ \forall u\in A,\ \|u\|>R\Rightarrow|f(u)-\ell|<\varepsilon\).
+On écrit \(\displaystyle\lim_{\|u\|\to+\infty}f(u)=+\infty\) si \(\forall M,\ \exists R,\ \|u\|>R\Rightarrow f(u)>M\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 11.</strong></p>
+<ul>
+<li>\((x+y)e^{-(x^2+y^2)}\to0\) : avec \(\rho=\sqrt{x^2+y^2}\), \(|x+y|\le2\rho\), donc \(|f|\le2\rho e^{-\rho^2}\to0\).</li>
+<li>\(f(x,y)=x^4+y^4-2(x-y)^2\to+\infty\) : \(x^4+y^4\ge\frac{(x^2+y^2)^2}{2}=\frac{\rho^4}{2}\) et \((x-y)^2\le2\rho^2\), donc \(f\ge\frac{\rho^4}{2}-4\rho^2\to+\infty\).
+C'est ce qui garantissait l'existence d'un minimum global dans le chapitre sur les extrema.</li>
+</ul>
+</div>
+
+<h3>5. Continuité</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soit \(f:A\to\mathbb{R}\) et \(a\in A\). On dit que \(f\) est <strong>continue en \(a\)</strong> si
+\(\displaystyle\lim_{u\to a}f(u)=f(a)\), c'est-à-dire
+\[
+\forall\varepsilon>0,\ \exists\delta>0,\ \forall u\in A,\quad\|u-a\|<\delta\ \Longrightarrow\ |f(u)-f(a)|<\varepsilon .
+\]
+\(f\) est <strong>continue sur \(A\)</strong> si elle est continue en tout point de \(A\).</p>
+</div>
+
+<div class="propriete">
+<p><strong>Théorèmes.</strong></p>
+<ul>
+<li>Les fonctions coordonnées \((x,y)\mapsto x\) et \((x,y)\mapsto y\) sont continues ; les constantes aussi (en fait \(|x-a_1|\le\|u-a\|\) : on peut prendre \(\delta=\varepsilon\)).</li>
+<li>Somme, produit, quotient (là où le dénominateur ne s'annule pas) de fonctions continues sont continus.</li>
+<li>Si \(f\) est continue sur \(A\) et \(\varphi\) est continue sur un intervalle contenant \(f(A)\), alors \(\varphi\circ f\) est continue sur \(A\).</li>
+<li>Caractérisation séquentielle : \(f\) est continue en \(a\) si et seulement si \(f(u_n)\to f(a)\) pour toute suite \(u_n\to a\) de \(A\).</li>
+</ul>
+</div>
+
+<p>
+<strong>Conséquence pratique.</strong> Tout polynôme en \(x,y\) est continu sur \(\mathbb{R}^2\) ; toute fraction rationnelle est continue là où son dénominateur ne s'annule pas ;
+toute fonction obtenue par composition avec \(\exp,\ln,\sin,\cos,\sqrt{\ }\) est continue sur son domaine de définition.
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 12.</strong> \(f(x,y)=e^{xy}\ln(1+x^2+y^2)\) est continue sur \(\mathbb{R}^2\) (\(1+x^2+y^2>0\)). \(g(x,y)=\sqrt{1-x^2-y^2}\) est continue sur le disque fermé unité.
+\(h(x,y)=\dfrac{\sin(xy)}{x^2+1}\) est continue sur \(\mathbb{R}^2\).</p>
+</div>
+
+<h4>5.1. Étude en un point « problématique »</h4>
+<p>
+Quand une fonction est définie par morceaux, le seul point à vérifier est celui où la formule change (souvent \((0,0)\)) : on compare la limite avec la valeur.
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 13 (continue).</strong> \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\) si \((x,y)\ne(0,0)\), \(f(0,0)=0\).
+D'après l'exemple 2, \(\lim f=0=f(0,0)\) : \(f\) est continue en \((0,0)\), donc sur tout \(\mathbb{R}^2\).</p>
+<p><strong>Exemple 14 (non continue).</strong> \(f(x,y)=\dfrac{xy}{x^2+y^2}\) si \((x,y)\ne(0,0)\), \(f(0,0)=0\).
+Pas de limite en \((0,0)\) (exemple 8), donc \(f\) n'est pas continue en \((0,0)\), alors qu'elle est continue partout ailleurs.</p>
+</div>
+
+<p class="attention">
+<strong>Piège essentiel.</strong> La continuité de \(f\) implique celle des fonctions partielles \(x\mapsto f(x,b)\) et \(y\mapsto f(a,y)\) (et de toute restriction à une courbe continue), mais la <strong>réciproque est fausse</strong>.
+Dans l'exemple 14, \(f(x,0)=0\) et \(f(0,y)=0\) : les deux fonctions partielles en \((0,0)\) sont continues (constantes), et pourtant \(f\) n'est pas continue en \((0,0)\).
+Dans l'exemple 9, avec \(f(0,0)=0\), \(f\) est continue sur <em>chaque droite</em> passant par \(0\) mais pas continue en \((0,0)\).
+</p>
+
+<h4>5.2. Prolongement par continuité</h4>
+
+<div class="definition">
+<p><strong>Définition.</strong> Si \(f\) est définie sur \(A\) et si \(a\notin A\) est tel que \(\displaystyle\lim_{u\to a}f(u)=\ell\) existe, la fonction \(\tilde f\) définie sur \(A\cup\{a\}\) par \(\tilde f=f\) sur \(A\) et \(\tilde f(a)=\ell\) est continue en \(a\) : c'est le <strong>prolongement par continuité</strong> de \(f\) en \(a\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 15.</strong></p>
+<ul>
+<li>\(f(x,y)=\dfrac{x^3-y^3}{x^2+y^2}\) sur \(\mathbb{R}^2\setminus\{0\}\) se prolonge par continuité en \((0,0)\) en posant \(f(0,0)=0\) (exemple 3).</li>
+<li>\(f(x,y)=\dfrac{\sin(x^2+y^2)}{x^2+y^2}\) se prolonge en posant \(f(0,0)=1\).</li>
+<li>\(f(x,y)=\dfrac{xy}{x^2+y^2}\) ne se prolonge pas : pas de limite en \((0,0)\).</li>
+<li><strong>Avec un paramètre.</strong> Pour quelle valeur de \(\alpha\) la fonction \(f(x,y)=\dfrac{1-\cos(x^2+y^2)}{(x^2+y^2)^2}\) si \((x,y)\ne0\), \(f(0,0)=\alpha\), est-elle continue ? D'après l'exemple 7, \(\alpha=\frac12\).</li>
+</ul>
+</div>
+
+<h3>6. Deux théorèmes fondamentaux</h3>
+
+<div class="propriete">
+<p><strong>Théorème 1 (Weierstrass).</strong> Si \(K\subset\mathbb{R}^2\) est compact et \(f:K\to\mathbb{R}\) est continue, alors \(f\) est bornée et atteint sa borne inférieure et sa borne supérieure :
+il existe \(u_1,u_2\in K\) tels que \(f(u_1)\le f(u)\le f(u_2)\) pour tout \(u\in K\).</p>
+</div>
+
+<div class="preuve">
+<p><em>Preuve.</em> Soit \(M=\sup_K f\in\mathbb{R}\cup\{+\infty\}\) et \((u_n)\) une suite de \(K\) avec \(f(u_n)\to M\). Par Bolzano–Weierstrass, on extrait une sous-suite \(u_{\varphi(n)}\to u\in K\).
+Par continuité, \(f(u_{\varphi(n)})\to f(u)\in\mathbb{R}\). Donc \(M=f(u)\) est fini et atteint. Même argument pour la borne inférieure. \(\square\)</p>
+</div>
+
+<p>
+<strong>Exemple.</strong> \(f(x,y)=x+y\) sur le disque fermé unité (compact) a un maximum et un minimum. Sur le disque ouvert, ce n'est pas assuré : ici le maximum \(\sqrt2\) n'y est pas atteint.
+</p>
+
+<div class="propriete">
+<p><strong>Théorème 2 (valeurs intermédiaires).</strong> Si \(A\) est connexe par arcs, \(f:A\to\mathbb{R}\) est continue, \(a,b\in A\) et \(c\) est un réel compris entre \(f(a)\) et \(f(b)\), alors il existe \(u\in A\) tel que \(f(u)=c\).</p>
+</div>
+
+<div class="preuve">
+<p><em>Preuve.</em> Soit \(\gamma:[0,1]\to A\) un chemin continu de \(a\) à \(b\). La fonction \(f\circ\gamma\) est continue sur \([0,1]\) (composée), donc, par le théorème des valeurs intermédiaires d'une variable,
+prend la valeur \(c\) en un certain \(t\) ; on prend \(u=\gamma(t)\). \(\square\)</p>
+</div>
+
+<p>
+<strong>Corollaire.</strong> L'image d'un compact connexe par arcs par une fonction continue est un <strong>segment</strong> \([m,M]\) (avec \(m=\min f\), \(M=\max f\)).
+Par exemple, \(f(x,y)=x^2+y^2\) sur le disque fermé de rayon 2 a pour image \([0,4]\).
+</p>
+
+<h3>7. Exercices</h3>
+
+<div class="exercice">
+<p><strong>Exercice 1.</strong> Étudier l'existence et la valeur éventuelle de la limite en \((0,0)\) de :</p>
+<ol type="a">
+<li>\(\dfrac{x^3+y^3}{x^2+y^2}\)</li>
+<li>\(\dfrac{x^2}{x^2+y^2}\)</li>
+<li>\(\dfrac{xy^2}{x^2+y^4}\)</li>
+<li>\(\dfrac{x^2y^2}{x^2+y^2}\)</li>
+<li>\(\dfrac{e^{xy}-1}{y}\) (\(y\ne0\))</li>
+</ol>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(|x|^3\le|x|(x^2+y^2)\), de même pour \(y\) : \(|f|\le|x|+|y|\to0\). Limite \(0\).</li>
+<li>Le long de \(y=0\) : \(f=1\) ; le long de \(x=0\) : \(f=0\). Pas de limite.</li>
+<li>Le long de \(x=0\) : \(0\) ; le long de \(x=y^2\) : \(f(y^2,y)=\dfrac{y^2\cdot y^2}{y^4+y^4}=\dfrac12\). Pas de limite (les droites \(y=mx\) donnent pourtant \(\dfrac{m^2x^3}{x^2+m^4x^4}=\dfrac{m^2x}{1+m^4x^2}\to0\)).</li>
+<li>Polaires : \(\tilde f=r^2\cos^2\theta\sin^2\theta\le r^2\). Limite \(0\).</li>
+<li>\(f=x\cdot\dfrac{e^{xy}-1}{xy}\) (pour \(x\ne0\) ; sinon \(f=0\)), avec \(\dfrac{e^v-1}{v}\to1\) quand \(v\to0\). Limite \(0\).</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 2.</strong> Déterminer \(\alpha\in\mathbb{R}\) pour que \(f(x,y)=\dfrac{\ln(1+x^2+y^2)}{x^2+y^2}\) si \((x,y)\ne(0,0)\), \(f(0,0)=\alpha\), soit continue sur \(\mathbb{R}^2\).</p>
+<details>
+<summary>Solution</summary>
+<p>Sur \(\mathbb{R}^2\setminus\{0\}\), \(f\) est continue (composée et quotient de fonctions continues). En \((0,0)\), avec \(u=x^2+y^2\to0^+\) : \(f=\dfrac{\ln(1+u)}{u}\to1\). Donc \(\alpha=1\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 3.</strong> Soit \(f(x,y)=\dfrac{x^3y}{x^2+y^2}\) si \((x,y)\ne(0,0)\) et \(f(0,0)=0\). Montrer que \(f\) est continue sur \(\mathbb{R}^2\).</p>
+<details>
+<summary>Solution</summary>
+<p>Sur \(\mathbb{R}^2\setminus\{0\}\), \(f\) est un quotient de polynômes à dénominateur non nul : continue. En \((0,0)\) : \(\dfrac{x^2}{x^2+y^2}\le1\) donc \(|f(x,y)|\le|xy|\to0=f(0,0)\). Continue en \((0,0)\) aussi.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 4 (existence d'un minimum global).</strong> Soit \(f:\mathbb{R}^2\to\mathbb{R}\) continue avec \(f(u)\to+\infty\) quand \(\|u\|\to+\infty\). Montrer que \(f\) admet un minimum global.</p>
+<details>
+<summary>Solution</summary>
+<p>Soit \(M=f(0,0)\). Par hypothèse, il existe \(R>0\) tel que \(f(u)>M\) pour \(\|u\|>R\). Le disque fermé \(\overline B(0,R)\) est compact et contient \((0,0)\) : \(f\) y atteint un minimum en un point \(u^*\), avec \(f(u^*)\le f(0,0)=M\).
+Hors du disque, \(f>M\ge f(u^*)\). Donc \(f(u^*)\le f(u)\) pour tout \(u\in\mathbb{R}^2\) : minimum global.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 5.</strong> Soit \(f(x,y)=\dfrac{x^2y}{x^4+y^2}\) si \((x,y)\ne(0,0)\), \(f(0,0)=0\). (a) Montrer que la restriction de \(f\) à toute droite passant par \((0,0)\) est continue en \((0,0)\). (b) La fonction \(f\) est-elle continue en \((0,0)\) ?</p>
+<details>
+<summary>Solution</summary>
+<p>(a) Sur \(x=0\) et \(y=0\), \(f\equiv0\). Sur \(y=mx\) (\(m\ne0\)) : \(f(x,mx)=\dfrac{mx}{x^2+m^2}\to0=f(0,0)\) quand \(x\to0\). Donc la restriction à chaque droite est continue en \(0\).</p>
+<p>(b) Non : le long de \(y=x^2\), \(f(x,x^2)=\frac12\not\to0\). La suite \(u_n=(\frac1n,\frac1{n^2})\to(0,0)\) vérifie \(f(u_n)=\frac12\not\to f(0,0)\).</p>
+</details>
+</div>
+
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>Une limite en \((a,b)\) doit être la même pour <em>tous</em> les chemins d'approche ; pour <strong>prouver l'existence</strong>, on majore (\(|f-\ell|\le\) quelque chose qui tend vers \(0\)) ou on utilise les polaires avec une majoration uniforme en \(\theta\).</li>
+<li>Pour <strong>prouver l'absence</strong> de limite : deux chemins donnant deux valeurs différentes. Des droites ne suffisent pas à prouver l'existence (penser à la parabole \(y=x^2\)).</li>
+<li>Limites itérées ≠ limite double : si la limite double existe et qu'une limite itérée existe, elles coïncident, c'est tout.</li>
+<li>Les fonctions usuelles composées sont continues sur leur domaine ; la continuité de \(f\) implique celle des fonctions partielles, mais pas l'inverse.</li>
+<li>Sur un compact, une fonction continue atteint ses bornes ; sur un connexe par arcs, elle vérifie le théorème des valeurs intermédiaires.</li>
+</ul>
+
+</section>

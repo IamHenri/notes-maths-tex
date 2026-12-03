@@ -1,0 +1,308 @@
+<!-- Chapitre 2 — Fonctions de deux variables : généralités -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="ch2-generalites">
+
+<h2>Chapitre 2 — Fonctions de deux variables : généralités</h2>
+
+<p class="intro">
+Une fonction de deux variables associe un nombre à chaque point d'une partie du plan : la température en un point d'une plaque,
+l'altitude en un point d'une carte, l'aire d'un rectangle de côtés \(x\) et \(y\)… Ce chapitre apprend à <em>lire</em> une telle fonction :
+trouver son domaine, la visualiser (graphe, lignes de niveau, sections), et repérer les outils de calcul dont on se servira pour la continuité et la dérivation.
+</p>
+
+<h3>1. Définition et exemples</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Une <strong>fonction de deux variables réelles</strong> (à valeurs réelles) est une application
+\[
+f : A\subset\mathbb{R}^2\longrightarrow\mathbb{R},\qquad (x,y)\longmapsto f(x,y),
+\]
+où \(A\) est une partie de \(\mathbb{R}^2\), appelée <strong>ensemble de définition</strong> (ou domaine) de \(f\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 1 (situations concrètes).</strong></p>
+<ul>
+<li>Aire d'un rectangle : \(S(x,y)=xy\), définie pour \(x\ge0,\ y\ge0\).</li>
+<li>Distance à l'origine : \(d(x,y)=\sqrt{x^2+y^2}\), définie sur tout \(\mathbb{R}^2\).</li>
+<li>Volume d'un cylindre de rayon \(r\) et de hauteur \(h\) : \(V(r,h)=\pi r^2h\), pour \(r,h\ge0\).</li>
+<li>Loi des gaz parfaits : \(P(V,T)=\dfrac{nRT}{V}\), pour \(V>0\) (la pression dépend de deux variables, \(V\) et \(T\)).</li>
+</ul>
+</div>
+
+<h3>2. Ensemble de définition</h3>
+
+<p>
+Quand une fonction est donnée par une formule, son ensemble de définition « naturel » est l'ensemble des \((x,y)\) pour lesquels la formule a un sens.
+On rencontre les mêmes contraintes qu'en une variable :
+</p>
+<ul>
+<li>un dénominateur doit être non nul ;</li>
+<li>sous une racine carrée : une quantité \(\ge0\) ;</li>
+<li>dans un logarithme : une quantité \(>0\) ;</li>
+<li>pour \(\arcsin\) ou \(\arccos\) : une quantité dans \([-1,1]\).</li>
+</ul>
+<p>On étudie ensuite la <strong>nature topologique</strong> du domaine (ouvert, fermé, borné, connexe…) en utilisant le vocabulaire du chapitre 1.</p>
+
+<div class="exemple">
+<p><strong>Exemple 2.</strong></p>
+<table class="tableau">
+<thead><tr><th>Fonction</th><th>Domaine</th><th>Nature</th></tr></thead>
+<tbody>
+<tr><td>\(\sqrt{1-x^2-y^2}\)</td><td>\(\{x^2+y^2\le1\}\) : disque fermé</td><td>fermé, borné : <strong>compact</strong>, convexe</td></tr>
+<tr><td>\(\ln(x+y)\)</td><td>\(\{x+y>0\}\) : demi-plan ouvert</td><td>ouvert, non borné, convexe</td></tr>
+<tr><td>\(\dfrac{1}{x^2-y^2}\)</td><td>\(\{y\ne x\ \text{et}\ y\ne -x\}\) : plan privé de deux droites</td><td>ouvert, non borné, <strong>non connexe</strong> (4 secteurs)</td></tr>
+<tr><td>\(\sqrt{xy}\)</td><td>\(\{xy\ge0\}\) : 1<sup>er</sup> et 3<sup>e</sup> quadrants, axes inclus</td><td>fermé, non borné, connexe par arcs (par l'origine), non convexe</td></tr>
+<tr><td>\(\ln(xy)\)</td><td>\(\{xy>0\}\) : quadrants ouverts 1 et 3</td><td>ouvert, non connexe</td></tr>
+<tr><td>\(\sqrt{x-y^2}\)</td><td>\(\{x\ge y^2\}\) : intérieur d'une parabole, bord inclus</td><td>fermé, non borné, convexe</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+<strong>Pourquoi cette nature topologique est utile ?</strong> Les théorèmes des chapitres suivants (continuité, extrema, intégrales) demandent des hypothèses sur le domaine :
+par exemple, une fonction continue sur un <em>compact</em> atteint ses bornes ; la dérivation se fait aux points <em>intérieurs</em> ; l'intégration se fait sur des parties <em>bornées</em>.
+</p>
+
+<h3>3. Le graphe : une surface dans l'espace</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Le <strong>graphe</strong> de \(f:A\to\mathbb{R}\) est la partie de \(\mathbb{R}^3\)
+\[
+\mathcal{G}_f=\{(x,y,z)\in\mathbb{R}^3\ :\ (x,y)\in A,\ z=f(x,y)\}.
+\]
+C'est en général une <strong>surface</strong> : au-dessus (ou au-dessous) de chaque point \((x,y)\) du plan, on place le point d'altitude \(f(x,y)\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 3 (surfaces à connaître).</strong></p>
+<table class="tableau">
+<thead><tr><th>Équation \(z=\dots\)</th><th>Surface</th><th>Remarques</th></tr></thead>
+<tbody>
+<tr><td>\(ax+by+c\)</td><td>plan</td><td>non vertical (la surface est au-dessus de tout le plan)</td></tr>
+<tr><td>\(x^2+y^2\)</td><td>paraboloïde de révolution</td><td>« cuvette », minimum en \((0,0)\)</td></tr>
+<tr><td>\(x^2-y^2\)</td><td>paraboloïde hyperbolique</td><td>« selle de cheval » : point col en \((0,0)\)</td></tr>
+<tr><td>\(xy\)</td><td>paraboloïde hyperbolique</td><td>même surface que la précédente, tournée de \(45^\circ\), car \(xy=\frac{(x+y)^2-(x-y)^2}{4}\)</td></tr>
+<tr><td>\(\sqrt{x^2+y^2}\)</td><td>cône</td><td>pointe en \((0,0)\) : pas de plan tangent en ce point</td></tr>
+<tr><td>\(\sqrt{1-x^2-y^2}\)</td><td>demi-sphère supérieure</td><td>définie sur le disque fermé unité</td></tr>
+<tr><td>\(e^{-(x^2+y^2)}\)</td><td>« cloche » (gaussienne)</td><td>maximum \(1\) en \((0,0)\), tend vers \(0\) à l'infini</td></tr>
+<tr><td>\(x^2\)</td><td>cylindre parabolique</td><td>ne dépend pas de \(y\) : la surface est « translatée » le long de \(Oy\)</td></tr>
+<tr><td>\(|x|+|y|\)</td><td>pyramide inversée</td><td>arêtes le long des axes</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4. Sections et fonctions partielles</h3>
+
+<p>
+Pour « voir » une surface, on la coupe par des plans verticaux. En fixant l'une des deux variables, on retrouve des fonctions d'<em>une</em> variable,
+que l'on sait étudier.
+</p>
+
+<div class="definition">
+<p><strong>Définition.</strong> Soit \((a,b)\in A\). Les <strong>fonctions partielles</strong> de \(f\) en \((a,b)\) sont
+\[
+x\longmapsto f(x,b)\quad(\text{on fixe }y=b),\qquad y\longmapsto f(a,y)\quad(\text{on fixe }x=a).
+\]
+Leurs graphes sont les <strong>sections</strong> de la surface \(\mathcal{G}_f\) par les plans \(y=b\) et \(x=a\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 4.</strong> Pour \(f(x,y)=x^2-y^2\) :</p>
+<ul>
+<li>section \(y=b\) : \(x\mapsto x^2-b^2\), une parabole tournée vers le haut ;</li>
+<li>section \(x=a\) : \(y\mapsto a^2-y^2\), une parabole tournée vers le bas.</li>
+</ul>
+<p>C'est exactement ce qui fait la « selle » : on monte dans une direction, on descend dans l'autre.</p>
+</div>
+
+<p>
+Les fonctions partielles seront au cœur du chapitre sur les dérivées : la dérivée partielle \(\frac{\partial f}{\partial x}(a,b)\) est simplement la dérivée en \(a\) de \(x\mapsto f(x,b)\).
+</p>
+
+<h3>5. Lignes de niveau</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Pour \(c\in\mathbb{R}\), la <strong>ligne de niveau</strong> (ou courbe de niveau) \(c\) de \(f\) est
+\[
+N_c=\{(x,y)\in A\ :\ f(x,y)=c\}.
+\]
+C'est la projection dans le plan de la coupe de la surface par le plan horizontal \(z=c\).</p>
+</div>
+
+<p>
+C'est le principe des <strong>cartes topographiques</strong> : sur une carte d'état-major, les courbes de niveau relient les points de même altitude. Quand elles sont serrées, la pente est forte ;
+quand elles sont espacées, le terrain est plat. On retrouvera cette idée avec le gradient (qui est perpendiculaire aux lignes de niveau).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 5 (cercles).</strong> \(f(x,y)=x^2+y^2\). Si \(c>0\), \(N_c\) est le cercle de centre \((0,0)\) et de rayon \(\sqrt c\) ; \(N_0=\{(0,0)\}\) ; \(N_c=\varnothing\) si \(c<0\).</p>
+<p><strong>Exemple 6 (hyperboles).</strong> \(f(x,y)=x^2-y^2\). \(N_0\) est la réunion des deux droites \(y=x\) et \(y=-x\) ; pour \(c>0\), \(N_c\) est une hyperbole à deux branches « horizontales » (\(x=\pm\sqrt{c+y^2}\)) ; pour \(c<0\), une hyperbole à deux branches « verticales ».</p>
+
+<figure style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;margin:1rem 0;">
+<svg viewBox="0 0 200 200" width="220" height="220" role="img" aria-label="Lignes de niveau de x²+y² : cercles concentriques" style="max-width:100%;">
+<line x1="0" y1="100" x2="200" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="100" y1="0" x2="100" y2="200" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="132" y="96" font-size="9" fill="currentColor">c=1</text>
+<text x="162" y="96" font-size="9" fill="currentColor">c=4</text>
+<text x="100" y="12" font-size="9" fill="currentColor">c=9</text>
+<text x="4" y="195" font-size="10" fill="currentColor">x²+y²=c</text>
+</svg>
+<svg viewBox="0 0 200 200" width="220" height="220" role="img" aria-label="Lignes de niveau de x²−y² : hyperboles et leurs asymptotes" style="max-width:100%;">
+<line x1="0" y1="100" x2="200" y2="100" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="100" y1="0" x2="100" y2="200" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+<line x1="4" y1="4" x2="196" y2="196" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="4" y1="196" x2="196" y2="4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3"/>
+<polyline fill="none" stroke="currentColor" stroke-width="1.5" points="194.9,10 180.8,25 167.1,40 154.1,55 142.4,70 133.5,85 130,100 133.5,115 142.4,130 154.1,145 167.1,160 180.8,175 194.9,190"/>
+<polyline fill="none" stroke="currentColor" stroke-width="1.5" points="5.1,10 19.2,25 32.9,40 45.9,55 57.6,70 66.5,85 70,100 66.5,115 57.6,130 45.9,145 32.9,160 19.2,175 5.1,190"/>
+<polyline fill="none" stroke="currentColor" stroke-width="1.5" points="10,5.1 25,19.2 40,32.9 55,45.9 70,57.6 85,66.5 100,70 115,66.5 130,57.6 145,45.9 160,32.9 175,19.2 190,5.1"/>
+<polyline fill="none" stroke="currentColor" stroke-width="1.5" points="10,194.9 25,180.8 40,167.1 55,154.1 70,142.4 85,133.5 100,130 115,133.5 130,142.4 145,154.1 160,167.1 175,180.8 190,194.9"/>
+<text x="136" y="96" font-size="9" fill="currentColor">c=1</text>
+<text x="104" y="82" font-size="9" fill="currentColor">c=−1</text>
+<text x="4" y="195" font-size="10" fill="currentColor">x²−y²=c (c=0 : pointillés)</text>
+</svg>
+</figure>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 7 (droites parallèles).</strong> \(f(x,y)=2x+y\) : \(N_c\) est la droite \(y=c-2x\). Les lignes de niveau d'un plan sont des droites parallèles et équidistantes.</p>
+<p><strong>Exemple 8 (paraboles).</strong> \(f(x,y)=y-x^2\) : \(N_c\) est la parabole \(y=x^2+c\), translatée verticalement de la parabole \(y=x^2\).</p>
+<p><strong>Exemple 9 (losanges et carrés).</strong> \(f(x,y)=|x|+|y|=\|(x,y)\|_1\) a pour lignes de niveau des losanges ; \(f(x,y)=\max(|x|,|y|)=\|(x,y)\|_\infty\) a pour lignes de niveau des carrés.
+On retrouve les « boules » du chapitre 1 : une boule de rayon \(r\) est l'ensemble \(\{f\lt r\}\).</p>
+<p><strong>Exemple 10 (une ligne de niveau avec un trou).</strong> \(f(x,y)=\dfrac yx\) est définie pour \(x\ne0\) ; \(N_c\) est la droite \(y=cx\) <em>privée de l'origine</em>. Toutes les droites non verticales passant par \(0\) sont ainsi des lignes de niveau.</p>
+</div>
+
+<h3>6. Fonctions radiales</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Une fonction est <strong>radiale</strong> si elle ne dépend que de la distance à l'origine :
+\(f(x,y)=g\big(\sqrt{x^2+y^2}\big)\) pour une fonction \(g\) d'une variable.</p>
+</div>
+
+<p>
+Le graphe d'une fonction radiale est une <strong>surface de révolution</strong> (le graphe de \(g\), tourné autour de l'axe vertical) et les lignes de niveau sont des cercles centrés en \(0\).
+Exemples : \(x^2+y^2\), \(\sqrt{x^2+y^2}\), \(e^{-(x^2+y^2)}\), \(\ln(1+x^2+y^2)\), \(\dfrac{\sin\sqrt{x^2+y^2}}{\sqrt{x^2+y^2}}\).
+Pour de telles fonctions, l'étude se ramène à une fonction d'une variable \(g(\rho)\), \(\rho\ge0\).
+</p>
+
+<h3>7. Opérations sur les fonctions de deux variables</h3>
+
+<p>
+Si \(f,g:A\to\mathbb{R}\), alors \(f+g\), \(\lambda f\), \(fg\) et (là où \(g\ne0\)) \(f/g\) sont des fonctions de deux variables. Si \(\varphi:I\to\mathbb{R}\) est une fonction d'une variable et \(f(A)\subset I\), la composée \(\varphi\circ f\) est une fonction de deux variables.
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 11.</strong> \(e^{xy}=\exp\circ(xy)\), \(\ \sin(x^2+y)=\sin\circ(x^2+y)\), \(\ \ln(1+x^2+y^2)=\ln\circ(1+x^2+y^2)\).</p>
+<p>Les <strong>fonctions polynomiales</strong> (par exemple \(x^3y-2xy^2+5\)) sont définies sur tout \(\mathbb{R}^2\) ; les <strong>fractions rationnelles</strong> \(P/Q\) sont définies là où \(Q\ne0\).</p>
+</div>
+
+<p>
+Ce sont ces règles qui permettront, au chapitre suivant, de dire que « toute fonction construite avec des sommes, produits, quotients, compositions de fonctions usuelles est continue sur son domaine ».
+</p>
+
+<h3>8. Trois outils qui préparent le chapitre suivant</h3>
+
+<h4>8.1. Restriction à une courbe</h4>
+<p>
+Si \(\gamma(t)=(\alpha(t),\beta(t))\) est une courbe du plan, on peut regarder \(t\mapsto f(\alpha(t),\beta(t))\) : c'est une fonction d'<em>une</em> variable, qui décrit comment \(f\) varie le long de la courbe.
+Par exemple, pour \(f(x,y)=\dfrac{xy}{x^2+y^2}\) :
+</p>
+<ul>
+<li>le long de \(y=x\) (courbe \(t\mapsto(t,t)\)) : \(f(t,t)=\dfrac{t^2}{2t^2}=\dfrac12\) ;</li>
+<li>le long de \(y=0\) : \(f(t,0)=0\) ;</li>
+<li>le long de \(y=2x\) : \(f(t,2t)=\dfrac{2t^2}{5t^2}=\dfrac25\).</li>
+</ul>
+<p>Les valeurs diffèrent selon la direction : on verra au chapitre 3 que cela empêche \(f\) d'avoir une limite en \((0,0)\).</p>
+
+<h4>8.2. Coordonnées polaires</h4>
+<p>
+Tout point \((x,y)\ne(0,0)\) s'écrit \((r\cos\theta,\ r\sin\theta)\) avec \(r=\sqrt{x^2+y^2}>0\) et \(\theta\in[0,2\pi[\). On note
+\(\tilde f(r,\theta)=f(r\cos\theta,\ r\sin\theta)\). Exemple : pour \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\), on trouve \(\tilde f(r,\theta)=r\cos^2\theta\sin\theta\).
+Près de l'origine (\(r\to0\)), c'est très commode.
+</p>
+
+<h4>8.3. Inégalités à connaître</h4>
+<p>Pour tous réels \(x,y\) :</p>
+\[
+|x|\le\sqrt{x^2+y^2},\qquad |y|\le\sqrt{x^2+y^2},\qquad |xy|\le\frac{x^2+y^2}{2},\qquad \frac{x^2}{x^2+y^2}\le1\ \ (\text{si }(x,y)\ne0).
+\]
+<p>
+La troisième vient de \((|x|-|y|)^2\ge0\). Elles servent à majorer des expressions comme \(\dfrac{x^2y}{x^2+y^2}\) :
+\(\left|\dfrac{x^2y}{x^2+y^2}\right|\le|y|\le\sqrt{x^2+y^2}\).
+</p>
+
+<h3>9. Exercices</h3>
+
+<div class="exercice">
+<p><strong>Exercice 1.</strong> Déterminer le domaine de définition de chaque fonction et en préciser la nature (ouvert, fermé, borné, connexe par arcs) :</p>
+<ol type="a">
+<li>\(f(x,y)=\sqrt{x^2-y^2}\)</li>
+<li>\(f(x,y)=\ln(x^2+y^2-1)\)</li>
+<li>\(f(x,y)=\dfrac{\sqrt{4-x^2-y^2}}{x-y}\)</li>
+</ol>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>Il faut \(x^2\ge y^2\), c'est-à-dire \(|y|\le|x|\) : deux secteurs angulaires fermés (« gauche » et « droite »), situés entre les droites \(y=x\) et \(y=-x\), qui se touchent en l'origine.
+Domaine fermé, non borné, connexe par arcs (on passe de l'un à l'autre par l'origine), non convexe (le milieu de \((1,1)\) et \((-1,1)\) est \((0,1)\notin D\)).</li>
+<li>Il faut \(x^2+y^2>1\) : l'extérieur du disque unité. Ouvert, non borné, connexe par arcs, non convexe (le milieu de \((2,0)\) et \((-2,0)\) est \((0,0)\notin D\)).</li>
+<li>Il faut \(x^2+y^2\le4\) et \(x\ne y\) : le disque fermé de rayon 2, privé de la diagonale \(y=x\). Borné, ni ouvert ni fermé (les points du cercle sont dans le domaine, ceux de la diagonale n'y sont pas),
+et <strong>non connexe</strong> : il est formé de deux demi-disques séparés par la diagonale.</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 2.</strong> Décrire les lignes de niveau de (a) \(f(x,y)=x^2+4y^2\) ; (b) \(f(x,y)=xy\) ; (c) \(f(x,y)=y-x^3\).</p>
+<details>
+<summary>Solution</summary>
+<ol type="a">
+<li>\(c>0\) : ellipses \(\dfrac{x^2}{c}+\dfrac{y^2}{c/4}=1\) de demi-axes \(\sqrt c\) et \(\dfrac{\sqrt c}{2}\) ; \(c=0\) : le point \((0,0)\) ; \(c<0\) : ensemble vide.</li>
+<li>\(c=0\) : les deux axes de coordonnées ; \(c\ne0\) : hyperbole \(y=c/x\) (branches dans les quadrants 1 et 3 si \(c>0\), dans les quadrants 2 et 4 si \(c<0\)).</li>
+<li>\(y=x^3+c\) : la courbe \(y=x^3\) translatée verticalement, pour tout \(c\in\mathbb{R}\).</li>
+</ol>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 3.</strong> Pour \(f(x,y)=1-x^2-y^2\), décrire le graphe, ses sections par les plans \(y=0\) et \(z=0\), et les lignes de niveau. La fonction a-t-elle un maximum global ?</p>
+<details>
+<summary>Solution</summary>
+<p>Le graphe est un paraboloïde de révolution « renversé » de sommet \((0,0,1)\). Section par \(y=0\) : parabole \(z=1-x^2\). Section par \(z=0\) : le cercle unité \(x^2+y^2=1\).
+Lignes de niveau : \(x^2+y^2=1-c\), cercles de rayon \(\sqrt{1-c}\) pour \(c<1\), le point \((0,0)\) pour \(c=1\), vide pour \(c>1\).
+Comme \(f\le1=f(0,0)\), le maximum global est \(1\), atteint seulement en l'origine ; il n'y a pas de minimum (\(f\to-\infty\)).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 4.</strong> Soit \(f(x,y)=e^{-(x^2+y^2)}\). Montrer que \(f\) est radiale, décrire ses lignes de niveau et déterminer \(\sup f\) et \(\inf f\) en précisant s'ils sont atteints.</p>
+<details>
+<summary>Solution</summary>
+<p>\(f=g(\|(x,y)\|)\) avec \(g(\rho)=e^{-\rho^2}\), décroissante sur \([0,+\infty[\). Pour \(c\in]0,1]\), \(N_c\) est le cercle de rayon \(\sqrt{-\ln c}\) (réduit au point \((0,0)\) si \(c=1\)) ; \(N_c=\varnothing\) si \(c\le0\) ou \(c>1\).
+Donc \(f\) prend ses valeurs dans \(]0,1]\) : \(\sup f=1\) est atteint en \((0,0)\) ; \(\inf f=0\) n'est pas atteint.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 5.</strong> Soit \(f(x,y)=\dfrac{xy}{x^2+y^2}\) pour \((x,y)\ne(0,0)\). (a) Montrer que \(f\) est bornée. (b) Décrire ses lignes de niveau.</p>
+<details>
+<summary>Solution</summary>
+<p>(a) \(|xy|\le\frac{x^2+y^2}{2}\), donc \(|f|\le\frac12\). En polaires, \(\tilde f(r,\theta)=\cos\theta\sin\theta=\tfrac12\sin2\theta\) : \(f\) prend toutes les valeurs de \([-\tfrac12,\tfrac12]\).</p>
+<p>(b) \(f(x,y)=c\iff xy=c(x^2+y^2)\). Comme \(f(tx,ty)=f(x,y)\), la fonction est constante sur chaque demi-droite issue de \(0\) : les lignes de niveau sont des <strong>droites privées de l'origine</strong>.
+\(c=0\) : les deux axes ; \(c=\tfrac12\) : la droite \(y=x\) ; \(c=-\tfrac12\) : la droite \(y=-x\) ; pour \(0<|c|<\tfrac12\) : deux droites \(y=mx\) où \(\dfrac{m}{1+m^2}=c\) ; \(N_c=\varnothing\) si \(|c|>\tfrac12\).
+Toutes ces droites passent par l'origine, où \(f\) n'est pas définie : c'est ce qui rend \((0,0)\) délicat (chapitre 3).</p>
+</details>
+</div>
+
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>Le domaine d'une fonction définie par une formule se détermine comme en une variable, puis on en décrit la nature topologique (ouvert, fermé, borné, connexe).</li>
+<li>Le graphe est une surface de \(\mathbb{R}^3\) ; on la visualise avec ses <strong>sections</strong> (fonctions partielles) et ses <strong>lignes de niveau</strong>.</li>
+<li>Les fonctions radiales ne dépendent que de \(\sqrt{x^2+y^2}\) et se ramènent à une variable.</li>
+<li>Outils pour la suite : restriction à une courbe, coordonnées polaires, inégalités \(|x|,|y|\le\sqrt{x^2+y^2}\) et \(|xy|\le\frac{x^2+y^2}2\).</li>
+</ul>
+
+</section>

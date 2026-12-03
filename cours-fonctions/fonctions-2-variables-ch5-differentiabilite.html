@@ -1,0 +1,372 @@
+<!-- Chapitre 5 — Différentiabilité, composition, dérivées d'ordre 2 -->
+<!-- Fragment autonome : nécessite MathJax (délimiteurs \( \) et \[ \]) -->
+<section class="cours" id="ch5-differentiabilite">
+
+<h2>Chapitre 5 — Différentiabilité, plan tangent, composition et dérivées d'ordre 2</h2>
+
+<p class="intro">
+Au chapitre 4, on a vu que l'existence des dérivées partielles ne suffit pas à bien contrôler une fonction : elle peut exister sans que \(f\) soit continue.
+La bonne notion est la <strong>différentiabilité</strong> : \(f\) est bien approchée, près de \(a\), par une fonction affine, c'est-à-dire que la surface admet un <em>plan tangent</em>.
+Ce chapitre établit les résultats annoncés (formule \(D_vf=\nabla f\cdot v\), règle de la chaîne), puis étudie les dérivées d'ordre 2 (théorème de Schwarz, hessienne, Taylor–Young),
+qui servent au chapitre sur les extrema. Dans tout le chapitre, \(f\) est définie sur un ouvert \(U\subset\mathbb{R}^2\) et on note \(\rho=\sqrt{h^2+k^2}\).
+</p>
+
+<h3>1. Différentiabilité</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> \(f\) est <strong>différentiable</strong> en \(a=(a_1,a_2)\in U\) s'il existe deux réels \(\alpha,\beta\) tels que, pour \((h,k)\to(0,0)\),
+\[
+f(a_1+h,\ a_2+k)=f(a_1,a_2)+\alpha h+\beta k+o\big(\rho\big),
+\]
+c'est-à-dire \(\displaystyle\lim_{(h,k)\to(0,0)}\frac{f(a_1+h,a_2+k)-f(a_1,a_2)-\alpha h-\beta k}{\sqrt{h^2+k^2}}=0\).</p>
+</div>
+
+<p>
+Autrement dit, \(f\) est approchée par la fonction affine \((x,y)\mapsto f(a)+\alpha(x-a_1)+\beta(y-a_2)\) avec une erreur <em>négligeable devant la distance</em> à \(a\). C'est l'exact analogue de « \(f(a+h)=f(a)+f'(a)h+o(h)\) » en une variable.
+</p>
+
+<div class="propriete">
+<p><strong>Théorème 1.</strong> Si \(f\) est différentiable en \(a\), alors :</p>
+<ol>
+<li>\(f\) est continue en \(a\) ;</li>
+<li>\(f\) admet des dérivées partielles en \(a\), et \(\alpha=\dfrac{\partial f}{\partial x}(a)\), \(\beta=\dfrac{\partial f}{\partial y}(a)\) : les constantes de la définition sont les dérivées partielles ;</li>
+<li>\(f\) admet une dérivée directionnelle en \(a\) dans toute direction \(v=(v_1,v_2)\) unitaire, et \(D_vf(a)=\nabla f(a)\cdot v=v_1\dfrac{\partial f}{\partial x}(a)+v_2\dfrac{\partial f}{\partial y}(a)\).</li>
+</ol>
+</div>
+
+<div class="preuve">
+<p><em>Preuve.</em> (1) \(f(a+(h,k))-f(a)=\alpha h+\beta k+o(\rho)\to0\).
+(2) Avec \(k=0\) : \(\dfrac{f(a_1+h,a_2)-f(a)}{h}=\alpha+\dfrac{o(|h|)}{h}\to\alpha\), donc \(\partial_xf(a)=\alpha\) ; de même pour \(y\).
+(3) Avec \((h,k)=(tv_1,tv_2)\) et \(\|v\|=1\), \(\rho=|t|\) : \(\dfrac{f(a+tv)-f(a)}{t}=\alpha v_1+\beta v_2+\dfrac{o(|t|)}{t}\to\alpha v_1+\beta v_2\). \(\square\)</p>
+</div>
+
+<p>
+Le terme \(\alpha h+\beta k=\dfrac{\partial f}{\partial x}(a)\,h+\dfrac{\partial f}{\partial y}(a)\,k\) est la <strong>différentielle</strong> de \(f\) en \(a\), notée \(df_a(h,k)\) : c'est une application linéaire de \(\mathbb{R}^2\) dans \(\mathbb{R}\).
+</p>
+
+<h3>2. Le théorème fondamental : \(C^1\Rightarrow\) différentiable</h3>
+
+<div class="propriete">
+<p><strong>Théorème 2.</strong> Si \(f\) est de classe \(C^1\) sur l'ouvert \(U\), alors \(f\) est différentiable en tout point de \(U\).</p>
+</div>
+
+<div class="preuve">
+<p><em>Preuve.</em> Soit \(a=(a_1,a_2)\in U\) et \((h,k)\) assez petit. On passe d'abord de \(a\) à \((a_1,a_2+k)\), puis à \((a_1+h,a_2+k)\) :
+\[
+f(a_1+h,a_2+k)-f(a)=\big[f(a_1+h,a_2+k)-f(a_1,a_2+k)\big]+\big[f(a_1,a_2+k)-f(a_1,a_2)\big].
+\]
+Par le théorème des accroissements finis appliqué à \(x\mapsto f(x,a_2+k)\) et à \(y\mapsto f(a_1,y)\), il existe \(\theta,\theta'\in\,]0,1[\) avec
+\[
+f(a_1+h,a_2+k)-f(a)=h\,\partial_xf(a_1+\theta h,\ a_2+k)+k\,\partial_yf(a_1,\ a_2+\theta'k).
+\]
+On retranche \(h\,\partial_xf(a)+k\,\partial_yf(a)\) : le reste vaut
+\(h\big[\partial_xf(a_1+\theta h,a_2+k)-\partial_xf(a)\big]+k\big[\partial_yf(a_1,a_2+\theta'k)-\partial_yf(a)\big]\).
+Comme \(|h|,|k|\le\rho\) et que les dérivées partielles sont continues en \(a\), la quantité entre crochets tend vers \(0\) : le reste est \(o(\rho)\). \(\square\)</p>
+</div>
+
+<figure style="margin:1rem 0;text-align:center;">
+<svg viewBox="0 0 430 165" width="470" style="max-width:100%;" role="img" aria-label="Implications : classe C1, différentiable, continue, dérivées partielles">
+<g stroke="currentColor" fill="none" stroke-width="1.5">
+<rect x="10" y="65" width="90" height="36" rx="4"/>
+<rect x="140" y="65" width="110" height="36" rx="4"/>
+<rect x="300" y="15" width="115" height="36" rx="4"/>
+<rect x="300" y="115" width="115" height="36" rx="4"/>
+<line x1="100" y1="83" x2="134" y2="83"/>
+<line x1="250" y1="76" x2="294" y2="40"/>
+<line x1="250" y1="90" x2="294" y2="126"/>
+</g>
+<g fill="currentColor">
+<polygon points="140,83 131,78 131,88"/>
+<polygon points="300,35 290,37 296,45"/>
+<polygon points="300,131 291,122 285,130"/>
+</g>
+<g font-size="11" fill="currentColor" text-anchor="middle">
+<text x="55" y="88">classe C¹</text>
+<text x="195" y="88">différentiable</text>
+<text x="357" y="38">continue</text>
+<text x="357" y="130">dérivées partielles</text>
+<text x="357" y="144">et directionnelles</text>
+</g>
+<text x="10" y="160" font-size="10" fill="currentColor">Aucune de ces implications ne se renverse.</text>
+</svg>
+</figure>
+
+<p>
+<strong>Aucune réciproque n'est vraie</strong> :
+</p>
+<ul>
+<li>continue \(\not\Rightarrow\) différentiable : le cône \(\sqrt{x^2+y^2}\) en \((0,0)\) ;</li>
+<li>dérivées partielles \(\not\Rightarrow\) continue : \(\dfrac{xy}{x^2+y^2}\) en \((0,0)\) (chapitre 4) ;</li>
+<li>différentiable \(\not\Rightarrow\) \(C^1\) : l'exemple 3 ci-dessous.</li>
+</ul>
+
+<h3>3. Étudier la différentiabilité en un point</h3>
+
+<p><strong>Méthode (en un point \(a\) où \(f\) n'est pas donnée par une formule \(C^1\)).</strong></p>
+<ol>
+<li>Calculer, par la définition, les dérivées partielles \(\partial_xf(a)\) et \(\partial_yf(a)\) (si l'une n'existe pas : <em>pas différentiable</em>).</li>
+<li>Poser \(\alpha=\partial_xf(a)\), \(\beta=\partial_yf(a)\) et étudier la limite
+\(\displaystyle\frac{f(a_1+h,a_2+k)-f(a)-\alpha h-\beta k}{\sqrt{h^2+k^2}}\) quand \((h,k)\to(0,0)\) (majoration ou chemins).</li>
+<li>Si cette limite est \(0\) : différentiable. Sinon : pas différentiable.</li>
+</ol>
+
+<div class="exemple">
+<p><strong>Exemple 1 (continue, dérivées partielles, mais non différentiable).</strong> \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\), \(f(0,0)=0\).
+On a \(\partial_xf(0,0)=\partial_yf(0,0)=0\) et donc le quotient à étudier est
+\[
+\frac{f(h,k)}{\sqrt{h^2+k^2}}=\frac{h^2k}{(h^2+k^2)^{3/2}}.
+\]
+Le long de \(k=h>0\) : \(\dfrac{h^3}{(2h^2)^{3/2}}=\dfrac{1}{2\sqrt2}\not\to0\). Donc \(f\) n'est <strong>pas différentiable</strong> en \((0,0)\).
+(En effet, si elle l'était, on aurait \(D_vf(0)=0\) pour tout \(v\) ; or \(f(tv)/t=v_1^2v_2\ne0\) en général.)</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 2 (différentiable avec recollement).</strong> \(f(x,y)=\dfrac{x^3y}{x^2+y^2}\), \(f(0,0)=0\).
+\(\partial_xf(0,0)=\partial_yf(0,0)=0\) et \(\dfrac{|f(h,k)|}{\sqrt{h^2+k^2}}\le\dfrac{|hk|\,h^2}{(h^2+k^2)^{3/2}}\le\sqrt{h^2+k^2}\to0\) (car \(|hk|\le\rho^2\) et \(h^2\le\rho^2\), puis \(\rho^4/\rho^3=\rho\)).
+\(f\) est différentiable en \((0,0)\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 3 (différentiable mais pas \(C^1\)).</strong> \(f(x,y)=(x^2+y^2)\sin\dfrac{1}{x^2+y^2}\), \(f(0,0)=0\).</p>
+<ul>
+<li>\(|f(h,k)|\le\rho^2\), donc \(\dfrac{f(h,k)}{\rho}\to0\) : \(f\) est différentiable en \((0,0)\), de différentielle nulle.</li>
+<li>Pour \((x,y)\ne0\), avec \(\rho^2=x^2+y^2\) : \(\partial_xf=2x\sin\dfrac1{\rho^2}-\dfrac{2x}{\rho^2}\cos\dfrac1{\rho^2}\). Le long de l'axe \(y=0\), pour \(x_n=\frac{1}{\sqrt{2\pi n}}\) : \(\partial_xf(x_n,0)=-\dfrac{2}{x_n}\to-\infty\).
+Donc \(\partial_xf\) n'est pas continue en \((0,0)\) (ni même bornée) : \(f\) n'est pas de classe \(C^1\).</li>
+</ul>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 4 (valeur absolue).</strong> \(f(x,y)=x\,|y|\).
+En \((0,0)\) : \(\partial_xf=\partial_yf=0\) et \(\dfrac{|f(h,k)|}{\rho}=\dfrac{|h||k|}{\rho}\le|k|\to0\) : différentiable en \((0,0)\).
+En \((a,0)\) avec \(a\ne0\) : \(\dfrac{f(a,k)-f(a,0)}{k}=\dfrac{a|k|}{k}=\pm a\) : pas de limite, donc \(\partial_yf(a,0)\) n'existe pas et \(f\) n'est <strong>pas</strong> différentiable en \((a,0)\).
+Elle est différentiable (et même \(C^1\)) en tout point hors de l'axe \(y=0\).</p>
+</div>
+
+<h3>4. Plan tangent et approximation affine</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Si \(f\) est différentiable en \(a=(a_1,a_2)\), le <strong>plan tangent</strong> au graphe de \(f\) au point \(\big(a_1,a_2,f(a)\big)\) a pour équation
+\[
+z=f(a_1,a_2)+\frac{\partial f}{\partial x}(a)\,(x-a_1)+\frac{\partial f}{\partial y}(a)\,(y-a_2).
+\]
+Un vecteur normal à ce plan est \(\Big(\dfrac{\partial f}{\partial x}(a),\ \dfrac{\partial f}{\partial y}(a),\ -1\Big)\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 5.</strong> \(f(x,y)=x^2+y^2\) au point \((1,2)\) : \(f=5\), \(\nabla f=(2,4)\). Plan tangent : \(z=5+2(x-1)+4(y-2)=2x+4y-5\).
+En \((0,0)\), \(\nabla f=0\) et le plan tangent est horizontal : \(z=0\). Pour \(f(x,y)=xy\) en \((1,2)\) : \(\nabla f=(2,1)\), \(z=2+2(x-1)+(y-2)=2x+y-2\).</p>
+</div>
+
+<p>
+<strong>Approximation affine.</strong> Si \(f\) est différentiable en \(a\), pour de petites variations \(\Delta x,\Delta y\) :
+\(\ f(a_1+\Delta x,a_2+\Delta y)\approx f(a)+\partial_xf(a)\,\Delta x+\partial_yf(a)\,\Delta y\).
+C'est la base du calcul d'<strong>incertitudes</strong> : si \(x\) et \(y\) sont connus à \(\Delta x,\Delta y\) près, l'erreur sur \(f(x,y)\) est environ \(|\partial_xf|\,|\Delta x|+|\partial_yf|\,|\Delta y|\).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 6.</strong> Valeur approchée de \(\sqrt{3{,}02^2+3{,}99^2}\). Avec \(f(x,y)=\sqrt{x^2+y^2}\) en \((3,4)\) : \(f=5\), \(\nabla f=\big(\tfrac35,\tfrac45\big)\), \(\Delta x=0{,}02\), \(\Delta y=-0{,}01\) :
+\(\ f\approx5+0{,}6\times0{,}02+0{,}8\times(-0{,}01)=5{,}004\). (Valeur exacte : \(5{,}00405\dots\))</p>
+</div>
+
+<h3>5. Règle de la chaîne</h3>
+
+<div class="propriete">
+<p><strong>Théorème 3 (composition avec une courbe).</strong> Soit \(f\) différentiable sur \(U\) et \(t\mapsto\big(x(t),y(t)\big)\) une courbe dérivable à valeurs dans \(U\). Alors \(g(t)=f\big(x(t),y(t)\big)\) est dérivable et
+\[
+g'(t)=\frac{\partial f}{\partial x}\big(x(t),y(t)\big)\,x'(t)+\frac{\partial f}{\partial y}\big(x(t),y(t)\big)\,y'(t)=\nabla f\cdot\gamma'(t).
+\]</p>
+</div>
+
+<div class="preuve">
+<p><em>Preuve (esquisse).</em> Posons \(h=x(t+s)-x(t)\), \(k=y(t+s)-y(t)\). Par différentiabilité, \(g(t+s)-g(t)=f_x\,h+f_y\,k+\varepsilon\,\rho\) avec \(\varepsilon\to0\) quand \((h,k)\to0\), et \(\rho=\sqrt{h^2+k^2}\).
+On divise par \(s\) : \(\frac hs\to x'(t)\), \(\frac ks\to y'(t)\), \(\frac{\rho}{|s|}\to\sqrt{x'^2+y'^2}\) (borné) et \(\varepsilon\to0\) (car \((h,k)\to0\) par continuité des coordonnées). \(\square\)</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 7.</strong> \(f(x,y)=x^2y\) et \(\gamma(t)=(\cos t,\sin t)\). Alors \(g(t)=f(\cos t,\sin t)=\cos^2t\sin t\) et
+\[
+g'(t)=2xy\cdot x'+x^2\cdot y'=2\cos t\sin t\,(-\sin t)+\cos^2t\cos t=\cos^3t-2\sin^2t\cos t .
+\]
+On vérifie directement : \((\cos^2t\sin t)'=-2\cos t\sin^2t+\cos^3t\). \(\checkmark\)</p>
+</div>
+
+<div class="propriete">
+<p><strong>Théorème 3 bis (changement de variables).</strong> Soit \(f\) de classe \(C^1\) et \(g(u,v)=f\big(x(u,v),y(u,v)\big)\), où \(x,y\) sont de classe \(C^1\). Alors
+\[
+\frac{\partial g}{\partial u}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial u}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial u},\qquad
+\frac{\partial g}{\partial v}=\frac{\partial f}{\partial x}\frac{\partial x}{\partial v}+\frac{\partial f}{\partial y}\frac{\partial y}{\partial v}.
+\]</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 8.</strong> \(f(x,y)=x^2+y^2\) avec \(x=u+v,\ y=u-v\). Alors \(\partial_ug=2x\cdot1+2y\cdot1=2(u+v)+2(u-v)=4u\) et \(\partial_vg=2x\cdot1+2y\cdot(-1)=4v\).
+Directement : \(g=(u+v)^2+(u-v)^2=2u^2+2v^2\), donc \(\partial_ug=4u\), \(\partial_vg=4v\). \(\checkmark\)</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 9 (coordonnées polaires).</strong> Soit \(F(r,\theta)=f(r\cos\theta,\ r\sin\theta)\). Alors
+\[
+\frac{\partial F}{\partial r}=\cos\theta\,f_x+\sin\theta\,f_y,\qquad\frac{\partial F}{\partial\theta}=-r\sin\theta\,f_x+r\cos\theta\,f_y.
+\]
+Application : si \(f\) est radiale, \(f(x,y)=\varphi(\sqrt{x^2+y^2})\), alors \(F(r,\theta)=\varphi(r)\) et \(\partial_\theta F=0\), donc \(-yf_x+xf_y=0\) : le gradient est radial.</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 10 (fonctions homogènes, relation d'Euler).</strong> Si \(f(tx,ty)=t^nf(x,y)\) pour tout \(t>0\), on dérive par rapport à \(t\) en \(t=1\) :
+\[
+x\,\frac{\partial f}{\partial x}+y\,\frac{\partial f}{\partial y}=n\,f .
+\]
+Vérification pour \(f=x^3+xy^2\) (\(n=3\)) : \(x(3x^2+y^2)+y(2xy)=3x^3+3xy^2=3f\). \(\checkmark\)</p>
+</div>
+
+<div class="propriete">
+<p><strong>Orthogonalité du gradient aux lignes de niveau.</strong> Si \(\gamma(t)\) est une courbe tracée sur la ligne de niveau \(\{f=c\}\) avec \(f\) de classe \(C^1\), alors \(f(\gamma(t))=c\) est constant. La règle de la chaîne donne
+\(\nabla f(\gamma(t))\cdot\gamma'(t)=0\) : le gradient est orthogonal au vecteur tangent à la ligne de niveau.</p>
+</div>
+
+<h3>6. Dérivées partielles d'ordre 2</h3>
+
+<div class="definition">
+<p><strong>Définition.</strong> Si \(\partial_xf\) et \(\partial_yf\) admettent à leur tour des dérivées partielles, on obtient quatre dérivées secondes :
+\[
+\frac{\partial^2f}{\partial x^2}=\partial_x(\partial_xf),\quad
+\frac{\partial^2f}{\partial y\,\partial x}=\partial_y(\partial_xf),\quad
+\frac{\partial^2f}{\partial x\,\partial y}=\partial_x(\partial_yf),\quad
+\frac{\partial^2f}{\partial y^2}=\partial_y(\partial_yf).
+\]
+Notations : \(f_{xx},f_{xy},f_{yx},f_{yy}\) (attention aux conventions : \(f_{xy}\) désigne en général \(\partial_y(\partial_xf)\), mais certains auteurs font l'inverse).
+\(f\) est de classe \(C^2\) si toutes ces dérivées secondes existent et sont continues.</p>
+</div>
+
+<div class="propriete">
+<p><strong>Théorème 4 (Schwarz).</strong> Si \(f\) est de classe \(C^2\) sur \(U\), alors
+\(\dfrac{\partial^2f}{\partial x\,\partial y}=\dfrac{\partial^2f}{\partial y\,\partial x}\) sur \(U\) (l'ordre de dérivation n'a pas d'importance).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 11.</strong> \(f(x,y)=x^3y^2\) : \(f_x=3x^2y^2\), \(f_y=2x^3y\), puis \(f_{xx}=6xy^2\), \(f_{yy}=2x^3\), et \(\partial_y(f_x)=6x^2y=\partial_x(f_y)\). \(\checkmark\)</p>
+<p><strong>Exemple 12.</strong> \(f(x,y)=e^{xy}\) : \(f_x=ye^{xy}\), \(f_y=xe^{xy}\), \(f_{xx}=y^2e^{xy}\), \(f_{yy}=x^2e^{xy}\),
+\(\partial_y(f_x)=(1+xy)e^{xy}=\partial_x(f_y)\). \(\checkmark\)</p>
+<p><strong>Exemple 13.</strong> \(f(x,y)=\ln(x^2+y^2)\) : \(f_x=\dfrac{2x}{x^2+y^2}\), \(f_{xx}=\dfrac{2(y^2-x^2)}{(x^2+y^2)^2}\), \(f_{yy}=\dfrac{2(x^2-y^2)}{(x^2+y^2)^2}\), et \(f_{xy}=\dfrac{-4xy}{(x^2+y^2)^2}\) dans les deux ordres.</p>
+</div>
+
+<p class="attention">
+<strong>Sans l'hypothèse \(C^2\), Schwarz peut échouer.</strong> Pour \(f(x,y)=\dfrac{xy(x^2-y^2)}{x^2+y^2}\), \(f(0,0)=0\), on trouve \(\partial_xf(0,y)=-y\) et \(\partial_yf(x,0)=x\),
+d'où \(\partial_y(\partial_xf)(0,0)=-1\) alors que \(\partial_x(\partial_yf)(0,0)=1\). Cette fonction n'est pas \(C^2\) en \((0,0)\).
+</p>
+
+<p>
+<strong>Conséquence (test des champs de gradients).</strong> S'il existe une fonction \(C^2\) avec \(\partial_xf=P\) et \(\partial_yf=Q\), alors \(\partial_yP=\partial_xQ\) (Schwarz).
+Pour \(P=y,\ Q=-x\) : \(\partial_yP=1\ne-1=\partial_xQ\), donc aucune \(f\) n'existe (comme on l'avait vu au chapitre 4). Pour \(P=2xy+y^2\), \(Q=x^2+2xy\) : \(\partial_yP=2x+2y=\partial_xQ\) : condition satisfaite, et \(f=x^2y+xy^2\) convient.
+</p>
+
+<h4>6.1. Laplacien et équations aux dérivées partielles</h4>
+
+<div class="definition">
+<p><strong>Définition.</strong> Le <strong>laplacien</strong> de \(f\) est \(\Delta f=\dfrac{\partial^2f}{\partial x^2}+\dfrac{\partial^2f}{\partial y^2}\). Une fonction \(C^2\) est dite <strong>harmonique</strong> si \(\Delta f=0\).</p>
+</div>
+
+<div class="exemple">
+<p><strong>Exemple 14.</strong> Les fonctions \(x^2-y^2\), \(xy\), \(e^x\cos y\), \(\ln(x^2+y^2)\) (sur \(\mathbb{R}^2\setminus\{0\}\)) sont harmoniques. Par exemple pour \(u=e^x\cos y\) : \(u_{xx}=e^x\cos y\), \(u_{yy}=-e^x\cos y\), donc \(\Delta u=0\). En revanche \(x^2+y^2\) ne l'est pas : \(\Delta=4\).</p>
+<p><strong>Exemple 15 (corde vibrante).</strong> Soit \(u(x,t)=\varphi(x-ct)+\psi(x+ct)\) avec \(\varphi,\psi\) de classe \(C^2\). Par la règle de la chaîne,
+\(u_x=\varphi'+\psi'\), \(u_{xx}=\varphi''+\psi''\), \(u_t=-c\varphi'+c\psi'\), \(u_{tt}=c^2\varphi''+c^2\psi''\). Donc \(u_{tt}=c^2u_{xx}\) : on obtient l'<strong>équation des ondes</strong>.</p>
+</div>
+
+<h4>6.2. Hessienne et formule de Taylor–Young à l'ordre 2</h4>
+
+<p>
+Pour \(f\) de classe \(C^2\) en \(a\), on note \(r=f_{xx}(a)\), \(s=f_{xy}(a)=f_{yx}(a)\), \(t=f_{yy}(a)\). La <strong>matrice hessienne</strong> est \(H_f(a)=\begin{pmatrix}r&s\\ s&t\end{pmatrix}\).
+</p>
+
+<div class="propriete">
+<p><strong>Théorème 5 (Taylor–Young à l'ordre 2).</strong> Si \(f\) est de classe \(C^2\) sur un voisinage de \(a=(a_1,a_2)\), alors pour \((h,k)\to(0,0)\) :
+\[
+f(a_1+h,a_2+k)=f(a)+h\,f_x(a)+k\,f_y(a)+\frac12\big(r\,h^2+2s\,hk+t\,k^2\big)+o\big(h^2+k^2\big).
+\]</p>
+</div>
+
+<div class="preuve">
+<p><em>Esquisse.</em> Posons \(\varphi(\tau)=f(a_1+\tau h,a_2+\tau k)\) pour \(\tau\in[0,1]\). Par la règle de la chaîne et Schwarz, \(\varphi'(\tau)=hf_x+kf_y\) et \(\varphi''(\tau)=h^2f_{xx}+2hk\,f_{xy}+k^2f_{yy}\) (évaluées en \(a+\tau(h,k)\)).
+La formule de Taylor–Lagrange à l'ordre 2 en une variable donne \(\varphi(1)=\varphi(0)+\varphi'(0)+\frac12\varphi''(\tau^*)\) avec \(\tau^*\in\,]0,1[\).
+La continuité des dérivées secondes en \(a\) donne \(\varphi''(\tau^*)=rh^2+2shk+tk^2+o(\rho^2)\), d'où la formule. \(\square\)</p>
+</div>
+
+<p>
+C'est cette formule qui justifie le critère du chapitre « Extrema » : en un point critique (\(f_x=f_y=0\)), le signe de \(f(a+(h,k))-f(a)\) est celui de la forme quadratique \(rh^2+2shk+tk^2\), dont on lit la nature avec \(\Delta=rt-s^2\).
+</p>
+
+<div class="exemple">
+<p><strong>Exemple 16.</strong> \(f(x,y)=e^x\cos y\) en \((0,0)\) : \(f=1\), \(f_x=1\), \(f_y=0\), \(r=1\), \(s=0\), \(t=-1\).
+\(\ f(h,k)=1+h+\tfrac12\big(h^2-k^2\big)+o(h^2+k^2)\).
+(On retrouve \(e^h\cos k\approx(1+h+\frac{h^2}2)(1-\frac{k^2}2)\).)</p>
+</div>
+
+<h3>7. Exercices</h3>
+
+<div class="exercice">
+<p><strong>Exercice 1.</strong> La fonction \(f(x,y)=\dfrac{x^2y}{x^2+y^2}\) (avec \(f(0,0)=0\)) est-elle différentiable en \((0,0)\) ? Et \(g(x,y)=\dfrac{xy^2}{\sqrt{x^2+y^2}}\) (avec \(g(0,0)=0\)) ?</p>
+<details>
+<summary>Solution</summary>
+<p>Pour \(f\) : voir l'exemple 1, non différentiable.</p>
+<p>Pour \(g\) : \(g(h,0)=g(0,k)=0\), donc \(\partial_xg(0,0)=\partial_yg(0,0)=0\). Le quotient est \(\dfrac{g(h,k)}{\rho}=\dfrac{hk^2}{\rho^2}\), et \(|hk^2|\le\rho^3\), donc le quotient est majoré par \(\rho\to0\) : <strong>différentiable</strong> en \((0,0)\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 2.</strong> Soit \(f(x,y)=|x|\,y\). Étudier la différentiabilité de \(f\) en \((0,0)\), puis en \((0,b)\) avec \(b\ne0\).</p>
+<details>
+<summary>Solution</summary>
+<p>En \((0,0)\) : \(\partial_xf=\partial_yf=0\), \(\dfrac{|f(h,k)|}{\rho}=\dfrac{|h||k|}{\rho}\le|h|\to0\) : différentiable.
+En \((0,b)\), \(b\ne0\) : \(\dfrac{f(h,b)-f(0,b)}{h}=\dfrac{|h|b}{h}=\pm b\), pas de limite : \(\partial_xf(0,b)\) n'existe pas, donc pas différentiable.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 3.</strong> Équation du plan tangent à \(z=x^2+xy+y^2\) en \((1,1)\) ; utiliser le plan pour estimer \(f(1{,}1;\,0{,}9)\) et comparer avec la valeur exacte.</p>
+<details>
+<summary>Solution</summary>
+<p>\(f(1,1)=3\), \(f_x=2x+y=3\), \(f_y=x+2y=3\). Plan : \(z=3+3(x-1)+3(y-1)=3x+3y-3\). En \((1{,}1;0{,}9)\) : \(z=3+0{,}3-0{,}3=3\).
+Valeur exacte : \(1{,}21+0{,}99+0{,}81=3{,}01\). L'écart (\(0{,}01\)) est d'ordre \(\rho^2\), comme prévu.</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 4.</strong> Soit \(F(r,\theta)=f(r\cos\theta,\,r\sin\theta)\) avec \(f\) de classe \(C^1\). Montrer que \(f_x^2+f_y^2=F_r^2+\dfrac{1}{r^2}F_\theta^2\).</p>
+<details>
+<summary>Solution</summary>
+<p>D'après l'exemple 9, \(F_r=\cos\theta\,f_x+\sin\theta\,f_y\) et \(\dfrac1rF_\theta=-\sin\theta\,f_x+\cos\theta\,f_y\). En élevant au carré et en additionnant :
+\(F_r^2+\frac1{r^2}F_\theta^2=(\cos^2\theta+\sin^2\theta)f_x^2+(\sin^2\theta+\cos^2\theta)f_y^2+2\cos\theta\sin\theta f_xf_y-2\sin\theta\cos\theta f_xf_y=f_x^2+f_y^2\).</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 5.</strong> Soit \(f(x,y)=x^2y+\sin(xy)\). Calculer les dérivées d'ordre 2 et vérifier le théorème de Schwarz. Écrire le développement de Taylor–Young à l'ordre 2 en \((0,0)\).</p>
+<details>
+<summary>Solution</summary>
+<p>\(f_x=2xy+y\cos(xy)\), \(f_y=x^2+x\cos(xy)\).
+\(f_{xx}=2y-y^2\sin(xy)\), \(f_{yy}=-x^2\sin(xy)\).
+\(\partial_y(f_x)=2x+\cos(xy)-xy\sin(xy)\) et \(\partial_x(f_y)=2x+\cos(xy)-xy\sin(xy)\) : égales. \(\checkmark\)</p>
+<p>En \((0,0)\) : \(f=0\), \(f_x=f_y=0\), \(r=0\), \(s=1\), \(t=0\). Donc \(f(h,k)=hk+o(h^2+k^2)\).
+(Vérification : \(\sin(hk)+h^2k=hk+h^2k+\dots\), et \(h^2k=o(h^2+k^2)\).)</p>
+</details>
+</div>
+
+<div class="exercice">
+<p><strong>Exercice 6.</strong> Montrer que \(u(x,y)=\arctan\dfrac yx\) (pour \(x>0\)) est harmonique, et que \(u(x,y)=x^3-3xy^2\) l'est aussi. Y a-t-il une fonction \(f\) telle que \(f_x=x+y\) et \(f_y=x-y\) ?</p>
+<details>
+<summary>Solution</summary>
+<p>Pour \(\arctan\frac yx\) : \(u_x=\dfrac{-y}{x^2+y^2}\), \(u_y=\dfrac{x}{x^2+y^2}\) (chapitre 4), donc \(u_{xx}=\dfrac{2xy}{(x^2+y^2)^2}\) et \(u_{yy}=\dfrac{-2xy}{(x^2+y^2)^2}\) : \(\Delta u=0\).
+Pour \(x^3-3xy^2\) : \(u_{xx}=6x\), \(u_{yy}=-6x\) : \(\Delta u=0\).</p>
+<p>Pour la dernière question, \(P=x+y\), \(Q=x-y\) : \(\partial_yP=1=\partial_xQ\), la condition de Schwarz est satisfaite. On cherche \(f=\frac{x^2}{2}+xy+g(y)\), puis \(f_y=x+g'(y)=x-y\), d'où \(g=-\frac{y^2}{2}\) : \(f=\dfrac{x^2-y^2}{2}+xy+C\).</p>
+</details>
+</div>
+
+<h3>Ce qu'il faut retenir</h3>
+<ul>
+<li>\(f\) est <strong>différentiable</strong> en \(a\) si \(f(a+h)=f(a)+f_x(a)h+f_y(a)k+o(\rho)\) : approximation par le plan tangent.</li>
+<li>\(C^1\Rightarrow\) différentiable \(\Rightarrow\) continue et dérivées directionnelles \(D_vf=\nabla f\cdot v\) ; aucune réciproque. En pratique : sur un ouvert où \(f\) est \(C^1\), tout va bien ; aux points de recollement, on vérifie à la main avec la définition.</li>
+<li>Règle de la chaîne : \((f\circ\gamma)'=\nabla f\cdot\gamma'\) ; pour un changement de variables, on somme sur les deux variables intermédiaires. Le gradient est orthogonal aux lignes de niveau.</li>
+<li>Pour \(f\in C^2\), Schwarz : \(f_{xy}=f_{yx}\) ; Taylor–Young à l'ordre 2 avec la hessienne \(\begin{pmatrix}r&s\\s&t\end{pmatrix}\), clé des extrema.</li>
+</ul>
+
+</section>
